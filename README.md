@@ -1,0 +1,75 @@
+# Data Science: Foundations, Algorithms, and Practice — Code
+
+The code for *Data Science: Foundations, Algorithms, and Practice*, by Kevin A. Lee, PhD, Book 1 of the Computer Science Series. The book teaches data science by building a small library, `tinyds`, from scratch in Python and NumPy, and applying it to a simulated subscription company whose true structure is known.
+
+This repository matches the **first printing, 2026**. Corrections are listed in [ERRATA.md](ERRATA.md).
+
+## What's here
+
+| Item | Contents |
+|---|---|
+| `tinyds/` | The complete library: 17 modules and an empty `__init__.py`. Each module is the concatenation of its listings, in book order (Appendix A, Table A.1), except `data.py`, the company simulator, which the book doesn't print |
+| `tests/` | The library's tests, one file per chapter from 2 to 16, plus `test_appc.py` for the simulator of Appendix C (Appendix A, Section A.5) |
+| `labs/` | Each chapter's lab listings that aren't module code, as one runnable script per chapter, generated from the chapter |
+| `appendices/` | The online supplements to Appendix A: the full mapping from `tinyds` to pandas, SQL, Matplotlib, SciPy, statsmodels, scikit-learn, and R (Section A.10), and the full troubleshooting table (Section A.12) |
+| `CHECKSUMS.txt` | The SHA-256 hash of every file in `tinyds/` |
+| `ERRATA.md` | Corrections to the book and the code |
+
+**Building it yourself is the point.** `tinyds/` here is the finished library. The labs teach by having you type each module from its listings, run the tests, and break things on purpose to see what fails. Use this copy to check your work or to unblock yourself, not as a substitute (Appendix A, Section A.4).
+
+## Quick start
+
+You need **Python 3.10 or newer** (the book was tested on Python 3.14.6) and **NumPy** (tested with 2.5.2). Nothing else: SQL comes from Python's `sqlite3`, and the charts are SVG files that a web browser opens.
+
+```text
+git clone https://github.com/coastalbreeze-ai/data-science-book.git
+cd data-science-book
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install numpy
+```
+
+On Windows, also set `$env:PYTHONUTF8 = "1"` (Appendix A, Section A.2).
+
+**Run the tests** from this folder:
+
+```text
+python -m unittest discover -s tests      # all 360 tests
+python -m unittest tests.test_ch05        # one chapter's tests
+```
+
+**Run a lab script** from this folder. Charts land in `Figures/chNN/`, as the chapters say:
+
+```text
+python labs/ch02_tables_lab.py
+```
+
+Chapters 4 and 6 write data files to `raw/` (and Chapter 6 also to `clean/`), so run those two from an empty folder and delete it afterward:
+
+```text
+mkdir scratch
+cd scratch
+python ../labs/ch04_reading_data_lab.py
+```
+
+Each lab script puts this folder on Python's path itself, so `tinyds` imports from anywhere. Your own scripts should live in this folder, next to `tinyds`, or set `PYTHONPATH` to it (Appendix A, Section A.6).
+
+Printed numbers should match the book exactly, except timings and, on a different machine or BLAS library, the last digits of a few results (Appendix A, Section A.7).
+
+## Checking `data.py`
+
+The simulator generates every table the book analyzes, so a changed copy changes every number. Its SHA-256 hash must be the one printed in Appendix C, Section C.10:
+
+```text
+ba6835142273689964f98d22d356173e10ca9aaaf4c62a886a4964072841fd30
+```
+
+Check it with `sha256sum tinyds/data.py` (Linux), `shasum -a 256 tinyds/data.py` (macOS), or `(Get-FileHash tinyds\data.py).Hash` (Windows PowerShell). To check every file in the library, run `sha256sum -c CHECKSUMS.txt`. The repository's `.gitattributes` stops Git from converting line endings, which would change the hashes.
+
+## What's not here
+
+The solutions manual, the graded labs and their reference solutions, exam materials, slides, and other instructor materials are not in this repository. Instructors can request them by email at [instructors@coastalbreeze.ai](mailto:instructors@coastalbreeze.ai).
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE), copyright 2026 Kevin A. Lee. The book's text, including the appendix text in `appendices/`, is not covered by that license; it remains under the book's copyright, all rights reserved.
