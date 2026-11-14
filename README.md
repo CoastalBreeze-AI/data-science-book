@@ -8,7 +8,7 @@ This repository matches the **first printing, 2026**. Corrections are listed in 
 
 | Item | Contents |
 |---|---|
-| `tinyds/` | The complete library: 17 modules and an empty `__init__.py`. Each module is the concatenation of its listings, in book order (Appendix A, Table A.1), except `data.py`, the company simulator, which the book doesn't print |
+| `tinyds/` | The complete library: 17 modules and an empty `__init__.py`. The book prints the key parts of each module in its listings (Appendix A, Table A.1), with a `# ... omitted:` line where code is left out; this folder has every line. The company simulator, `data.py`, isn't printed at all |
 | `tests/` | The library's tests, one file per chapter from 2 to 16, plus `test_appc.py` for the simulator of Appendix C (Appendix A, Section A.5) |
 | `labs/` | Each chapter's lab listings that aren't module code, as one runnable script per chapter, generated from the chapter |
 | `appendices/` | The online supplements to Appendix A: the full mapping from `tinyds` to pandas, SQL, Matplotlib, SciPy, statsmodels, scikit-learn, and R (Section A.10), and the full troubleshooting table (Section A.12) |
