@@ -1,6 +1,6 @@
 # Data Science: Foundations, Algorithms, and Practice — Code
 
-The code for *Data Science: Foundations, Algorithms, and Practice*, by Kevin A. Lee, PhD, Book 1 of the Computer Science Series. The book teaches data science by building a small library, `tinyds`, from scratch in Python and NumPy, and applying it to a simulated subscription company whose true structure is known.
+The code for *Data Science: Foundations, Algorithms, and Practice*, by Kevin A. Lee, PhD, Book 2 of the Computer Science Series. The book teaches data science by building a small library, `tinyds`, from scratch in Python and NumPy, and applying it to a simulated subscription company whose true structure is known.
 
 This repository matches the **first printing, 2026**. Corrections are listed in [ERRATA.md](ERRATA.md).
 
