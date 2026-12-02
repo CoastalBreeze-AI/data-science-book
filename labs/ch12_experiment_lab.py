@@ -21,7 +21,8 @@ from tinyds.experiment import (analyze_ab, cuped, detectable_effect, sample_size
 
 exp = make_experiment()
 treated = exp["variant"] == "treatment"
-control = exp.where(~treated)  # stands in for the weeks before the test
+# stands in for the weeks before the test
+control = exp.where(~treated)
 print(f"{'outcome':<15}{'sd':>6}{'rho':>7}{'n for a 3% lift':>17}{'with CUPED':>12}"
       f"{'MDE at 10,000':>15}{'with CUPED':>12}")
 for week in (1, 4):
@@ -71,7 +72,8 @@ for week, truth in zip(weeks, EXPERIMENT_HOURS_LIFT):
     lifts["CUPED"].append(adjusted)
     print(f"{week:<6}{truth:6.3f}   {str(plain):<29}{adjusted}")
 
-# Did the effect shrink? Compare each user's week-1 and week-4 hours.
+# Did the effect shrink? Compare each user's week-1 and week-4
+# hours.
 fade = analyze_ab(exp["hours_week1"] - exp["hours_week4"], treated)
 print(f"week 1 minus week 4, difference between arms: {fade.diff} hours")
 
@@ -88,7 +90,8 @@ fig.save("Figures/ch12/fig12_04.svg")
 
 # ---- Listing 12.14 ----
 results = []
-for seed in range(1, 401):  # 400 more runs of the same experiment
+# 400 more runs of the same experiment
+for seed in range(1, 401):
     e = make_experiment(seed=seed)
     t = e["variant"] == "treatment"
     y = e["hours_week1"]

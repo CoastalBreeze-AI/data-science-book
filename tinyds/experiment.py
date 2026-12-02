@@ -17,7 +17,8 @@ from tinyds.prob import chi2_sf, norm_cdf, norm_ppf, norm_sf
 from tinyds.regress import OLS, add_constant
 
 
-# Planning --------------------------------------------------------------------
+# Planning
+# --------------------------------------------------------------------
 
 def _z_sum(alpha, power):
     """z for the test's level plus z for the power: every planning formula's core."""
@@ -46,11 +47,13 @@ def power_of(n, effect, sd, alpha=0.05):
     """
     se = sd * np.sqrt(2 / np.asarray(n, dtype=float))
     z = norm_ppf(1 - alpha / 2)
-    # Rejections in the wrong direction count too, though they are rare.
+    # Rejections in the wrong direction count too, though they
+    # are rare.
     return (norm_cdf(effect / se - z) + norm_cdf(-effect / se - z))[()]
 
 
-# Analysis --------------------------------------------------------------------
+# Analysis
+# --------------------------------------------------------------------
 
 class ABResult(NamedTuple):
     """A two-arm comparison: the arms' sizes and means, the difference
@@ -80,10 +83,12 @@ def analyze_ab(y, treated, level=0.95):
     y, treated = np.asarray(y, dtype=float), np.asarray(treated, dtype=bool)
     yt, yc = y[treated], y[~treated]
     mt, mc = float(yt.mean()), float(yc.mean())
-    vt, vc = yt.var(ddof=1) / yt.size, yc.var(ddof=1) / yc.size  # squared SEs
+    # squared SEs
+    vt, vc = yt.var(ddof=1) / yt.size, yc.var(ddof=1) / yc.size
     diff = mean_diff_interval(yt, yc, level)
     p = float(2 * norm_sf(abs(mt - mc) / math.sqrt(vt + vc)))
-    # Delta method: Var(mt / mc) is about (mt / mc)^2 (vt / mt^2 + vc / mc^2).
+    # Delta method: Var(mt / mc) is about (mt / mc)^2 (vt / mt^2
+    # + vc / mc^2).
     ratio = mt / mc
     half = z_critical(level) * ratio * math.sqrt(vt / mt ** 2 + vc / mc ** 2)
     lift = Interval(ratio - 1, ratio - 1 - half, ratio - 1 + half, level)
@@ -113,7 +118,8 @@ def srm_check(n_control, n_treatment, expected=0.5):
     return SRMResult(statistic, p_value, float(n_treatment / total))
 
 
-# Variance reduction and peeking ----------------------------------------------
+# Variance reduction and peeking
+# ----------------------------------------------
 
 def cuped(y, x):
     """CUPED: y - theta (x - mean(x)), with theta the slope of y on x.
@@ -145,7 +151,8 @@ def simulate_peeking(n_looks, n_per_look, effect=0.0, alpha=0.05, n_sims=10_000,
     in treatment, so with effect=0 every rejection is a false positive.
     """
     rng = np.random.default_rng(seed)
-    # A sum of m standard normal outcomes is normal with variance m, so each
+    # A sum of m standard normal outcomes is normal with
+    # variance m, so each
     # batch of users can be drawn as one number.
     shape, sd = (n_sims, n_looks), math.sqrt(n_per_look)
     sum_t = rng.normal(effect * n_per_look, sd, shape).cumsum(axis=1)

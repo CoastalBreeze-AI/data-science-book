@@ -26,8 +26,10 @@ import numpy as np
 
 from tinyds.table import Table, is_missing
 
-# Tokens that mean "no value" in many exports. Data sets add their own, such
-# as "unknown" or "-", so read_csv lets you pass a different tuple.
+# Tokens that mean "no value" in many exports. Data sets add
+# their own, such
+# as "unknown" or "-", so read_csv lets you pass a different
+# tuple.
 NA_VALUES = ("", "NA", "N/A", "n/a", "NaN", "nan", "NULL", "null", "None")
 
 TYPES = ("str", "int", "float", "date", "bool")
@@ -60,7 +62,8 @@ def infer_type(values):
         return "float"
     if all(_DATE.fullmatch(v) for v in values):
         try:
-            np.array(values, dtype="datetime64[D]")  # rejects 2024-02-30
+            # rejects 2024-02-30
+            np.array(values, dtype="datetime64[D]")
             return "date"
         except ValueError:
             return "str"
@@ -99,7 +102,8 @@ def _convert(name, raw, missing, kind, lines):
                          for v in out], dtype="datetime64[D]")
     if kind == "int" and not missing.any():
         return np.array(out, dtype=np.int64)
-    # An integer column with gaps becomes float, the only type with NaN.
+    # An integer column with gaps becomes float, the only type
+    # with NaN.
     return np.array([np.nan if v is None else v for v in out], dtype=float)
 
 
@@ -107,7 +111,8 @@ def _decode(data, encoding, path):
     """Decodes bytes strictly, so a wrong encoding fails instead of garbling."""
     codec = encoding
     if encoding.lower().replace("_", "-") in ("utf-8", "utf8"):
-        codec = "utf-8-sig"  # also removes a byte order mark, if present
+        # also removes a byte order mark, if present
+        codec = "utf-8-sig"
     try:
         return data.decode(codec)
     except UnicodeDecodeError as error:
@@ -169,7 +174,8 @@ def _format_column(column):
     """Formats a column as strings, writing every missing value as ''."""
     gone = is_missing(column)
     if column.dtype.kind == "f":
-        # repr gives the shortest text that reads back as the same float.
+        # repr gives the shortest text that reads back as the
+        # same float.
         return ["" if g else repr(float(v)) for v, g in zip(column, gone)]
     return ["" if g else str(v) for v, g in zip(column.tolist(), gone)]
 
@@ -302,8 +308,10 @@ def explode_json(records, field, key="id", sep="."):
     return Table.from_rows(rows, columns=columns)
 
 
-# Status codes that mean "try again later": too many requests, and server
-# errors that are usually temporary. Any other error is the client's fault,
+# Status codes that mean "try again later": too many requests,
+# and server
+# errors that are usually temporary. Any other error is the
+# client's fault,
 # and retrying it would only repeat the mistake.
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 
@@ -345,7 +353,8 @@ class ApiClient:
         self._rng = np.random.default_rng(seed)
 
     def __repr__(self):
-        # Never show the key, even in a traceback or a notebook cell.
+        # Never show the key, even in a traceback or a notebook
+        # cell.
         return f"ApiClient({self.base_url!r}, {len(self.log)} requests logged)"
 
     def url(self, path, **params):
@@ -356,7 +365,8 @@ class ApiClient:
     def _delay(self, attempt, retry_after):
         """Seconds to wait before the next attempt."""
         if retry_after and retry_after.isdigit():
-            return float(retry_after)  # the server's request comes first
+            # the server's request comes first
+            return float(retry_after)
         cap = min(self.max_wait, self.backoff * 2 ** attempt)
         return float(self._rng.uniform(0, cap))
 
@@ -373,7 +383,8 @@ class ApiClient:
             with error:
                 return error.code, error.read(), error.headers.get("Retry-After")
         except (urllib.error.URLError, TimeoutError, ConnectionError):
-            return None, b"", None  # no response at all: worth retrying
+            # no response at all: worth retrying
+            return None, b"", None
 
     def get(self, path, **params):
         """Fetches path with query params and returns the decoded JSON body."""

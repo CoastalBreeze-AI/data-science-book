@@ -20,7 +20,8 @@ from tinyds.io import NA_VALUES, read_csv, sha256_file
 
 company = make_company(seed=0)
 raw = write_raw_exports("raw", seed=0, company=company)
-# The SHA-256 hash of this file that Chapter 4 recorded in its manifest.
+# The SHA-256 hash of this file that Chapter 4 recorded in its
+# manifest.
 expected = "3f1be3620ff0a75dcd13921fba0effbb2c6890d10ca510491c1b3dc59704e2ba"
 print("export unchanged:", sha256_file(raw["files"]["customers"]) == expected)
 
@@ -119,7 +120,8 @@ except ValueError as error:
 plan = normalize_text(customers["plan"])
 print("plans:", dict(sorted(Counter(plan.tolist()).items())))
 
-# A spreadsheet dropped leading zeros, so a four-digit zip lost a 0.
+# A spreadsheet dropped leading zeros, so a four-digit zip lost
+# a 0.
 zip_code = np.array([z.zfill(5) if len(z) == 4 else z for z in customers["zip"]])
 restored = zip_code != customers["zip"]
 print("zips restored:", restored.sum(), "| their regions:",

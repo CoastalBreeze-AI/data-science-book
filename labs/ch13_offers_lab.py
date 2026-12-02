@@ -48,8 +48,10 @@ print(f"ATT: sample {np.mean((y1 - y0)[offer == 1]):+.4f}, "
 rng = np.random.default_rng(13)
 differences = []
 for _ in range(2000):
-    coin = rng.random(study.num_rows) < offer.mean()  # a randomized offer
-    outcome = np.where(coin, y1, y0)  # the world reveals one potential outcome
+    # a randomized offer
+    coin = rng.random(study.num_rows) < offer.mean()
+    # the world reveals one potential outcome
+    outcome = np.where(coin, y1, y0)
     differences.append(outcome[coin].mean() - outcome[~coin].mean())
 print(f"2,000 randomized versions: mean difference {np.mean(differences):+.4f}, "
       f"SD {np.std(differences):.4f}")
@@ -60,9 +62,12 @@ from tinyds.regress import OLS, add_constant
 
 rng = np.random.default_rng(4)
 n = 100_000
-hours = rng.normal(size=n)       # how much a customer watches (standardized)
-billing = rng.normal(size=n)     # how happy they are with billing
-responds = hours + billing + rng.normal(size=n) > 1.0  # answers a survey
+# how much a customer watches (standardized)
+hours = rng.normal(size=n)
+# how happy they are with billing
+billing = rng.normal(size=n)
+# answers a survey
+responds = hours + billing + rng.normal(size=n) > 1.0
 print(f"correlation, all customers {np.corrcoef(hours, billing)[0, 1]:+.3f}")
 print(f"correlation, respondents   "
       f"{np.corrcoef(hours[responds], billing[responds])[0, 1]:+.3f}")
@@ -77,7 +82,8 @@ from tinyds.causal import naive_effect, stratified_effect
 
 study = study.with_columns(
     electronic=(study["payment_method"] == "electronic").astype(float),
-    calls=np.minimum(study["support_calls"], 3),  # 0, 1, 2, and 3 or more
+    # 0, 1, 2, and 3 or more
+    calls=np.minimum(study["support_calls"], 3),
     tenure_band=np.searchsorted([6, 12, 24, 48], study["tenure_months"]).astype(float))
 print(f"naive {naive_effect(churned, offer):+.4f}")
 for strata in [["contract"], ["contract", "electronic"],
@@ -142,7 +148,8 @@ print(f"with a caliper of 0.2 SD: {len(tr)} matched, ATT "
 
 columns = ["contract", "support_calls", "tenure_months", "payment_method",
            "monthly_charges", "age"]
-matched_weights = np.where(offer == 1, 1.0, uses)  # a control counts once per use
+# a control counts once per use
+matched_weights = np.where(offer == 1, 1.0, uses)
 before = balance_table(study, "offer", columns)
 after = balance_table(study, "offer", columns, weights=matched_weights)
 weighted = balance_table(study, "offer", columns, weights=ipw_weights(offer, e))
@@ -157,7 +164,8 @@ for j, name in enumerate(before["column"]):
 fig = Figure(700, 360, "Covariate balance before and after adjustment",
              ylabel="Standardized mean difference, offered minus not")
 labels = ["m2m", "1-year", "2-year", "calls", "tenure", "bank", "card", "elec.",
-          "check", "charge", "age"]  # short names, in the order of the rows
+          # short names, in the order of the rows
+          "check", "charge", "age"]
 for label, table in [("unadjusted", before), ("matched", after),
                      ("IPW (ATE)", weighted)]:
     fig.scatter(labels, table["smd"], size=5.0, alpha=1.0, label=label)
@@ -199,10 +207,12 @@ company, company_truth = make_company(seed=0, return_truth=True)
 customers = company["customers"].join(
     company["subscriptions"].select("customer_id", "end_date"), on="customer_id")
 signup_month = customers["signup_date"].astype("datetime64[M]")
-end_month = customers["end_date"].astype("datetime64[M]")  # NaT if still active
+# NaT if still active
+end_month = customers["end_date"].astype("datetime64[M]")
 pieces = []
 for month in np.arange(np.datetime64("2024-01"), np.datetime64("2026-01")):
-    # At risk: joined before this month and hadn't cancelled before it.
+    # At risk: joined before this month and hadn't cancelled
+    # before it.
     rows = np.flatnonzero((signup_month < month)
                           & (np.isnat(end_month) | (end_month >= month)))
     pieces.append(Table(customer_id=customers["customer_id"][rows],

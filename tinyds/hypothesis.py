@@ -62,7 +62,8 @@ def _tail_pvalue(stat, sf, alternative):
     return float(min(1.0, 2 * sf(abs(stat))))
 
 
-# t-tests ---------------------------------------------------------------------
+# t-tests
+# ---------------------------------------------------------------------
 
 def t_test(x, mu=0.0, alternative="two-sided", level=0.95):
     """Student's one-sample t-test of H0: the population mean is mu.
@@ -105,7 +106,8 @@ def welch_t_test(x, y, alternative="two-sided", level=0.95):
                       mean_diff_interval(x, y, level), "Welch t")
 
 
-# Permutation tests -----------------------------------------------------------
+# Permutation tests
+# -----------------------------------------------------------
 
 def mean_difference(x, y):
     """mean(x) - mean(y), the default statistic of a permutation test."""
@@ -156,7 +158,8 @@ def permutation_test(x, y, statistic=mean_difference, n_perm=9999,
         x, y = _clean(x), _clean(y)
     observed = float(statistic(x, y))
     null = permutation_distribution(x, y, statistic, n_perm, paired, seed)
-    # Rearrangements that reproduce the data can differ from it by rounding.
+    # Rearrangements that reproduce the data can differ from it
+    # by rounding.
     tol = 1e-9 * max(1.0, abs(observed))
     greater = (1 + np.sum(null >= observed - tol)) / (n_perm + 1)
     less = (1 + np.sum(null <= observed + tol)) / (n_perm + 1)
@@ -166,7 +169,8 @@ def permutation_test(x, y, statistic=mean_difference, n_perm=9999,
     return TestResult(observed, float(p), math.nan, observed, None, name)
 
 
-# Tests for counts and effect sizes -------------------------------------------
+# Tests for counts and effect sizes
+# -------------------------------------------
 
 def expected_counts(counts):
     """The counts an r x c table would have, on average, under independence:
@@ -245,7 +249,8 @@ def cohens_d(x, y):
     return float((x.mean() - y.mean()) / math.sqrt(pooled))
 
 
-# Power and many tests ----------------------------------------------------------
+# Power and many tests
+# ----------------------------------------------------------
 
 class Power(NamedTuple):
     """The share of simulated tests that rejected, its Monte Carlo standard
@@ -288,12 +293,15 @@ def adjust_pvalues(pvalues, method="holm"):
     if method == "bonferroni":
         adjusted = ranked * m
     elif method == "holm":
-        # Step down: the i-th smallest is compared with alpha / (m - i + 1),
-        # and an adjusted p-value can't be smaller than the one before it.
+        # Step down: the i-th smallest is compared with alpha /
+        # (m - i + 1),
+        # and an adjusted p-value can't be smaller than the one
+        # before it.
         adjusted = np.maximum.accumulate(ranked * (m - rank + 1))
     elif method in ("bh", "by"):
         c = np.sum(1 / rank) if method == "by" else 1.0
-        # Step up: the i-th smallest is compared with alpha i / m, so take
+        # Step up: the i-th smallest is compared with alpha i /
+        # m, so take
         # running minima from the largest p-value down.
         adjusted = np.minimum.accumulate((ranked * m * c / rank)[::-1])[::-1]
     else:

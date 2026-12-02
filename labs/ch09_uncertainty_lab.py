@@ -26,7 +26,8 @@ print(f"population: {revenue.size:,} customers billed in 2025, "
       f"mean revenue {revenue.mean():.2f}, median {np.median(revenue):.2f}")
 
 rng = np.random.default_rng(16)
-audit = rng.choice(revenue, 400, replace=False)  # the analyst's sample
+# the analyst's sample
+audit = rng.choice(revenue, 400, replace=False)
 print("t interval:        ", t_interval(audit))
 print("bootstrap (BCa):   ", bootstrap(audit, np.mean, method="bca"))
 print("mean, 99% t:       ", t_interval(audit, level=0.99))

@@ -21,16 +21,20 @@ from tinyds.table import Table
 company = make_company(seed=0)
 customers = company["customers"].join(
     company["subscriptions"].drop("start_date"), on="customer_id")
-# Cancellation tickets are opened by customers already on their way out, so
-# they are left out of the count of support contacts (explained below).
+# Cancellation tickets are opened by customers already on their
+# way out, so
+# they are left out of the count of support contacts (explained
+# below).
 support = company["tickets"].where(company["tickets"]["category"] != "cancellation")
 counts = support.group("customer_id", tickets=("ticket_id", "size"))
 customers = customers.join(counts, on="customer_id", how="left")
 
 signup, end = customers["signup_date"], customers["end_date"]
 stopped = np.where(np.isnat(end), SNAPSHOT, end)
-# First-year churn is defined only for customers who could be watched for a
-# full year before the snapshot; for the rest it is missing, not zero.
+# First-year churn is defined only for customers who could be
+# watched for a
+# full year before the snapshot; for the rest it is missing, not
+# zero.
 watched = signup <= np.datetime64("2024-12-31")
 left_in_year = ~np.isnat(end) & ((end - signup).astype(int) <= 365)
 customers = customers.with_columns(
@@ -39,7 +43,8 @@ customers = customers.with_columns(
                    - signup.astype("datetime64[M]")).astype(float),
     churned=(~np.isnat(end)).astype(float),
     churn_1y=np.where(watched, left_in_year, np.nan),
-    tickets=np.nan_to_num(customers["tickets"]),  # no ticket rows means zero
+    # no ticket rows means zero
+    tickets=np.nan_to_num(customers["tickets"]),
     signup_year=signup.astype("datetime64[Y]").astype(str))
 print(repr(customers))
 
@@ -156,7 +161,8 @@ for a, b in [("premium", "basic"), ("standard", "basic"), ("premium", "standard"
 # ---- Listing 7.10 ----
 from tinyds.explore import stratified_rates
 
-# Berkeley, fall 1973, the six largest departments (published counts).
+# Berkeley, fall 1973, the six largest departments (published
+# counts).
 dept = ["A", "B", "C", "D", "E", "F"]
 men_applied = [825, 560, 325, 417, 191, 373]
 men_admitted = [512, 353, 120, 138, 53, 22]
@@ -170,8 +176,10 @@ for sex, applied, admitted in [("men", men_applied, men_admitted),
 berkeley = Table.from_rows(rows, columns=["dept", "sex", "admitted"])
 rates = stratified_rates(berkeley, "admitted", by="sex", within="dept")
 rounded(rates).show()
-# Direct standardization: weight each department's rate by its share of all
-# applicants, so that men and women are compared with the same department mix.
+# Direct standardization: weight each department's rate by its
+# share of all
+# applicants, so that men and women are compared with the same
+# department mix.
 share = (rates["n_men"][1:] + rates["n_women"][1:]) / berkeley.num_rows
 for sex in ["men", "women"]:
     print(f"{sex:<6} crude {rates[sex][0]:.3f}  standardized "
@@ -201,7 +209,8 @@ checked, reversed_all, reversed_most = 0, [], []
 for by, within in itertools.permutations(factors, 2):
     rates = stratified_rates(watched, "churn_1y", by=by, within=within)
     for a, b in itertools.combinations(np.unique(watched[by]), 2):
-        gap = rates[a] - rates[b]  # gap[0] is overall, the rest by stratum
+        # gap[0] is overall, the rest by stratum
+        gap = rates[a] - rates[b]
         flipped = np.sign(gap[1:]) == -np.sign(gap[0])
         checked += 1
         if flipped.all():
@@ -258,7 +267,8 @@ daily = company["daily"]
 streamed = daily["hours_streamed"]
 print("lowest day:", daily["date"][np.argmin(streamed)], f"{streamed.min():.1f} hours")
 per_customer = streamed / daily["active"]
-# Compare each day with the same weekday in the four weeks before it.
+# Compare each day with the same weekday in the four weeks
+# before it.
 expected = np.full(daily.num_rows, np.nan)
 for i in range(28, daily.num_rows):
     expected[i] = np.median(per_customer[i - 28:i:7])

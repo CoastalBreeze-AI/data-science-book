@@ -26,11 +26,13 @@ daily = make_company()["daily"]
 dates, hours = daily["date"], daily["hours_streamed"]
 signups = daily["signups"].astype(float)
 
-# Anomalies: days whose remainder is far from typical, in robust units.
+# Anomalies: days whose remainder is far from typical, in robust
+# units.
 remainder = decompose(np.log(hours), 7)["remainder"]
 z = robust_z(remainder)
 flagged = np.flatnonzero(np.abs(z) > 4.5)
-month_day = np.array([str(d)[5:] for d in dates])  # "12-25" for December 25
+# "12-25" for December 25
+month_day = np.array([str(d)[5:] for d in dates])
 holiday = np.isin(month_day, ["12-24", "12-25", "12-31", "01-01"])
 print(f"{flagged.size} days flagged, {holiday[flagged].sum()} of them holidays "
       "(Dec 24, 25, 31, Jan 1); the others:")
@@ -52,11 +54,13 @@ year = dates.astype("datetime64[Y]").astype(int) + 1970
 bands = {}
 print(f"{'model':<24}{'width h=1':>10}{'h=28':>7}{'2024':>7}{'2025':>7}{'Dec':>6}")
 for name, model in models.items():
-    # Errors from weekly origins in 2023, using only data before 2024.
+    # Errors from weekly origins in 2023, using only data before
+    # 2024.
     _, past_f, past_a = backtest(signups[:first], model, calibrate, H, step=7)
     lo, hi = interval_from_errors(past_a - past_f, level=0.8)
     origins, forecasts, actuals = backtest(signups, model, first, H)
-    target = origins[:, None] + np.arange(H)  # the row of each forecast day
+    # the row of each forecast day
+    target = origins[:, None] + np.arange(H)
     inside = (actuals >= forecasts + lo) & (actuals <= forecasts + hi)
     december = dates[target].astype("datetime64[M]").astype(int) % 12 == 11
     print(f"{name:<24}{hi[0] - lo[0]:10.1f}{hi[-1] - lo[-1]:7.1f}"
@@ -81,7 +85,8 @@ for name in ["Holt-Winters, no trend", "AR(14)"]:
     forecast = models[name](signups[:origin], H)
     lo, hi = bands[name]
     fig.line(future, forecast, width=1.8, label=name)
-    fig.band(future, forecast + lo, forecast + hi)  # 80% interval, same color
+    # 80% interval, same color
+    fig.band(future, forecast + lo, forecast + hi)
 fig.line(future, signup_rate(future), color="#999999", width=1.2, dash="7 3 2 3",
          label="true expected signups")
 fig.legend()

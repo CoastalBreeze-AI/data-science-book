@@ -60,7 +60,8 @@ from tinyds.plot import Figure
 tickets = company["tickets"].join(
     company["subscriptions"].select("customer_id", "end_date"), on="customer_id")
 ended = ~np.isnat(tickets["end_date"])
-# Days from each ticket to the customer's end date (NaN if still active).
+# Days from each ticket to the customer's end date (NaN if still
+# active).
 lead = np.where(ended, (tickets["end_date"] - tickets["opened"]).astype(float),
                 np.nan)
 for category in ["billing", "technical", "account", "cancellation"]:
@@ -87,8 +88,10 @@ from tinyds.predict import count_by_customer, window_end
 cutoff, day = np.datetime64("2024-12-31"), np.timedelta64(1, "D")
 ids, y = table["customer_id"], table["churned"]
 cancels = tickets.where(tickets["category"] == "cancellation")
-after = (cutoff + day, window_end(cutoff, 6))       # inside the label window
-before = (window_end(cutoff, -6) + day, cutoff)     # the six months before
+# inside the label window
+after = (cutoff + day, window_end(cutoff, 6))
+# the six months before
+before = (window_end(cutoff, -6) + day, cutoff)
 features = {
     "tickets after cutoff": count_by_customer(tickets, ids, "opened", *after),
     "cancellation tickets after": count_by_customer(cancels, ids, "opened", *after),
@@ -105,7 +108,8 @@ from tinyds.predict import train_test_split
 
 data = table.drop("customer_id")
 train, test = train_test_split(data, test_size=0.2, seed=0, stratify="churned")
-# The test set is put aside until the lab. Models are compared on val.
+# The test set is put aside until the lab. Models are compared
+# on val.
 fit, val = train_test_split(train, test_size=0.25, seed=1, stratify="churned")
 for name, part in [("train", train), ("  fit", fit), ("  val", val), ("test", test)]:
     print(f"{name:<6}{part.num_rows:5d} rows, churn rate {part['churned'].mean():.3f}")
@@ -117,7 +121,8 @@ from tinyds.predict import MajorityBaseline, encode, precision_recall, standardi
 NUMERIC = ["tenure_months", "monthly_charges", "support_calls", "age"]
 CATEGORICAL = ["contract", "payment_method", "region"]
 X_fit, names, categories = encode(fit, NUMERIC, CATEGORICAL)
-X_val, _, _ = encode(val, NUMERIC, CATEGORICAL, categories)  # training categories
+# training categories
+X_val, _, _ = encode(val, NUMERIC, CATEGORICAL, categories)
 y_fit, y_val = fit["churned"], val["churned"]
 print(f"X_fit is {X_fit.shape[0]} x {X_fit.shape[1]}:", ", ".join(names[:5]), "...")
 
@@ -133,7 +138,8 @@ for name, guess in [("majority: nobody churns", majority.predict(X_val)),
 # ---- Listing 15.8 ----
 from tinyds.predict import KNNClassifier, roc_auc
 
-Z_fit, Z_val = standardize(X_fit, X_val)  # means and sds from the fit rows only
+# means and sds from the fit rows only
+Z_fit, Z_val = standardize(X_fit, X_val)
 ks = [1, 3, 5, 9, 15, 25, 41, 65, 101, 151]
 results = {"standardized": [], "raw": []}
 for k in ks:
@@ -163,11 +169,13 @@ print(fig)
 from tinyds.regress import Logit, design_matrix
 
 terms = NUMERIC + CATEGORICAL
-levels = {c: list(categories[c]) for c in CATEGORICAL}  # the fit rows' levels
+# the fit rows' levels
+levels = {c: list(categories[c]) for c in CATEGORICAL}
 A_fit, terms_out = design_matrix(fit, terms, levels=levels)
 A_val, _ = design_matrix(val, terms, levels=levels)
 logit = Logit().fit(A_fit, y_fit, terms_out)
-p_logit = logit.predict_proba(A_val)[:, 1]  # column 1 is P(churned = 1)
+# column 1 is P(churned = 1)
+p_logit = logit.predict_proba(A_val)[:, 1]
 knn = KNNClassifier(k=25).fit(Z_fit, y_fit)
 p_knn = knn.predict_proba(Z_val)[:, 1]
 for name, p in [("logistic regression", p_logit), ("25-nearest neighbors", p_knn)]:
@@ -264,8 +272,10 @@ for name, b, se, truth in zip(names, fitted.coef_, fitted.se_, make_churn_truth)
 
 
 # ---- Listing 15.20 ----
-# The same split with customer_id kept (same rows: same seed and strata),
-# plus the leaky count of cancellation tickets opened after the cutoff.
+# The same split with customer_id kept (same rows: same seed and
+# strata),
+# plus the leaky count of cancellation tickets opened after the
+# cutoff.
 leaky = table.with_column("cancels_after", features["cancellation tickets after"])
 train_ids, test_ids = train_test_split(leaky, test_size=0.2, seed=0, stratify="churned")
 y_train, y_test = train["churned"], test["churned"]
@@ -282,7 +292,8 @@ X_train, _, cats = encode(train, NUMERIC, CATEGORICAL)
 X_test, _, _ = encode(test, NUMERIC, CATEGORICAL, cats)
 Z_train, Z_test = standardize(X_train, X_test)
 deployed = test_ids.with_column("cancels_after", np.zeros(test.num_rows))
-june = churn_table(company, cutoff="2024-06-30")  # labels known by 2024-12-31
+# labels known by 2024-12-31
+june = churn_table(company, cutoff="2024-06-30")
 scores = {
     "majority baseline": MajorityBaseline().fit(Z_train, y_train)
                          .predict_proba(Z_test)[:, 1],

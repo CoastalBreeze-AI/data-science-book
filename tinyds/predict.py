@@ -27,7 +27,8 @@ def _month(dates):
 def window_end(cutoff, months):
     """The last day of the calendar month that is months after cutoff's month."""
     month = np.datetime64(cutoff, "D").astype("datetime64[M]")
-    after = month + np.timedelta64(months + 1, "M")  # the month after that one
+    # the month after that one
+    after = month + np.timedelta64(months + 1, "M")
     return after.astype("datetime64[D]") - np.timedelta64(1, "D")
 
 
@@ -41,7 +42,8 @@ def count_by_customer(events, ids, column, start, end):
                         & (when <= np.datetime64(end, "D")))
     counts = rows.group("customer_id", n=("customer_id", "size"))
     joined = Table(customer_id=ids).join(counts, on="customer_id", how="left")
-    return np.nan_to_num(joined["n"].astype(float))  # no match means no events
+    # no match means no events
+    return np.nan_to_num(joined["n"].astype(float))
 
 
 def churn_table(company, cutoff="2024-12-31", horizon_months=6, calls_months=6,
@@ -61,7 +63,8 @@ def churn_table(company, cutoff="2024-12-31", horizon_months=6, calls_months=6,
         company["customers"].select("customer_id", "birth_date", "region"),
         on="customer_id")
     end = subs["end_date"]
-    # NaT compares False with everything, so test for it before comparing.
+    # NaT compares False with everything, so test for it before
+    # comparing.
     active = (subs["start_date"] <= cutoff) & (np.isnat(end) | (end > cutoff))
     subs = subs.where(active)
     ids, end = subs["customer_id"], subs["end_date"]
@@ -76,7 +79,8 @@ def churn_table(company, cutoff="2024-12-31", horizon_months=6, calls_months=6,
 
     birth = subs["birth_date"]
     months_old = _month(cutoff) - _month(birth)
-    # Before this month's birthday, the last whole month isn't complete.
+    # Before this month's birthday, the last whole month isn't
+    # complete.
     months_old = months_old - (_day(cutoff) < _day(birth))
     churned = ~np.isnat(end) & (end <= window_end(cutoff, horizon_months))
 
@@ -139,7 +143,8 @@ def standardize(train, *others):
     in others. Returns the rescaled arrays in the order given.
     """
     mean, scale = train.mean(axis=0), train.std(axis=0)
-    scale = np.where(scale > 0, scale, 1.0)  # leave a constant column alone
+    # leave a constant column alone
+    scale = np.where(scale > 0, scale, 1.0)
     return tuple((X - mean) / scale for X in (train, *others))
 
 
@@ -182,14 +187,17 @@ class KNNClassifier:
         k = min(self.k, len(self.X_))
         squared = (self.X_ ** 2).sum(axis=1)
         found = []
-        # Work in batches, so that the distance matrix never holds more than
+        # Work in batches, so that the distance matrix never
+        # holds more than
         # batch_size * len(X_) numbers.
         for start in range(0, len(X), self.batch_size):
             Q = X[start:start + self.batch_size]
-            # |q - x|^2 = |q|^2 - 2 q.x + |x|^2, and |q|^2 doesn't change
+            # |q - x|^2 = |q|^2 - 2 q.x + |x|^2, and |q|^2
+            # doesn't change
             # which x is nearest, so it is left out.
             d = squared[None, :] - 2 * Q @ self.X_.T
-            # argpartition finds the k smallest without sorting them all.
+            # argpartition finds the k smallest without sorting
+            # them all.
             found.append(np.argpartition(d, k - 1, axis=1)[:, :k])
         return np.vstack(found)
 
@@ -230,7 +238,8 @@ def roc_curve(y_true, score):
     y_true, score = np.asarray(y_true), np.asarray(score, dtype=float)
     order = np.argsort(-score, kind="stable")
     score, positive = score[order], y_true[order] == 1
-    last = np.r_[np.flatnonzero(np.diff(score)), len(score) - 1]  # end of each tie
+    # end of each tie
+    last = np.r_[np.flatnonzero(np.diff(score)), len(score) - 1]
     tp = np.cumsum(positive)[last]
     fp = last + 1 - tp
     return (np.r_[0.0, fp / (~positive).sum()], np.r_[0.0, tp / positive.sum()],

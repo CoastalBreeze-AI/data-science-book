@@ -41,7 +41,8 @@ def _fillable(column):
         return column, ""
     if kind == "M":
         return column, np.datetime64("NaT", "D")
-    # Integers and booleans have no missing value, so they become floats.
+    # Integers and booleans have no missing value, so they
+    # become floats.
     return column.astype(float), np.nan
 
 
@@ -91,7 +92,8 @@ class Table(dict):
     def __setitem__(self, name, values):
         column = np.asarray(values)
         if column.dtype == object:
-            # A list with None or Python dates in it arrives as an object array.
+            # A list with None or Python dates in it arrives as
+            # an object array.
             column = _to_column(column.tolist())
         if column.ndim != 1:
             raise ValueError(f"column {name!r} must be 1-D, not {column.ndim}-D")
@@ -132,7 +134,8 @@ class Table(dict):
             return len(column)
         return 0
 
-    # Choosing columns --------------------------------------------------------
+    # Choosing columns
+    # --------------------------------------------------------
 
     def select(self, *names):
         """Returns a Table with only the named columns, in the order given."""
@@ -171,7 +174,8 @@ class Table(dict):
             result = result.with_column(name, values)
         return result
 
-    # Choosing and ordering rows ----------------------------------------------
+    # Choosing and ordering rows
+    # ----------------------------------------------
 
     def where(self, mask):
         """Returns the rows where mask, a boolean array, is True."""
@@ -195,9 +199,12 @@ class Table(dict):
         names = _as_list(by)
         flags = (descending if isinstance(descending, (list, tuple))
                  else [descending] * len(names))
-        # np.lexsort sorts by its last key first, so keys are listed from the
-        # least to the most important. Replacing each column by its rank among
-        # the distinct values lets strings and dates be reversed by negation.
+        # np.lexsort sorts by its last key first, so keys are
+        # listed from the
+        # least to the most important. Replacing each column by
+        # its rank among
+        # the distinct values lets strings and dates be reversed
+        # by negation.
         keys = []
         for name, flag in reversed(list(zip(names, flags))):
             _, rank = np.unique(self[name], return_inverse=True)
@@ -209,7 +216,8 @@ class Table(dict):
         """Returns the first n rows."""
         return Table({name: column[:n] for name, column in self.items()})
 
-    # Grouping and joining ----------------------------------------------------
+    # Grouping and joining
+    # ----------------------------------------------------
 
     def group(self, by, **aggregates):
         """Returns one row per distinct value of by, sorted by it.
@@ -233,14 +241,19 @@ class Table(dict):
             for name in aggregates:
                 result[name] = np.array([], dtype=float)
             return result
-        # Number the distinct keys 0, 1, 2, ... in sorted order. With several
-        # key columns, number each distinct combination of their numbers.
+        # Number the distinct keys 0, 1, 2, ... in sorted order.
+        # With several
+        # key columns, number each distinct combination of their
+        # numbers.
         codes = np.column_stack([np.unique(self[k], return_inverse=True)[1]
                                  for k in keys])
         group_of_row = np.unique(codes, axis=0, return_inverse=True)[1].ravel()
-        # Sorting rows by group number puts each group's rows next to each
-        # other, so each group is a segment found where the number changes.
-        # The sort is stable, so rows keep their original order in a group.
+        # Sorting rows by group number puts each group's rows
+        # next to each
+        # other, so each group is a segment found where the
+        # number changes.
+        # The sort is stable, so rows keep their original order
+        # in a group.
         order = np.argsort(group_of_row, kind="stable")
         sorted_groups = group_of_row[order]
         starts = np.flatnonzero(np.r_[True, sorted_groups[1:] != sorted_groups[:-1]])
@@ -261,7 +274,8 @@ class Table(dict):
         if how not in ("inner", "left"):
             raise ValueError("how must be 'inner' or 'left'")
         keys = _as_list(on)
-        # A hash index of the right table: each key maps to its row numbers.
+        # A hash index of the right table: each key maps to its
+        # row numbers.
         index = {}
         for j, key in enumerate(_key_tuples(other, keys)):
             if key is not None:
@@ -283,13 +297,15 @@ class Table(dict):
             if name in keys:
                 continue
             if unmatched:
-                # Append one missing value, so that row number -1 selects it.
+                # Append one missing value, so that row number
+                # -1 selects it.
                 column, missing = _fillable(column)
                 column = np.append(column, np.array([missing], dtype=column.dtype))
             result[name + suffix if name in self else name] = column[right_rows]
         return result
 
-    # Rows, display, and conversion -------------------------------------------
+    # Rows, display, and conversion
+    # -------------------------------------------
 
     def row(self, i):
         """Returns row i as a dict of Python values (NaT becomes None)."""
@@ -318,7 +334,8 @@ class Table(dict):
             return False
         for name, column in self.items():
             theirs = other[name]
-            # Strings of different widths (<U5 and <U9) can hold equal values.
+            # Strings of different widths (<U5 and <U9) can hold
+            # equal values.
             strings = column.dtype.kind == theirs.dtype.kind == "U"
             if not (strings or column.dtype == theirs.dtype):
                 return False
@@ -342,7 +359,8 @@ class Table(dict):
                   for name, col in zip(shown, cells)]
 
         def line(parts):
-            # Numbers align right so their digits line up; text aligns left.
+            # Numbers align right so their digits line up; text
+            # aligns left.
             return "  ".join(p.rjust(w) if right else p.ljust(w)
                              for p, w, right in zip(parts, widths, numeric)).rstrip()
 
@@ -375,13 +393,15 @@ def _aggregate(values, starts, how):
     if how == "count":
         return counts
     if how in ("sum", "mean"):
-        # reduceat adds each segment in one compiled pass. Missing values
+        # reduceat adds each segment in one compiled pass.
+        # Missing values
         # count as 0 in the sum and are left out of the count.
         sums = np.add.reduceat(np.where(present, values, 0).astype(float), starts)
         if how == "sum":
             return sums
         return np.where(counts > 0, sums / np.maximum(counts, 1), np.nan)
-    # The remaining summaries loop over groups, not rows, which is fast
+    # The remaining summaries loop over groups, not rows, which
+    # is fast
     # enough unless there are very many small groups.
     _, missing = _fillable(values)
     results = []
@@ -395,7 +415,8 @@ def _aggregate(values, starts, how):
         elif how == "median":
             results.append(np.median(segment))
         else:
-            # Sorting works for strings and dates as well as numbers.
+            # Sorting works for strings and dates as well as
+            # numbers.
             ordered = np.sort(segment)
             results.append(ordered[0] if how == "min" else ordered[-1])
     return np.array(results)
@@ -406,7 +427,8 @@ def _key_tuples(table, keys):
     missing = np.zeros(table.num_rows, dtype=bool)
     for key in keys:
         missing |= is_missing(table[key])
-    # tolist() gives Python values, so 1 and 1.0 hash and compare as equal.
+    # tolist() gives Python values, so 1 and 1.0 hash and
+    # compare as equal.
     for i, key in enumerate(zip(*[table[k].tolist() for k in keys])):
         yield None if missing[i] else key
 

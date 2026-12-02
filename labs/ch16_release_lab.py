@@ -89,11 +89,13 @@ for quasi in [["region"], ["zip"], ["birth_year"], ["birth_date"],
 
 
 # ---- Listing 16.4 ----
-# The "de-identified" release: the churn population without names or emails.
+# The "de-identified" release: the churn population without
+# names or emails.
 release = pop.join(customers.select("customer_id", "zip", "birth_date"),
                    on="customer_id")
 release = release.select("customer_id", "zip", "birth_date", "plan", "churned")
-# Public information about a random tenth of all customers, with names.
+# Public information about a random tenth of all customers, with
+# names.
 rng = np.random.default_rng(16)
 public = customers.take(rng.choice(customers.num_rows, customers.num_rows // 10,
                                    replace=False))
@@ -115,7 +117,8 @@ from tinyds.plot import Figure
 from tinyds.privacy import randomized_response, rr_epsilon, rr_estimate
 from tinyds.report import write_text
 
-# The sensitive fact: did the customer pay any 2024 invoice over 14 days late?
+# The sensitive fact: did the customer pay any 2024 invoice over
+# 14 days late?
 inv = company["invoices"]
 in_2024 = inv.where(inv["invoice_date"].astype("datetime64[Y]")
                     == np.datetime64("2024", "Y"))
@@ -180,7 +183,8 @@ def build_report(folder, seed=0, cutoff="2024-12-31", horizon_months=6,
     fig.errorbar(rates["contract"], rates["rate"], rates["low"], rates["high"])
     paths = [os.path.join(folder, name) for name in
              ["churn_by_contract.svg", "rates.csv", "results.json"]]
-    write_text(fig.to_svg(), paths[0])  # fixed line endings, like fig.save
+    # fixed line endings, like fig.save
+    write_text(fig.to_svg(), paths[0])
     write_csv(rates, paths[1])
     write_json({"customers": pop.num_rows, "churn_rate": pop["churned"].mean(),
                 "gap": gap.estimate, "gap_low": gap.low, "gap_high": gap.high},
@@ -255,7 +259,8 @@ same = (share["rate"] == 0) | (share["rate"] == 1)
 print(f"classes where everyone has the same churned value: {same.sum()}, "
       f"holding {share['n'][same].sum()} customers")
 
-# The attacker generalizes the public list the same way and tries again.
+# The attacker generalizes the public list the same way and
+# tries again.
 coarse = public.with_columns(birth_date=generalize_date(public["birth_date"],
                                                          levels["birth_date"]))
 tries = coarse.join(safe.rename({"customer_id": "matched_id"}), on=quasi)

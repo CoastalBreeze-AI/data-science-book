@@ -13,16 +13,22 @@ from xml.sax.saxutils import escape
 
 import numpy as np
 
-# The Okabe-Ito palette, ordered so that the colors easiest to see on white come
-# first. Yellow is nearly invisible as a thin line, so it comes last but one.
+# The Okabe-Ito palette, ordered so that the colors easiest to
+# see on white come
+# first. Yellow is nearly invisible as a thin line, so it comes
+# last but one.
 OKABE_ITO = {"blue": "#0072B2", "orange": "#E69F00", "green": "#009E73",
              "vermillion": "#D55E00", "purple": "#CC79A7", "sky": "#56B4E9",
              "yellow": "#F0E442", "black": "#000000"}
 PALETTE = list(OKABE_ITO.values())
-# Dash patterns and marker shapes that go with the colors, so that series can be
-# told apart without color: in grayscale print, and by readers who confuse two of
-# the colors. None is a solid line. A marker's points are offsets in units of its
-# size, chosen so that every shape has about the area of the circle.
+# Dash patterns and marker shapes that go with the colors, so
+# that series can be
+# told apart without color: in grayscale print, and by readers
+# who confuse two of
+# the colors. None is a solid line. A marker's points are
+# offsets in units of its
+# size, chosen so that every shape has about the area of the
+# circle.
 DASHES = [None, "7 3", "2 2", "7 3 2 3"]
 MARKERS = {"circle": None,
            "square": [(-0.89, -0.89), (0.89, -0.89), (0.89, 0.89), (-0.89, 0.89)],
@@ -30,7 +36,8 @@ MARKERS = {"circle": None,
            "diamond": [(0, -1.25), (1.25, 0), (0, 1.25), (-1.25, 0)]}
 INK, MUTED, GRID = "#222222", "#666666", "#E5E5E5"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-CHAR = 0.6  # average glyph width as a fraction of the font size, for layout
+# average glyph width as a fraction of the font size, for layout
+CHAR = 0.6
 
 
 def nice_number(x, round_result=True):
@@ -54,7 +61,8 @@ def nice_ticks(lo, hi, n=5):
         half = abs(lo) / 2 or 0.5
         lo, hi = lo - half, hi + half
     step = nice_number(nice_number(hi - lo, False) / max(n - 1, 1))
-    # The small offsets keep rounding error from adding an extra tick.
+    # The small offsets keep rounding error from adding an extra
+    # tick.
     first, last = math.floor(lo / step + 1e-9), math.ceil(hi / step - 1e-9)
     decimals = max(0, -math.floor(math.log10(step)))
     return np.round(np.arange(first, last + 1) * step, decimals)
@@ -88,7 +96,8 @@ def date_ticks(lo, hi, n=6):
                       ("Y", 20))
     every = np.arange(lo.astype(f"datetime64[{unit}]"),
                       hi.astype(f"datetime64[{unit}]") + np.timedelta64(1, unit))
-    offset = 4 if step == 7 else 0  # day 0 (1970-01-01) was a Thursday
+    # day 0 (1970-01-01) was a Thursday
+    offset = 4 if step == 7 else 0
     ticks = every[(every.astype(np.int64) - offset) % step == 0].astype("datetime64[D]")
     ticks = ticks[(ticks >= lo) & (ticks <= hi)]
     text = [str(t) for t in ticks]
@@ -325,7 +334,8 @@ def _draw(panel, xs, ys, box, show_x, show_y, clip):
     x0, y0, w, h = box
     out = [f'<defs><clipPath id="{clip}"><rect x="{x0:.1f}" y="{y0:.1f}" '
            f'width="{w:.1f}" height="{h:.1f}"/></clipPath></defs>']
-    for t, s in zip(ys.ticks, ys.labels):  # gridlines first, under the data
+    # gridlines first, under the data
+    for t, s in zip(ys.ticks, ys.labels):
         y = y0 + h - ys(t) * h
         out.append(_line(x0, y, x0 + w, y, GRID))
         if show_y:
@@ -380,7 +390,8 @@ def _draw(panel, xs, ys, box, show_x, show_y, clip):
             out.append(_line(x0, y[0][0], x0 + w, y[0][0], color, 1.2, lay["dash"]))
         elif kind == "vline":
             out.append(_line(x[0], y0, x[0], y0 + h, color, 1.2, lay["dash"]))
-        elif kind == "text":  # drawn after the clipped group, so never cut off
+        # drawn after the clipped group, so never cut off
+        elif kind == "text":
             labels.append(_text(x[0], y[0][0], lay["s"], lay["size"], color,
                                 lay["anchor"]))
     out.append("</g>")
@@ -473,9 +484,12 @@ class Figure:
         self.legend_title = None  # None means no legend
 
     def __getattr__(self, name):
-        # Python calls this only when normal lookup fails. It forwards
-        # fig.scatter(...) and the like to the panel of a one-panel figure, and
-        # returns the figure instead of the panel, so calls can be chained.
+        # Python calls this only when normal lookup fails. It
+        # forwards
+        # fig.scatter(...) and the like to the panel of a
+        # one-panel figure, and
+        # returns the figure instead of the panel, so calls can
+        # be chained.
         panels = self.__dict__.get("panels", [])
         if len(panels) == 1 and not name.startswith("_"):
             method = getattr(panels[0], name)
@@ -510,7 +524,8 @@ class Figure:
                 hi = max(e[1][1] for e in used)
                 for e in ext:
                     e[axis] = (used[0][0], (lo, hi))
-        n = max(3, min(5, int(self.width / self.ncols / 110)))  # x ticks fit width
+        # x ticks fit width
+        n = max(3, min(5, int(self.width / self.ncols / 110)))
         return [(_scale(ex, p.xlim, c, n), _scale(ey, p.ylim, ()))
                 for p, c, (ex, ey) in zip(self.panels, cats, ext)]
 
@@ -521,7 +536,8 @@ class Figure:
         nrows = math.ceil(n / ncols)
         widest = max([len(s) for _, ys in scales for s in ys.labels] + [1])
         tick_w = 8 + 11 * CHAR * widest
-        items = {}  # the first layer with each label, if there is a legend
+        # the first layer with each label, if there is a legend
+        items = {}
         for lay in (lay for p in self.panels for lay in p.layers):
             if self.legend_title is not None and lay["label"] is not None:
                 items.setdefault(str(lay["label"]), lay)
@@ -531,7 +547,8 @@ class Figure:
         top = 12 + (28 if self.title else 0)
         left = 12 + (20 if self.ylabel else 0) + (tick_w if self.sharey else 0)
         bottom = 10 + (20 if self.xlabel else 0) + (18 if self.sharex else 0)
-        right = legend_w + max(18, 8 + 11 * CHAR * last / 2)  # room for half a label
+        # room for half a label
+        right = legend_w + max(18, 8 + 11 * CHAR * last / 2)
         gap, vgap = (20 if ncols > 1 else 0), (8 if nrows > 1 else 0)
         pad_left = 0 if self.sharey else tick_w
         pad_top = 20 if any(p.title for p in self.panels) else 6
@@ -547,10 +564,13 @@ class Figure:
             row, col = divmod(i, ncols)
             box = (left + col * cell_w + pad_left, top + row * cell_h + pad_top,
                    cell_w - pad_left - gap, cell_h - pad_top - pad_bottom - vgap)
-            show_x = not self.sharex or i + ncols >= n  # nothing below it
+            # nothing below it
+            show_x = not self.sharex or i + ncols >= n
             out += _draw(panel, xs, ys, box, show_x, not self.sharey or col == 0,
                          f"{tag}{i}")
-        if self.title:  # shrink a long title rather than let it run off the edge
+        # shrink a long title rather than let it run off the
+        # edge
+        if self.title:
             size = min(16.0, (W - 24) / (CHAR * len(self.title)))
             out.append(_text(12, 30, self.title, round(size, 1), weight="bold"))
         if self.xlabel:
@@ -574,8 +594,10 @@ class Figure:
         folder = os.path.dirname(path)
         if folder:
             os.makedirs(folder, exist_ok=True)
-        # newline="\n" writes the same bytes on every operating system, so a
-        # figure's checksum doesn't depend on where it was made (Chapter 16).
+        # newline="\n" writes the same bytes on every operating
+        # system, so a
+        # figure's checksum doesn't depend on where it was made
+        # (Chapter 16).
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(self.to_svg())
         return path

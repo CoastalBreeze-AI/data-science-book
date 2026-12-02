@@ -17,7 +17,8 @@ def _present(values):
     return values[~np.isnan(values)]
 
 
-# Quantiles and robust summaries -----------------------------------------------
+# Quantiles and robust summaries
+# -----------------------------------------------
 
 def quantile(values, q):
     """Returns the q-th quantile (0 <= q <= 1) of values, ignoring NaNs.
@@ -64,7 +65,8 @@ def robust_z(values):
     return (values - np.nanmedian(values)) / mad(values)
 
 
-# Summaries of whole tables ------------------------------------------------------
+# Summaries of whole tables
+# ------------------------------------------------------
 
 def _is_numeric(column):
     return column.dtype.kind in "iuf"
@@ -119,7 +121,8 @@ def profile(table, top=3):
                "top": _top_values(present, top) if len(present) else "",
                "min": "", "median": "", "max": ""}
         if len(present) and column.dtype.kind in "iufM":
-            # Dates are numbered by day, so their quantiles are dates too.
+            # Dates are numbered by day, so their quantiles are
+            # dates too.
             days = present.astype("int64") if column.dtype.kind == "M" else present
             lo, mid, hi = quantile(days, [0, 0.5, 1])
             if column.dtype.kind == "M":
@@ -131,7 +134,8 @@ def profile(table, top=3):
     return Table.from_rows(rows)
 
 
-# Distributions of one variable ---------------------------------------------------
+# Distributions of one variable
+# ---------------------------------------------------
 
 def bin_edges(values, bins="fd"):
     """Returns histogram bin edges for values, ignoring NaNs.
@@ -226,7 +230,8 @@ def ecdf_table(values, points):
     return Table(x=points, share_at_or_below=np.atleast_1d(F(points)))
 
 
-# Two variables -------------------------------------------------------------------
+# Two variables
+# -------------------------------------------------------------------
 
 def rank(values):
     """Returns the ranks 1..n of values, giving tied values their average rank.
@@ -239,10 +244,12 @@ def rank(values):
     x = values[present]
     order = np.argsort(x, kind="stable")
     sorted_x = x[order]
-    # Each run of equal values gets the mean of the positions it occupies.
+    # Each run of equal values gets the mean of the positions it
+    # occupies.
     starts = np.flatnonzero(np.r_[True, sorted_x[1:] != sorted_x[:-1]])
     ends = np.r_[starts[1:], len(x)]
-    average = (starts + ends + 1) / 2  # mean of positions start+1 .. end
+    # mean of positions start+1 .. end
+    average = (starts + ends + 1) / 2
     r = np.empty(len(x))
     r[order] = np.repeat(average, ends - starts)
     ranks[present] = r
@@ -305,7 +312,8 @@ def crosstab(table, row, col, normalize=None):
     return result
 
 
-# Comparing groups ----------------------------------------------------------------
+# Comparing groups
+# ----------------------------------------------------------------
 
 def standardized_difference(a, b):
     """The difference in means of a and b over the pooled sd,
@@ -339,7 +347,8 @@ def stratified_rates(table, outcome, by, within):
     return result
 
 
-# Densities -------------------------------------------------------------------------
+# Densities
+# -------------------------------------------------------------------------
 
 def silverman_bandwidth(values):
     """Silverman's rule of thumb, 0.9 min(s, IQR / 1.34) n^(-1/5)."""
@@ -359,7 +368,8 @@ def kde(values, grid, bandwidth="silverman", lower=None):
     h = silverman_bandwidth(x) if bandwidth == "silverman" else float(bandwidth)
     grid = np.asarray(grid, dtype=float)
     density = np.zeros(grid.shape)
-    centers = [x] if lower is None else [x, 2 * lower - x]  # mirror images
+    # mirror images
+    centers = [x] if lower is None else [x, 2 * lower - x]
     # Work in chunks so the grid-by-data matrix stays small.
     for start in range(0, len(x), 2000):
         for c in centers:
@@ -371,7 +381,8 @@ def kde(values, grid, bandwidth="silverman", lower=None):
     return density
 
 
-# Choosing a bandwidth by cross-validation (Chapter 7, Advanced) -----------------
+# Choosing a bandwidth by cross-validation (Chapter 7, Advanced)
+# -----------------
 
 def lscv_score(values, h, step=None):
     """The least-squares cross-validation score of a Gaussian KDE.
@@ -387,9 +398,11 @@ def lscv_score(values, h, step=None):
     centers, weight = np.unique(x, return_counts=True)
     d2 = ((centers[:, None] - centers[None, :]) / h) ** 2
     pairs = weight[:, None] * weight[None, :]
-    # The convolution of two N(0, h^2) kernels is an N(0, 2 h^2) density.
+    # The convolution of two N(0, h^2) kernels is an N(0, 2 h^2)
+    # density.
     integral = np.sum(pairs * np.exp(-d2 / 4)) / (np.sqrt(4 * np.pi) * n ** 2 * h)
-    # The n pairs (i, i) are removed: each contributes exp(0) = 1.
+    # The n pairs (i, i) are removed: each contributes exp(0) =
+    # 1.
     leave_one_out = (np.sum(pairs * np.exp(-d2 / 2)) - n) / np.sqrt(2 * np.pi)
     return integral - 2 * leave_one_out / (n * (n - 1) * h)
 

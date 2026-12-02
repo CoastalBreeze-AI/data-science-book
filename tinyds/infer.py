@@ -72,7 +72,8 @@ def t_critical(level, df):
     return float(t_ppf(0.5 + level / 2, df))
 
 
-# Intervals for means and proportions ----------------------------------------
+# Intervals for means and proportions
+# ----------------------------------------
 
 def t_interval(values, level=0.95):
     """Student's t interval for a population mean: mean +/- t * s / sqrt(n).
@@ -114,24 +115,29 @@ def proportion_interval(k, n, level=0.95, method="wilson"):
     if method == "wald":
         center, half = p, z * np.sqrt(p * (1 - p) / n)
     elif method == "wilson":
-        # The ends are the p0 values that put k/n exactly z standard errors
-        # away, where the standard error is computed at p0 itself.
+        # The ends are the p0 values that put k/n exactly z
+        # standard errors
+        # away, where the standard error is computed at p0
+        # itself.
         center = (k + z * z / 2) / (n + z * z)
         half = z * np.sqrt(n) / (n + z * z) * np.sqrt(p * (1 - p) + z * z / (4 * n))
     elif method == "agresti-coull":
-        # Add z^2/2 successes and z^2/2 failures (about 2 and 2), then use Wald.
+        # Add z^2/2 successes and z^2/2 failures (about 2 and
+        # 2), then use Wald.
         n_adj = n + z * z
         center = (k + z * z / 2) / n_adj
         half = z * np.sqrt(center * (1 - center) / n_adj)
     else:
         raise ValueError(f"unknown method {method!r}")
     low, high = np.clip(center - half, 0, 1), np.clip(center + half, 0, 1)
-    # At k = 0 or k = n the formulas give 0 or 1 up to rounding; make it exact.
+    # At k = 0 or k = n the formulas give 0 or 1 up to rounding;
+    # make it exact.
     low, high = np.where(k == 0, 0.0, low), np.where(k == n, 1.0, high)
     return Interval(p[()], low[()], high[()], level)
 
 
-# The bootstrap --------------------------------------------------------------
+# The bootstrap
+# --------------------------------------------------------------
 
 def _apply(statistic, data):
     return float(statistic(*data) if isinstance(data, tuple) else statistic(data))
@@ -186,7 +192,8 @@ def bootstrap(data, statistic, n_boot=2000, level=0.95, method="percentile",
     elif method == "bca":
         if isinstance(data, tuple):
             raise ValueError("bca needs a single sample")
-        # z0 measures median bias: the share of replicates below the estimate.
+        # z0 measures median bias: the share of replicates below
+        # the estimate.
         share = np.mean(reps < estimate) + 0.5 * np.mean(reps == estimate)
         z0 = norm_ppf(np.clip(share, 1 / n_boot, 1 - 1 / n_boot))
         a = _acceleration(np.asarray(data), statistic)
@@ -198,7 +205,8 @@ def bootstrap(data, statistic, n_boot=2000, level=0.95, method="percentile",
     return Interval(estimate, float(low), float(high), level)
 
 
-# Checking coverage by simulation --------------------------------------------
+# Checking coverage by simulation
+# --------------------------------------------
 
 class Coverage(NamedTuple):
     """The share of simulated intervals that covered the truth, with its

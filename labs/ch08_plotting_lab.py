@@ -19,7 +19,8 @@ from tinyds.data import PROMO_START, make_company, signup_rate
 from tinyds.plot import Figure
 
 company = make_company()
-daily = company["daily"].take(np.arange(5, 2192))  # from Monday, 2020-01-06
+# from Monday, 2020-01-06
+daily = company["daily"].take(np.arange(5, 2192))
 weeks = daily.num_rows // 7
 week_start = daily["date"][:weeks * 7:7]
 actual = daily["signups"][:weeks * 7].reshape(weeks, 7).sum(axis=1)
@@ -56,7 +57,8 @@ tenure = (cutoff.astype("datetime64[M]")
 bands = np.array(["0-6", "7-12", "13-24", "25-48", "49+"])
 table = at_risk.with_columns(
     band=bands[np.searchsorted([6, 12, 24, 48], tenure)],
-    churned=(at_risk["end_date"] < horizon).astype(float))  # NaT compares False
+    # NaT compares False
+    churned=(at_risk["end_date"] < horizon).astype(float))
 
 
 def churn_by_band(panel, rows):
@@ -65,7 +67,8 @@ def churn_by_band(panel, rows):
     order = [list(g["band"]).index(b) for b in bands]
     n, rate = g["n"][order], g["rate"][order]
     se = np.sqrt(rate * (1 - rate) / n)
-    low, high = np.maximum(rate - 2 * se, 0), rate + 2 * se  # a rate is never < 0
+    # a rate is never < 0
+    low, high = np.maximum(rate - 2 * se, 0), rate + 2 * se
     panel.bar(bands, rate).errorbar(bands, rate, low, high, color=INK)
     print(f"{panel.title:<15}" + "".join(f"{r:7.3f}" for r in rate)
           + "   n = " + " ".join(str(k) for k in n))

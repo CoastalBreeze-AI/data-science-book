@@ -35,8 +35,10 @@ def sqlite_type(column):
     if kind == "f":
         return "REAL"
     if kind == "M":
-        # A declared type containing none of INT, CHAR, CLOB, TEXT, BLOB,
-        # REAL, FLOA, or DOUB gets NUMERIC affinity, which leaves ISO date
+        # A declared type containing none of INT, CHAR, CLOB,
+        # TEXT, BLOB,
+        # REAL, FLOA, or DOUB gets NUMERIC affinity, which
+        # leaves ISO date
         # text alone. The name records what the column holds.
         return "DATE"
     return "TEXT"
@@ -72,15 +74,18 @@ def to_sqlite(tables, conn=None, primary_keys=None, foreign_keys=None):
     conn, the database is a new one in memory.
     """
     conn = sqlite3.connect(":memory:") if conn is None else conn
-    # SQLite checks foreign keys only when asked to, once per connection.
+    # SQLite checks foreign keys only when asked to, once per
+    # connection.
     conn.execute("PRAGMA foreign_keys = ON")
     primary_keys = primary_keys or {}
     foreign_keys = foreign_keys or {}
     for name, table in tables.items():
         key = primary_keys.get(name, [])
         key = [key] if isinstance(key, str) else list(key)
-        # SQLite lets a PRIMARY KEY column hold NULL, an old bug it keeps for
-        # compatibility, so key columns are declared NOT NULL explicitly.
+        # SQLite lets a PRIMARY KEY column hold NULL, an old bug
+        # it keeps for
+        # compatibility, so key columns are declared NOT NULL
+        # explicitly.
         lines = [f"{_quote(c)} {sqlite_type(table[c])}"
                  + (" NOT NULL" if c in key else "") for c in table]
         if key:
@@ -90,7 +95,8 @@ def to_sqlite(tables, conn=None, primary_keys=None, foreign_keys=None):
                          f"{_quote(other)} ({_quote(other_column)})")
         columns = [_python_values(table[c]) for c in table]
         marks = ", ".join("?" * len(columns))
-        # One transaction per table: all its rows go in, or none do.
+        # One transaction per table: all its rows go in, or none
+        # do.
         with conn:
             conn.execute(f"CREATE TABLE {_quote(name)} (\n    "
                          + ",\n    ".join(lines) + "\n)")
@@ -105,7 +111,8 @@ def _column_from_sqlite(values, parse_dates=True):
     if all(isinstance(v, int) for v in present):
         if present and len(present) == len(values):
             return np.array(values, dtype=np.int64)
-        # An all-NULL column also lands here and becomes all NaN.
+        # An all-NULL column also lands here and becomes all
+        # NaN.
         return np.array([np.nan if v is None else v for v in values], dtype=float)
     if all(isinstance(v, (int, float)) for v in present):
         return np.array([np.nan if v is None else v for v in values], dtype=float)
@@ -113,7 +120,8 @@ def _column_from_sqlite(values, parse_dates=True):
             and all(ISO_DATE.fullmatch(v) for v in present)):
         return np.array(["NaT" if v is None else v for v in values],
                         dtype="datetime64[D]")
-    # Text, or a mix of types (SQLite allows that): everything becomes text.
+    # Text, or a mix of types (SQLite allows that): everything
+    # becomes text.
     return np.array(["" if v is None else str(v) for v in values], dtype=str)
 
 
@@ -125,7 +133,8 @@ def query(conn, sql, params=(), parse_dates=True):
     With parse_dates=False, ISO date text stays text.
     """
     cursor = conn.execute(sql, params)
-    if cursor.description is None:  # a statement that returns no rows
+    # a statement that returns no rows
+    if cursor.description is None:
         return Table()
     names = [d[0] for d in cursor.description]
     if len(set(names)) < len(names):
@@ -157,9 +166,12 @@ def describe_schema(conn):
 
 def explain(conn, sql, params=()):
     """Returns SQLite's plan for a query as indented text, one step a line."""
-    # sqlite3 caches prepared statements by their text, and a cached EXPLAIN
-    # keeps the plan it was prepared with even after an index is created or
-    # dropped. A comment that differs on every call forces a fresh plan.
+    # sqlite3 caches prepared statements by their text, and a
+    # cached EXPLAIN
+    # keeps the plan it was prepared with even after an index is
+    # created or
+    # dropped. A comment that differs on every call forces a
+    # fresh plan.
     marker = f" /* plan {next(_plans)} */"
     steps = conn.execute("EXPLAIN QUERY PLAN " + sql + marker, params).fetchall()
     depth = {0: -1}
@@ -170,14 +182,17 @@ def explain(conn, sql, params=()):
     return "\n".join(lines)
 
 
-# The company's database --------------------------------------------------
+# The company's database
+# --------------------------------------------------
 
 COMPANY_KEYS = {
     "customers": "customer_id",
-    "subscriptions": "customer_id",       # one subscription per customer
+    # one subscription per customer
+    "subscriptions": "customer_id",
     "invoices": "invoice_id",
     "tickets": "ticket_id",
-    "usage": ["customer_id", "month"],    # one row per customer-month
+    # one row per customer-month
+    "usage": ["customer_id", "month"],
     "daily": "date",
 }
 COMPANY_FOREIGN_KEYS = {

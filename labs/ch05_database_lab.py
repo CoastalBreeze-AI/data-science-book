@@ -17,7 +17,8 @@ import numpy as np
 
 from tinyds.sql import company_database, describe_schema, query
 
-conn = company_database()  # make_company(seed=0), loaded into SQLite in memory
+# make_company(seed=0), loaded into SQLite in memory
+conn = company_database()
 print(query(conn, "SELECT sqlite_version() AS version").row(0))
 schema = describe_schema(conn)
 schema.where(np.isin(schema["table"], ["customers", "invoices"])).show(20)
@@ -30,7 +31,8 @@ import sqlite3
 def attempt(sql):
     """Runs one statement and reports whether SQLite accepted it."""
     try:
-        with conn:  # commit if it works, roll back if it doesn't
+        # commit if it works, roll back if it doesn't
+        with conn:
             conn.execute(sql)
         print("accepted:", sql)
     except sqlite3.IntegrityError as error:
@@ -41,7 +43,8 @@ attempt("INSERT INTO customers (customer_id, name) VALUES ('C000001', 'Copy')")
 attempt("INSERT INTO customers (customer_id, name) VALUES (NULL, 'Nobody')")
 attempt("INSERT INTO invoices VALUES ('I9999999', 'C999999', '2025-12-01', 30, NULL)")
 
-# Declared types are only suggestions in SQLite. See what INTEGER does to a zip.
+# Declared types are only suggestions in SQLite. See what
+# INTEGER does to a zip.
 scratch = sqlite3.connect(":memory:")
 scratch.execute("CREATE TABLE t (zip_integer INTEGER, zip_text TEXT)")
 scratch.execute("INSERT INTO t VALUES ('01701', '01701')")

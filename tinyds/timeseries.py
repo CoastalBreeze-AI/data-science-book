@@ -19,7 +19,8 @@ def resample(dates, values, freq="W", how="sum"):
     dates = np.asarray(dates, dtype="datetime64[D]")
     values = np.asarray(values, dtype=float)
     if freq == "W":
-        # Day 0, 1970-01-01, was a Thursday, so Monday is 3 days later.
+        # Day 0, 1970-01-01, was a Thursday, so Monday is 3 days
+        # later.
         start = dates - ((dates.astype(int) + 3) % 7).astype("timedelta64[D]")
     elif freq in ("M", "Y"):
         start = dates.astype(f"datetime64[{freq}]").astype("datetime64[D]")
@@ -50,7 +51,8 @@ def rolling(values, window, how="mean", center=False):
         return out
     windows = np.lib.stride_tricks.sliding_window_view(values, window)
     if how == "std":
-        stat = windows.std(axis=1, ddof=1)  # the sample sd, as in Table.group
+        # the sample sd, as in Table.group
+        stat = windows.std(axis=1, ddof=1)
     else:
         stat = {"mean": np.mean, "median": np.median, "sum": np.sum}[how](
             windows, axis=1)
@@ -86,8 +88,10 @@ def decompose(values, period):
     if period % 2:
         trend = rolling(values, period, center=True)
     else:
-        # An even window has no middle value, so average two adjacent windows
-        # (a "2 x m" moving average), which centers the result on a period.
+        # An even window has no middle value, so average two
+        # adjacent windows
+        # (a "2 x m" moving average), which centers the result
+        # on a period.
         trailing = rolling(values, period)
         trend = np.full(n, np.nan)
         trend[period // 2:n - period // 2] = (trailing[period - 1:-1]
@@ -128,7 +132,8 @@ def _smooth(y, alpha, beta, gamma, m):
     sse = 0.0
     for t in range(m, len(y)):
         s = season[t % m]
-        before = level + trend  # the level expected for t, before seeing y[t]
+        # the level expected for t, before seeing y[t]
+        before = level + trend
         error = y[t] - (before + s)
         sse += error * error
         new_level = alpha * (y[t] - s) + (1 - alpha) * before
@@ -191,7 +196,8 @@ def forecast_ar(history, coef, h):
     p = len(coef) - 1
     path = list(np.asarray(history[-p:], dtype=float))
     for _ in range(h):
-        lags = np.array(path[-1:-p - 1:-1])  # the last p values, newest first
+        # the last p values, newest first
+        lags = np.array(path[-1:-p - 1:-1])
         path.append(coef[0] + coef[1:] @ lags)
     return np.array(path[p:])
 
@@ -220,7 +226,8 @@ def accuracy(actual, forecast, scale=None):
     actual = np.asarray(actual, dtype=float)
     error = actual - np.asarray(forecast, dtype=float)
     with np.errstate(divide="ignore", invalid="ignore"):
-        ape = np.abs(error / actual)  # infinite wherever the actual is zero
+        # infinite wherever the actual is zero
+        ape = np.abs(error / actual)
     out = {"MAE": float(np.mean(np.abs(error))),
            "RMSE": float(np.sqrt(np.mean(error ** 2))),
            "MAPE": float(100 * np.mean(ape))}

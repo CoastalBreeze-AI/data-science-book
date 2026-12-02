@@ -72,7 +72,9 @@ for name, a, b in checks:
 from tinyds.plot import Figure, OKABE_ITO
 
 age = (cutoff - people["birth_date"]).astype(int) / 365.25
-family = []  # (name, segment, comparison group, real effect in the generator?)
+# (name, segment, comparison group, real effect in the
+# generator?)
+family = []
 for z in np.unique(people["zip"]):
     seg = people["zip"] == z
     own_region = people["region"] == people["region"][seg][0]
@@ -107,7 +109,8 @@ for i in order[real[order] & ~bh[order]]:
     print(f"  {family[i][0]:<29} p = {p[i]:.2f}")
 
 m, rank = len(p), np.arange(1, len(p) + 1)
-shown = np.maximum(p[order], 1e-6)  # the smallest p-values sit on the floor
+# the smallest p-values sit on the floor
+shown = np.maximum(p[order], 1e-6)
 fig = Figure(640, 340, "42 segment comparisons of six-month churn, sorted",
              xlabel="Rank of p-value", ylabel="p-value (log scale)",
              yscale="log", ylim=(1e-6, 1))

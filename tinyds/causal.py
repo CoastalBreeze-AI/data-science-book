@@ -40,7 +40,8 @@ def stratified_effect(table, treatment, outcome, strata, estimand="ate"):
     t = _binary(table[treatment], treatment)
     y = np.asarray(table[outcome], dtype=float)
     code = np.zeros(table.num_rows, dtype=int)
-    for name in strata:  # one integer code per combination of values
+    # one integer code per combination of values
+    for name in strata:
         levels, inverse = np.unique(table[name], return_inverse=True)
         code = code * len(levels) + inverse
     keys, first, stratum = np.unique(code, return_index=True, return_inverse=True)
@@ -192,7 +193,8 @@ def match(t, e, caliper=None):
     controls = np.flatnonzero(t == 0)
     controls = controls[np.argsort(score[controls], kind="stable")]
     sorted_scores = score[controls]
-    # The nearest control is just below or just above each treated score.
+    # The nearest control is just below or just above each
+    # treated score.
     right = np.searchsorted(sorted_scores, score[treated_rows])
     left = np.clip(right - 1, 0, len(controls) - 1)
     right = np.clip(right, 0, len(controls) - 1)
@@ -237,7 +239,8 @@ def bootstrap(statistic, table, n_boot=200, seed=0, level=0.95, cluster=None):
     n = table.num_rows
     if cluster is not None:
         _, inverse = np.unique(table[cluster], return_inverse=True)
-        order = np.argsort(inverse, kind="stable")  # rows grouped by cluster
+        # rows grouped by cluster
+        order = np.argsort(inverse, kind="stable")
         sizes = np.bincount(inverse)
         starts = np.cumsum(sizes) - sizes
     replicates = np.empty(n_boot)

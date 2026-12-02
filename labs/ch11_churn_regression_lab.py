@@ -22,8 +22,10 @@ customers = company["customers"].join(
     company["subscriptions"].drop("start_date"), on="customer_id")
 jan, jul = np.datetime64("2025-01-01"), np.datetime64("2025-07-01")
 
-# The 2025 customers: signed up before 2025 and still active at the snapshot,
-# so every one of them was watched for all twelve months of the year.
+# The 2025 customers: signed up before 2025 and still active at
+# the snapshot,
+# so every one of them was watched for all twelve months of the
+# year.
 year = customers.where(np.isnat(customers["end_date"])
                        & (customers["signup_date"] < jan))
 tickets = company["tickets"].where(company["tickets"]["opened"] >= jan)
@@ -42,7 +44,8 @@ year = (year.join(tickets.group("customer_id", tickets=("ticket_id", "size")),
         .join(month_hours("2025-03-01", "march"), on="customer_id")
         .join(month_hours("2025-04-01", "april"), on="customer_id"))
 year = year.with_columns(
-    tickets=np.nan_to_num(year["tickets"]),  # no ticket rows means no tickets
+    # no ticket rows means no tickets
+    tickets=np.nan_to_num(year["tickets"]),
     age=np.floor((jul - year["birth_date"]).astype(int) / 365.25),
     tenure=(np.datetime64("2025-12") - year["signup_date"].astype("datetime64[M]"))
     .astype(float))
@@ -124,8 +127,10 @@ full = OLS().fit(A, year["tickets"], names)
 rounded(full.summary()).show()
 print(f"R^2 {full.r2_:.3f}")
 
-# Holding the others fixed, by hand: remove from both the charge and the
-# tickets the part that the other columns explain, then regress residual on
+# Holding the others fixed, by hand: remove from both the charge
+# and the
+# tickets the part that the other columns explain, then regress
+# residual on
 # residual (the Frisch-Waugh-Lovell theorem).
 others = np.delete(A, 1, axis=1)
 charge_left = OLS().fit(others, year["monthly_charge"]).resid_
@@ -135,7 +140,8 @@ print(f"slope of residual on residual: {fwl:.6f}")
 
 
 # ---- Listing 11.7 ----
-year = year.with_columns(age_65=year["age"] - 65,  # centered at the threshold
+# centered at the threshold
+year = year.with_columns(age_65=year["age"] - 65,
                          senior=(year["age"] >= 65).astype(float))
 A, names = design_matrix(year, ["monthly_charge", "region", "age_65", "senior",
                                 "age_65:senior"], reference={"region": "north"})
@@ -145,7 +151,8 @@ print(f"R^2 {hinge.r2_:.3f}")
 
 
 # ---- Listing 11.8 ----
-bands = np.arange(20, 95, 5)  # five-year age bands, 20-24 to 90-94
+# five-year age bands, 20-24 to 90-94
+bands = np.arange(20, 95, 5)
 band = bands[np.searchsorted(bands, year["age"], side="right") - 1]
 fig = Figure(640, 340, "Mean residual by age band, two models of tickets in 2025",
              xlabel="Age in mid-2025 (start of five-year band)",
@@ -194,8 +201,10 @@ adjusted = OLS().fit(A_long, watched["churn_1y"], long_names)
 for model in [crude, adjusted]:
     rounded(model.summary(kind="HC1").select("term", "coef", "se", "lo", "hi")).show()
 
-# The omitted-variable formula: regress each omitted column on the included
-# ones, and combine the slopes with the omitted columns' coefficients.
+# The omitted-variable formula: regress each omitted column on
+# the included
+# ones, and combine the slopes with the omitted columns'
+# coefficients.
 delta = np.array([OLS().fit(A_short, A_long[:, j]).coef_[1] for j in (2, 3)])
 print("slopes of the contract dummies on age_10:", np.round(delta, 4))
 print(f"adjusted + bias = {adjusted.coef_[1]:.5f} + {adjusted.coef_[2:] @ delta:.5f}"
@@ -258,8 +267,10 @@ def customer_months(customers, tickets):
     first = month_number(customers["signup_date"])
     end = customers["end_date"]
     last = np.where(np.isnat(end), 71, month_number(end))
-    # Tickets per customer and month, accumulated so that a window of months
-    # is a difference: before[i, t] counts customer i's tickets before month t.
+    # Tickets per customer and month, accumulated so that a
+    # window of months
+    # is a difference: before[i, t] counts customer i's tickets
+    # before month t.
     row = dict(zip(customers["customer_id"], range(n)))
     counts = np.zeros((n, 72))
     np.add.at(counts, ([row[c] for c in tickets["customer_id"]],
@@ -292,7 +303,8 @@ print(f"{honest.num_rows:,} customer-months, {int(honest['cancel'].sum()):,} "
       f"cancellations")
 
 TERMS = ["locked_in", "tenure", "charge", "tickets", "electronic", "age", "price"]
-TRUTH = dict(HAZARD, price=PRICE_CHANGE_LOGIT)  # the generator's coefficients
+# the generator's coefficients
+TRUTH = dict(HAZARD, price=PRICE_CHANGE_LOGIT)
 fits = {}
 for label, panel, terms in [("true form", honest, TERMS),
                             ("no contract", honest, TERMS[1:]),
@@ -323,7 +335,8 @@ for label in ["true form", "no contract"]:
     j = [model.names_.index(t) for t in terms]
     truth = np.array([TRUTH[t] for t in terms])
     summary = model.summary()
-    # Dividing by a negative truth flips an interval, so sort its ends.
+    # Dividing by a negative truth flips an interval, so sort
+    # its ends.
     ends = np.column_stack([summary["lo"][j], summary["hi"][j]]) / truth[:, None]
     ends = np.sort(ends, axis=1)
     fig.errorbar(terms, model.coef_[j] / truth, ends[:, 0], ends[:, 1], label=label)

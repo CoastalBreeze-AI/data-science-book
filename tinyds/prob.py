@@ -28,7 +28,8 @@ def _out(x):
     return np.asarray(x)[()]
 
 
-# The normal distribution ----------------------------------------------------
+# The normal distribution
+# ----------------------------------------------------
 
 def norm_pdf(x, mu=0.0, sigma=1.0):
     """The density of the normal distribution with mean mu and sd sigma."""
@@ -39,8 +40,10 @@ def norm_pdf(x, mu=0.0, sigma=1.0):
 def norm_cdf(x, mu=0.0, sigma=1.0):
     """P(X <= x) for a normal X. NumPy has no erf, so math.erfc is vectorized."""
     z = (np.asarray(x, dtype=float) - mu) / sigma
-    # Phi(z) = erfc(-z / sqrt(2)) / 2. Using erfc instead of 1 + erf keeps
-    # full relative accuracy far into the lower tail, where 1 + erf cancels.
+    # Phi(z) = erfc(-z / sqrt(2)) / 2. Using erfc instead of 1 +
+    # erf keeps
+    # full relative accuracy far into the lower tail, where 1 +
+    # erf cancels.
     return _out(0.5 * _erfc(-z / math.sqrt(2)))
 
 
@@ -50,7 +53,8 @@ def norm_sf(x, mu=0.0, sigma=1.0):
     return _out(0.5 * _erfc(z / math.sqrt(2)))
 
 
-# Coefficients of P. J. Acklam's rational approximation to the normal
+# Coefficients of P. J. Acklam's rational approximation to the
+# normal
 # quantile (2003), whose relative error is below 1.15e-9.
 _A = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
       1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00]
@@ -70,8 +74,10 @@ def norm_ppf(p, mu=0.0, sigma=1.0):
     """
     p = np.asarray(p, dtype=float)
     with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
-        # The center uses one formula in q = p - 1/2; the tails use another,
-        # in sqrt(-2 log tail), and symmetry gives the upper tail.
+        # The center uses one formula in q = p - 1/2; the tails
+        # use another,
+        # in sqrt(-2 log tail), and symmetry gives the upper
+        # tail.
         q = p - 0.5
         central = q * np.polyval(_A, q * q) / np.polyval(_B, q * q)
         tail = np.minimum(p, 1 - p)
@@ -86,11 +92,14 @@ def norm_ppf(p, mu=0.0, sigma=1.0):
     return _out(mu + sigma * x)
 
 
-# Special functions ----------------------------------------------------------
+# Special functions
+# ----------------------------------------------------------
 
 def _nonzero(v):
-    # Lentz's method divides by these quantities; nudging an exact zero to a
-    # tiny number is the standard fix, and it doesn't change the result.
+    # Lentz's method divides by these quantities; nudging an
+    # exact zero to a
+    # tiny number is the standard fix, and it doesn't change the
+    # result.
     return v if abs(v) > _TINY else _TINY
 
 
@@ -99,7 +108,8 @@ def _beta_cf(a, b, x):
     c, d = 1.0, 1.0 / _nonzero(1 - (a + b) * x / (a + 1))
     h = d
     for m in range(1, _MAX_ITER):
-        # Each step applies an even term and then an odd term of the fraction.
+        # Each step applies an even term and then an odd term of
+        # the fraction.
         for coef in (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)),
                      -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1))):
             d = 1.0 / _nonzero(1 + coef * d)
@@ -117,7 +127,8 @@ def _betainc(a, b, x):
         return 1.0
     log_front = (math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
                  + a * math.log(x) + b * math.log1p(-x))
-    # The fraction converges fast when x < (a + 1) / (a + b + 2). Otherwise
+    # The fraction converges fast when x < (a + 1) / (a + b +
+    # 2). Otherwise
     # use the symmetry I_x(a, b) = 1 - I_(1-x)(b, a).
     if x < (a + 1) / (a + b + 2):
         return math.exp(log_front) * _beta_cf(a, b, x) / a
@@ -190,8 +201,10 @@ def _invert(cdf, p, lo, hi):
         lo = 2 * lo - 1
     while cdf(hi) < p:
         hi = 2 * hi + 1
-    # Stop at a relative width, so tiny answers (near 0) are found as
-    # precisely as large ones; the second test ends the search at 0 itself.
+    # Stop at a relative width, so tiny answers (near 0) are
+    # found as
+    # precisely as large ones; the second test ends the search
+    # at 0 itself.
     while hi - lo > 1e-14 * max(abs(lo), abs(hi)) and hi - lo > 1e-300:
         mid = 0.5 * (lo + hi)
         if cdf(mid) < p:
@@ -201,7 +214,8 @@ def _invert(cdf, p, lo, hi):
     return 0.5 * (lo + hi)
 
 
-# Student's t and chi-square -------------------------------------------------
+# Student's t and chi-square
+# -------------------------------------------------
 
 def t_pdf(x, df):
     """The density of Student's t distribution with df degrees of freedom."""
@@ -211,10 +225,14 @@ def t_pdf(x, df):
 
 
 def _t_cdf(x, df):
-    # P(|T| > |x|) = I_w(df / 2, 1 / 2) with w = df / (df + x^2), which also
-    # equals 1 - I_(1-w)(1 / 2, df / 2). Near 0, w rounds to 1 and loses the
-    # information in x, so there the second form is used. For |x| < 1 the
-    # probability is above 0.3, so subtracting from 1 loses nothing.
+    # P(|T| > |x|) = I_w(df / 2, 1 / 2) with w = df / (df +
+    # x^2), which also
+    # equals 1 - I_(1-w)(1 / 2, df / 2). Near 0, w rounds to 1
+    # and loses the
+    # information in x, so there the second form is used. For
+    # |x| < 1 the
+    # probability is above 0.3, so subtracting from 1 loses
+    # nothing.
     if x * x < 1:
         both_tails = 1 - _betainc(0.5, df / 2, x * x / (df + x * x))
     else:
@@ -269,7 +287,8 @@ def chi2_ppf(p, df):
     return _out(np.vectorize(solve, otypes=[float])(p, df))
 
 
-# Discrete distributions and the exponential ---------------------------------
+# Discrete distributions and the exponential
+# ---------------------------------
 
 def _xlogy(x, y):
     """x * log(y), taken to be 0 when x is 0, as in the limit."""
@@ -285,7 +304,8 @@ def binom_pmf(k, n, p):
     """
     k, n, p = (np.asarray(v, dtype=float) for v in (k, n, p))
     inside = (k >= 0) & (k <= n) & (k == np.floor(k))
-    k = np.clip(k, 0, n)  # keep lgamma's arguments positive outside the support
+    # keep lgamma's arguments positive outside the support
+    k = np.clip(k, 0, n)
     log_pmf = (_lgamma(n + 1) - _lgamma(k + 1) - _lgamma(n - k + 1)
                + _xlogy(k, p) + _xlogy(n - k, 1 - p))
     return _out(np.where(inside, np.exp(log_pmf), 0.0))
@@ -336,7 +356,8 @@ def expon_ppf(p, rate=1.0):
     return _out(-np.log1p(-np.asarray(p, dtype=float)) / rate)
 
 
-# Empirical distributions and simulation -------------------------------------
+# Empirical distributions and simulation
+# -------------------------------------
 
 def ecdf(values):
     """Returns (x, F): the sorted values and the share of values <= each one.

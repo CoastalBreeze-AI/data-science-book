@@ -44,12 +44,14 @@ def parse_number(values, currency="$", thousands=",", decimal=".", errors="raise
             continue
         sign = 1.0
         if text[0] == "(" and text[-1] == ")":
-            sign, text = -1.0, text[1:-1]  # accountants' negative numbers
+            # accountants' negative numbers
+            sign, text = -1.0, text[1:-1]
         if text[:1] in ("-", "+"):
             sign, text = (-sign if text[0] == "-" else sign), text[1:]
         whole = text.split(decimal)[0]
         if thousands in whole:
-            # '12,50' is twelve and a half somewhere, not twelve hundred.
+            # '12,50' is twelve and a half somewhere, not twelve
+            # hundred.
             if not _GROUPED.fullmatch(whole.replace(thousands, ",")):
                 _bad(raw, "a number", errors)
                 continue
@@ -243,9 +245,12 @@ def levenshtein(a, b):
     for i, ca in enumerate(a, 1):
         current = [i]
         for j, cb in enumerate(b, 1):
-            current.append(min(previous[j] + 1,               # delete ca
-                               current[j - 1] + 1,            # insert cb
-                               previous[j - 1] + (ca != cb)))  # substitute
+            # delete ca
+            current.append(min(previous[j] + 1,
+                               # insert cb
+                               current[j - 1] + 1,
+                               # substitute
+                               previous[j - 1] + (ca != cb)))
         previous = current
     return previous[-1]
 

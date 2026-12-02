@@ -21,7 +21,8 @@ from tinyds.prob import (chi2_cdf, chi2_ppf, ecdf_function, norm_cdf, t_cdf,
 rng = np.random.default_rng(6)
 n, reps = 6, 200_000
 
-# Samples of 6 from Normal(10, 3), and from a skewed population with the
+# Samples of 6 from Normal(10, 3), and from a skewed population
+# with the
 # same mean and sd (10 + 3 * (Exponential(1) - 1)).
 normal = rng.normal(10, 3, size=(reps, n))
 skewed = 10 + 3 * (rng.exponential(1.0, size=(reps, n)) - 1)
@@ -40,7 +41,8 @@ for t in [-2.571, -1.0, 0.0, 1.0, 2.571]:
           f"{F_normal(t):18.4f}   {F_skewed(t):18.4f}")
 print(f"t_ppf(0.975, 5) = {t_ppf(0.975, n - 1):.4f}")
 
-# Chi-square: (n - 1) s^2 / sigma^2 has the chi-square distribution with n - 1 df.
+# Chi-square: (n - 1) s^2 / sigma^2 has the chi-square
+# distribution with n - 1 df.
 scaled_var = (n - 1) * normal.var(axis=1, ddof=1) / 3 ** 2
 F = ecdf_function(scaled_var)
 print("\nChi-square with 5 df: P(X <= x)")
@@ -59,8 +61,10 @@ y = daily["signups"].astype(float)
 print(f"{daily.num_rows:,} days: mean {y.mean():.2f}, variance {y.var(ddof=1):.2f}, "
       f"dispersion index {y.var(ddof=1) / y.mean():.2f}")
 
-# Model 1: one Poisson distribution with the overall mean, for every day.
-# Model 2: a different Poisson mean for each day, the true rate in data.py.
+# Model 1: one Poisson distribution with the overall mean, for
+# every day.
+# Model 2: a different Poisson mean for each day, the true rate
+# in data.py.
 rate = signup_rate(daily["date"])
 bins = [(0, 2), (3, 5), (6, 8), (9, 11), (12, 14), (15, 19), (20, 99)]
 print(" signups   observed   one Poisson   Poisson per day")
@@ -70,7 +74,8 @@ for lo, hi in bins:
     per_day = np.sum(poisson_cdf(hi, rate) - poisson_cdf(lo - 1, rate))
     print(f"{lo:3d} to {hi:2d}   {observed:8d}   {one:11.1f}   {per_day:15.1f}")
 
-# If each day's count is Poisson with mean rate, (y - rate) / sqrt(rate) has
+# If each day's count is Poisson with mean rate, (y - rate) /
+# sqrt(rate) has
 # mean 0 and variance 1, whatever the rate.
 z = (y - rate) / np.sqrt(rate)
 print(f"standardized counts: mean {z.mean():.3f}, variance {z.var():.3f}")
@@ -96,7 +101,8 @@ def stays_a_year(rng, payment="credit_card", region="north"):
     Returns 1.0 if they never cancel. Each month they may open tickets, and
     tickets in the previous three months raise the chance of cancelling.
     """
-    tickets = [rng.poisson(ticket_rate(CHARGE, AGE, region))]  # signup month
+    # signup month
+    tickets = [rng.poisson(ticket_rate(CHARGE, AGE, region))]
     for tenure in range(1, 13):
         p = cancel_probability("month-to-month", tenure, CHARGE,
                                sum(tickets[-3:]), payment, AGE)
@@ -111,7 +117,8 @@ estimate, se = results.mean(), monte_carlo_se(results)
 print(f"P(stays 12 months), simulated: {estimate:.4f} +/- {1.96 * se:.4f} "
       f"(standard error {se:.4f})")
 
-# Without tickets, the answer has a closed form: a product of 12 survival terms.
+# Without tickets, the answer has a closed form: a product of 12
+# survival terms.
 never_calls = np.prod([1 - cancel_probability("month-to-month", t, CHARGE, 0,
                                               "credit_card", AGE)
                        for t in range(1, 13)])

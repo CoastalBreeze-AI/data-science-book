@@ -157,9 +157,12 @@ plain = np.zeros((clients, attempts))
 jittered = np.zeros((clients, attempts))
 for a in range(attempts):
     cap = base * 2 ** a
-    plain[:, a] = cap                               # everyone waits the same
-    jittered[:, a] = rng.uniform(0, cap, clients)   # "full jitter"
-# Retries happen at the cumulative waits; count the busiest 10 ms window.
+    # everyone waits the same
+    plain[:, a] = cap
+    # "full jitter"
+    jittered[:, a] = rng.uniform(0, cap, clients)
+# Retries happen at the cumulative waits; count the busiest 10
+# ms window.
 for name, waits in [("exponential", plain), ("full jitter", jittered)]:
     times = np.cumsum(waits, axis=1).ravel()
     busiest = np.bincount((times / 0.01).astype(int)).max()
@@ -188,7 +191,8 @@ import hashlib
 
 with open(raw["files"]["customers"], "rb") as f:
     original = f.read()
-edited = original.replace(b"$34.17", b"$34.18", 1)  # a one-cent edit
+# a one-cent edit
+edited = original.replace(b"$34.17", b"$34.18", 1)
 print("bytes that differ:", sum(a != b for a, b in zip(original, edited)))
 for name, data in [("original", original), ("edited", edited)]:
     print(f"{name:<9} {hashlib.sha256(data).hexdigest()}")

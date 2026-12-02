@@ -27,7 +27,8 @@ def _coding(table, name, reference, levels):
     if not np.isin(found, known).all():
         raise ValueError(f"column {name!r} has values not in its levels")
     base = reference.get(name, known[0])
-    keep = known[known != base]  # one dummy per level except the reference
+    # one dummy per level except the reference
+    keep = known[known != base]
     return ((values[:, None] == keep[None, :]).astype(float),
             [f"{name}={level}" for level in keep])
 
@@ -51,7 +52,8 @@ def design_matrix(table, terms, intercept=True, reference=None, levels=None):
         block, labels = np.ones((n, 1)), [""]
         for part in term.split(":"):
             B, part_labels = _coding(table, part, reference, levels)
-            # Every product of a column so far with a column of this part.
+            # Every product of a column so far with a column of
+            # this part.
             block = (block[:, :, None] * B[:, None, :]).reshape(n, -1)
             labels = [f"{a}:{b}" if a else b for a in labels for b in part_labels]
         columns.append(block)
@@ -92,20 +94,24 @@ class OLS:
     def fit(self, X, y, names=None):
         X, y = _check(X, y)
         n, k = X.shape
-        Q, R = np.linalg.qr(X)  # X = QR, so X'X = R'R and the fit is stable
+        # X = QR, so X'X = R'R and the fit is stable
+        Q, R = np.linalg.qr(X)
         self.coef_ = np.linalg.solve(R, Q.T @ y)
         self.fitted_ = X @ self.coef_
         self.resid_ = y - self.fitted_
         self.df_resid_ = n - k
         self.sigma_ = np.sqrt(self.resid_ @ self.resid_ / self.df_resid_)
         R_inv = np.linalg.solve(R, np.eye(k))
-        self.xtx_inv_ = R_inv @ R_inv.T  # (X'X)^-1, without inverting X'X
+        # (X'X)^-1, without inverting X'X
+        self.xtx_inv_ = R_inv @ R_inv.T
         self.cov_ = self.sigma_ ** 2 * self.xtx_inv_
         self.se_ = np.sqrt(np.diag(self.cov_))
         self.t_ = self.coef_ / self.se_
         self.p_ = 2 * t_sf(np.abs(self.t_), self.df_resid_)
-        self.leverage_ = np.sum(Q ** 2, axis=1)  # the diagonal of the hat matrix
-        tss = np.sum((y - y.mean()) ** 2)  # R^2 assumes X has an intercept
+        # the diagonal of the hat matrix
+        self.leverage_ = np.sum(Q ** 2, axis=1)
+        # R^2 assumes X has an intercept
+        tss = np.sum((y - y.mean()) ** 2)
         self.r2_ = 1 - self.resid_ @ self.resid_ / tss
         self.adj_r2_ = 1 - (1 - self.r2_) * (n - 1) / self.df_resid_
         self.names_ = _names(names, k)
@@ -195,11 +201,15 @@ class Logit:
         for iteration in range(1, self.max_iter + 1):
             p = sigmoid(X @ w)
             gradient = X.T @ (y - p)  # of the log-likelihood
-            information = (X.T * (p * (1 - p))) @ X  # minus the Hessian
-            # lstsq rather than solve: under separation the information
-            # matrix becomes singular as the probabilities reach 0 or 1.
+            # minus the Hessian
+            information = (X.T * (p * (1 - p))) @ X
+            # lstsq rather than solve: under separation the
+            # information
+            # matrix becomes singular as the probabilities reach
+            # 0 or 1.
             step = np.linalg.lstsq(information, gradient, rcond=None)[0]
-            # A full Newton step can overshoot; halve it until the fit improves.
+            # A full Newton step can overshoot; halve it until
+            # the fit improves.
             current = _loglik(X, y, w)
             while _loglik(X, y, w + step) < current and np.abs(step).max() > 1e-12:
                 step = step / 2
@@ -217,7 +227,8 @@ class Logit:
         self.z_ = w / self.se_
         self.p_ = 2 * norm_sf(np.abs(self.z_))
         self.loglik_ = _loglik(X, y, w)
-        q = y.mean()  # the intercept-only model predicts the overall rate
+        # the intercept-only model predicts the overall rate
+        q = y.mean()
         self.null_loglik_ = len(y) * (q * np.log(q) + (1 - q) * np.log(1 - q))
         self.names_ = _names(names, X.shape[1])
         return self
