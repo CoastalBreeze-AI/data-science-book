@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="A timeline split at the cutoff, the prediction time, between 2024-12-31 and 2025-01-01. The history window, 2020-01-01 to 2024-12-31, gives the features: tenure, bills, and tickets, with tickets from the last 6 months, starting 2024-07-01. The outcome window, 2025-01-01 to 2025-06-30, gives the label: did the customer leave?">
+<title>The cutoff, the history window, and the outcome window</title>
+<rect width="640" height="220" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<g font-size="12" fill="#6B7280" letter-spacing="1" text-anchor="middle">
+  <text x="234" y="28">HISTORY WINDOW</text>
+  <text x="526" y="28">OUTCOME WINDOW</text>
+</g>
+<g font-size="13" fill="#1F2937" text-anchor="middle">
+  <text x="234" y="50">features: tenure, bills, tickets</text>
+  <text x="450" y="50" font-size="12" text-anchor="start">label: did the customer leave?</text>
+</g>
+<!-- windows -->
+<rect x="30" y="64" width="406" height="32" rx="4" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="280" y="64" width="156" height="32" fill="#E5E7EB" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="444" y="64" width="166" height="32" rx="4" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<!-- dates -->
+<g font-size="12" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">
+  <text x="30" y="116">2020-01-01</text>
+  <text x="280" y="116" text-anchor="middle">2024-07-01</text>
+  <text x="434" y="116" text-anchor="end">2024-12-31</text>
+  <text x="446" y="116">2025-01-01</text>
+  <text x="610" y="116" text-anchor="end">2025-06-30</text>
+</g>
+<g stroke="#1F2937" stroke-width="1.2">
+  <line x1="280" y1="96" x2="280" y2="103"/>
+</g>
+<!-- tickets: last 6 months -->
+<path d="M281,128 L281,134 L435,134 L435,128" fill="none" stroke="#6B7280" stroke-width="1.2"/>
+<text x="358" y="150" font-size="12" fill="#6B7280" text-anchor="middle">tickets: last 6 months</text>
+<!-- cutoff -->
+<line x1="440" y1="58" x2="440" y2="166" stroke="#6667F4" stroke-width="3"/>
+<line x1="440" y1="194" x2="440" y2="172" stroke="#6667F4" stroke-width="1.6" marker-end="url(#arrowAccent)"/>
+<text x="452" y="206" font-size="13" fill="#4B4FD1" font-weight="600">cutoff = prediction time</text>
+</svg>

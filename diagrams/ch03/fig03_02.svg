@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The Monte Carlo workflow. A seed sets up a generator, which drives simulate(rng) to produce one value g(X_i); this repeats n times. The n values give two results: their mean is the estimate, and s / sqrt(n) is its standard error.">
+<title>The Monte Carlo workflow</title>
+<rect width="640" height="236" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<!-- repeat loop -->
+<path d="M535,62 L535,36 L190,36 L190,60" fill="none" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="362" y="28" font-size="12" fill="#1F2937" text-anchor="middle">repeat n times</text>
+<!-- top row -->
+<g stroke="#1F2937" stroke-width="1.2" fill="#F3F4F6">
+  <rect x="20" y="62" width="80" height="40" rx="6"/>
+  <rect x="130" y="62" width="120" height="40" rx="6"/>
+  <rect x="280" y="62" width="140" height="40" rx="6"/>
+  <rect x="450" y="62" width="170" height="40" rx="6"/>
+</g>
+<g font-size="14" fill="#1F2937" text-anchor="middle">
+  <text x="60" y="87" font-family="Consolas, DejaVu Sans Mono, monospace">seed</text>
+  <text x="190" y="87">generator</text>
+  <text x="350" y="87" font-family="Consolas, DejaVu Sans Mono, monospace">simulate(rng)</text>
+  <text x="535" y="87">one value <tspan font-family="Consolas, DejaVu Sans Mono, monospace">g(X_i)</tspan></text>
+</g>
+<g stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)">
+  <line x1="100" y1="82" x2="128" y2="82"/>
+  <line x1="250" y1="82" x2="278" y2="82"/>
+  <line x1="420" y1="82" x2="448" y2="82"/>
+  <line x1="535" y1="102" x2="535" y2="148"/>
+</g>
+<!-- n values and the two results -->
+<rect x="470" y="150" width="130" height="40" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="535" y="175" font-size="14" fill="#1F2937" text-anchor="middle">n values</text>
+<path d="M470,162 C440,162 440,145 412,145" fill="none" stroke="#6667F4" stroke-width="2" marker-end="url(#arrowAccent)"/>
+<path d="M470,178 C440,178 440,195 412,195" fill="none" stroke="#6667F4" stroke-width="2" marker-end="url(#arrowAccent)"/>
+<rect x="150" y="128" width="260" height="34" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.2"/>
+<text x="280" y="150" font-size="14" fill="#1F2937" text-anchor="middle"><tspan font-family="Consolas, DejaVu Sans Mono, monospace">mean</tspan> = estimate</text>
+<rect x="150" y="178" width="260" height="34" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.2"/>
+<text x="280" y="200" font-size="14" fill="#1F2937" text-anchor="middle"><tspan font-family="Consolas, DejaVu Sans Mono, monospace">s / sqrt(n)</tspan> = standard error</text>
+</svg>

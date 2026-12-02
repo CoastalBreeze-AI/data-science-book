@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="206" viewBox="0 0 640 206" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The three junctions. Fork, X from Z to Y: Z is a confounder, the path is open, and conditioning on Z blocks it. Chain, X to M to Y: M is a mediator, the path is open, and conditioning on M blocks it. Collider, X to C from Y: C is a collider, the path is blocked, and conditioning on C opens it.">
+<title>Fork, chain, and collider</title>
+<rect width="640" height="206" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<g font-size="12" fill="#6B7280" letter-spacing="1" text-anchor="middle">
+  <text x="113" y="26">FORK</text>
+  <text x="320" y="26">CHAIN</text>
+  <text x="527" y="26">COLLIDER</text>
+</g>
+<!-- edges -->
+<g stroke="#1F2937" stroke-width="1.6" marker-end="url(#arrow)">
+  <line x1="94" y1="66" x2="67" y2="66"/>
+  <line x1="132" y1="66" x2="159" y2="66"/>
+  <line x1="269" y1="66" x2="294" y2="66"/>
+  <line x1="346" y1="66" x2="371" y2="66"/>
+</g>
+<g stroke="#6667F4" stroke-width="2.4" marker-end="url(#arrowAccent)">
+  <line x1="476" y1="66" x2="500" y2="66"/>
+  <line x1="578" y1="66" x2="554" y2="66"/>
+</g>
+<!-- nodes -->
+<g font-size="16" font-weight="600" text-anchor="middle" fill="#1F2937">
+  <circle cx="45" cy="66" r="19" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4"/><text x="45" y="72">X</text>
+  <circle cx="113" cy="66" r="19" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4"/><text x="113" y="72">Z</text>
+  <circle cx="181" cy="66" r="19" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4"/><text x="181" y="72">Y</text>
+  <circle cx="248" cy="66" r="19" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4"/><text x="248" y="72">X</text>
+  <circle cx="320" cy="66" r="19" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4"/><text x="320" y="72">M</text>
+  <circle cx="392" cy="66" r="19" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4"/><text x="392" y="72">Y</text>
+  <circle cx="455" cy="66" r="19" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4"/><text x="455" y="72">X</text>
+  <circle cx="527" cy="66" r="19" fill="#ECECFE" stroke="#6667F4" stroke-width="2.4"/><text x="527" y="72">C</text>
+  <circle cx="599" cy="66" r="19" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.4"/><text x="599" y="72">Y</text>
+</g>
+<!-- notes -->
+<g font-size="13" fill="#1F2937" text-anchor="middle">
+  <text x="113" y="118">Z is a confounder.</text>
+  <text x="113" y="136">The path is open.</text>
+  <text x="113" y="164">Conditioning on Z</text>
+  <text x="113" y="182">blocks it.</text>
+  <text x="320" y="118">M is a mediator.</text>
+  <text x="320" y="136">The path is open.</text>
+  <text x="320" y="164">Conditioning on M</text>
+  <text x="320" y="182">blocks it.</text>
+  <text x="527" y="118">C is a collider.</text>
+  <text x="527" y="136">The path is blocked.</text>
+</g>
+<g font-size="13" fill="#4B4FD1" font-weight="600" text-anchor="middle">
+  <text x="527" y="164">Conditioning on C</text>
+  <text x="527" y="182">opens it.</text>
+</g>
+<g stroke="#D1D5DB" stroke-width="1.2">
+  <line x1="216" y1="40" x2="216" y2="190"/>
+  <line x1="424" y1="40" x2="424" y2="190"/>
+</g>
+</svg>

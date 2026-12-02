@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="210" viewBox="0 0 640 210" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="A text boxplot drawn on one line after its label. Dashes are the whiskers, reaching the lowest and highest values within 1.5 IQR of the box. Equals signs are the box from Q1 to Q3, with a bar at the median. Each o beyond the whiskers is a value beyond the fence.">
+<title>The parts of a text boxplot</title>
+<rect width="640" height="210" fill="#FFFFFF"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker></defs>
+<text x="30" y="118" font-size="16" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace">label</text>
+<text x="112.0" y="118" font-size="16" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace" textLength="94.6" lengthAdjust="spacingAndGlyphs">-----------</text>
+<text x="206.6" y="118" font-size="16" fill="#4B4FD1" font-family="Consolas, DejaVu Sans Mono, monospace" textLength="77.4" lengthAdjust="spacingAndGlyphs" font-weight="600">=========</text>
+<text x="284.0" y="118" font-size="16" fill="#4B4FD1" font-family="Consolas, DejaVu Sans Mono, monospace" textLength="8.6" lengthAdjust="spacingAndGlyphs" font-weight="600">|</text>
+<text x="292.6" y="118" font-size="16" fill="#4B4FD1" font-family="Consolas, DejaVu Sans Mono, monospace" textLength="77.4" lengthAdjust="spacingAndGlyphs" font-weight="600">=========</text>
+<text x="370.0" y="118" font-size="16" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace" textLength="103.2" lengthAdjust="spacingAndGlyphs">------------</text>
+<text x="516.2" y="118" font-size="16" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace" textLength="8.6" lengthAdjust="spacingAndGlyphs">o</text>
+<text x="542.0" y="118" font-size="16" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace" textLength="8.6" lengthAdjust="spacingAndGlyphs">o</text>
+<text x="602.2" y="118" font-size="16" fill="#1F2937" font-family="Consolas, DejaVu Sans Mono, monospace" textLength="8.6" lengthAdjust="spacingAndGlyphs">o</text>
+<path d="M113.0,94 L113.0,88 L205.6,88 L205.6,94" fill="none" stroke="#1F2937" stroke-width="1.4"/>
+<text x="159.3" y="78" font-size="13" fill="#1F2937" text-anchor="middle">whisker</text>
+<path d="M207.6,94 L207.6,88 L369.0,88 L369.0,94" fill="none" stroke="#4B4FD1" stroke-width="1.4"/>
+<text x="288.3" y="78" font-size="13" fill="#4B4FD1" text-anchor="middle">box (Q1 to Q3)</text>
+<path d="M371.0,94 L371.0,88 L472.2,88 L472.2,94" fill="none" stroke="#1F2937" stroke-width="1.4"/>
+<text x="421.6" y="78" font-size="13" fill="#1F2937" text-anchor="middle">whisker</text>
+<path d="M517.2,94 L517.2,88 L609.8,88 L609.8,94" fill="none" stroke="#1F2937" stroke-width="1.4"/>
+<text x="563.5" y="78" font-size="13" fill="#1F2937" text-anchor="middle">beyond the fence</text>
+<line x1="114.0" y1="160" x2="114.0" y2="128" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="114.0" y="176" font-size="12" fill="#1F2937" text-anchor="middle">lowest value</text>
+<text x="114.0" y="193" font-size="12" fill="#1F2937" text-anchor="middle">within 1.5 IQR</text>
+<line x1="288.3" y1="160" x2="288.3" y2="128" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="288.3" y="176" font-size="12" fill="#1F2937" text-anchor="middle">median</text>
+<line x1="471.2" y1="160" x2="471.2" y2="128" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="471.2" y="176" font-size="12" fill="#1F2937" text-anchor="middle">highest value</text>
+<text x="471.2" y="193" font-size="12" fill="#1F2937" text-anchor="middle">within 1.5 IQR</text>
+</svg>

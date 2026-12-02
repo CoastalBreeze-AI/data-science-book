@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="346" viewBox="0 0 640 346" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="A client pages through the API. It requests page 6 with 500 rows per page and gets status 200, 500 rows, and next_page 7. Its request for page 7 is refused with 429 Too Many Requests and Retry-After: 1, so the client waits 1 second and retries page 7, which returns 200, 500 rows, and next_page 8.">
+<title>Paging through an API with a rate limit</title>
+<rect width="640" height="346" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<!-- lane headers -->
+<g font-size="14" font-weight="600" text-anchor="middle" fill="#1F2937">
+  <rect x="60" y="20" width="120" height="32" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="120" y="41">client</text>
+  <rect x="460" y="20" width="120" height="32" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="520" y="41">server</text>
+</g>
+<g stroke="#D1D5DB" stroke-width="1.5" stroke-dasharray="5 5">
+  <line x1="120" y1="52" x2="120" y2="326"/>
+  <line x1="520" y1="52" x2="520" y2="326"/>
+</g>
+<g font-size="13" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">
+  <!-- page 6 -->
+  <text x="320" y="82">GET /customers?page=6&amp;per_page=500</text>
+  <text x="320" y="122">200, 500 rows, next_page: 7</text>
+  <!-- page 7, refused -->
+  <text x="320" y="166">GET /customers?page=7&amp;per_page=500</text>
+  <text x="320" y="206" fill="#4B4FD1" font-weight="600">429 Too Many Requests, Retry-After: 1</text>
+  <!-- retry -->
+  <text x="320" y="276" fill="#4B4FD1">GET /customers?page=7&amp;per_page=500  (retry)</text>
+  <text x="320" y="316">200, 500 rows, next_page: 8</text>
+</g>
+<g stroke="#1F2937" stroke-width="1.6" marker-end="url(#arrow)">
+  <line x1="126" y1="90" x2="514" y2="90"/>
+  <line x1="514" y1="130" x2="126" y2="130"/>
+  <line x1="126" y1="174" x2="514" y2="174"/>
+  <line x1="514" y1="324" x2="126" y2="324"/>
+</g>
+<g stroke="#6667F4" stroke-width="2.4" marker-end="url(#arrowAccent)">
+  <line x1="514" y1="214" x2="126" y2="214"/>
+  <line x1="126" y1="284" x2="514" y2="284"/>
+</g>
+<!-- the wait -->
+<rect x="115" y="222" width="10" height="38" fill="#ECECFE" stroke="#6667F4" stroke-width="1.6"/>
+<text x="136" y="246" font-size="12" fill="#4B4FD1" font-style="italic">waits 1 second</text>
+</svg>

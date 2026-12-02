@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="252" viewBox="0 0 640 252" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The seven stages of a data science project: 1, question and decision; 2, data, get and clean; 3, explore and check; 4, analyze, describe, infer, or predict; 5, communicate with uncertainty; 6, decide and act; 7, monitor and revisit. Two loops lead back: from monitoring to the question, and from deciding and acting back to the data.">
+<title>The lifecycle of a data science project</title>
+<rect width="640" height="252" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<!-- top row: stages 1 to 4 -->
+<g stroke="#1F2937" stroke-width="1.2" fill="#F3F4F6">
+  <rect x="22" y="20" width="128" height="72" rx="6"/>
+  <rect x="178" y="20" width="128" height="72" rx="6"/>
+  <rect x="334" y="20" width="128" height="72" rx="6"/>
+  <rect x="490" y="20" width="128" height="72" rx="6"/>
+  <rect x="22" y="160" width="128" height="72" rx="6"/>
+  <rect x="178" y="160" width="128" height="72" rx="6"/>
+  <rect x="490" y="160" width="128" height="72" rx="6"/>
+</g>
+<g font-size="14" font-weight="600" fill="#1F2937" text-anchor="middle">
+  <text x="86" y="44">1. Question</text>
+  <text x="242" y="44">2. Data</text>
+  <text x="398" y="44">3. Explore</text>
+  <text x="554" y="44">4. Analyze</text>
+  <text x="86" y="184">7. Monitor</text>
+  <text x="242" y="184">6. Decide</text>
+  <text x="554" y="184">5. Communicate</text>
+</g>
+<g font-size="12" fill="#6B7280" text-anchor="middle">
+  <text x="86" y="63">and decision</text>
+  <text x="242" y="63">get, clean</text>
+  <text x="398" y="63">and check</text>
+  <text x="554" y="63">describe, infer,</text>
+  <text x="554" y="79">or predict</text>
+  <text x="86" y="203">and revisit</text>
+  <text x="242" y="203">and act</text>
+  <text x="554" y="203">with uncertainty</text>
+</g>
+<!-- forward flow -->
+<g stroke="#1F2937" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+  <line x1="150" y1="56" x2="176" y2="56"/>
+  <line x1="306" y1="56" x2="332" y2="56"/>
+  <line x1="462" y1="56" x2="488" y2="56"/>
+  <line x1="554" y1="92" x2="554" y2="158"/>
+  <line x1="490" y1="196" x2="308" y2="196"/>
+  <line x1="178" y1="196" x2="152" y2="196"/>
+</g>
+<!-- the two loops back -->
+<g stroke="#6667F4" stroke-width="2.4" fill="none" marker-end="url(#arrowAccent)">
+  <line x1="86" y1="160" x2="86" y2="95"/>
+  <line x1="242" y1="160" x2="242" y2="95"/>
+</g>
+<g font-size="12" fill="#4B4FD1">
+  <text x="96" y="131">next question</text>
+  <text x="252" y="131">back for data</text>
+</g>
+</svg>

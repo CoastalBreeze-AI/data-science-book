@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="432" viewBox="0 0 640 432" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The company's schema. customers has primary key customer_id and columns name, email, signup_date, region, zip, birth_date, and channel. subscriptions, invoices, tickets, and usage each have a customer_id foreign key that refers to customers.customer_id: subscriptions one to one, the others with many rows per customer. usage has the composite key customer_id and month. daily, keyed by date, stands alone.">
+<title>The company's schema</title>
+<rect width="640" height="432" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<!-- table boxes: header 28, rows 22 -->
+<g stroke="#1F2937" stroke-width="1.2">
+  <!-- customers -->
+  <rect x="230" y="20" width="180" height="138" rx="6" fill="#FFFFFF"/>
+  <rect x="230" y="20" width="180" height="28" rx="6" fill="#E5E7EB" stroke="none"/>
+  <rect x="230" y="40" width="180" height="8" fill="#E5E7EB" stroke="none"/>
+  <rect x="230" y="20" width="180" height="138" rx="6" fill="none"/>
+  <line x1="230" y1="48" x2="410" y2="48"/>
+  <!-- daily -->
+  <rect x="480" y="20" width="140" height="72" rx="6" fill="#FFFFFF"/>
+  <rect x="480" y="20" width="140" height="28" rx="6" fill="#E5E7EB" stroke="none"/>
+  <rect x="480" y="40" width="140" height="8" fill="#E5E7EB" stroke="none"/>
+  <rect x="480" y="20" width="140" height="72" rx="6" fill="none"/>
+  <line x1="480" y1="48" x2="620" y2="48"/>
+  <!-- subscriptions -->
+  <rect x="20" y="260" width="140" height="160" rx="6" fill="#FFFFFF"/>
+  <rect x="20" y="260" width="140" height="28" rx="6" fill="#E5E7EB" stroke="none"/>
+  <rect x="20" y="280" width="140" height="8" fill="#E5E7EB" stroke="none"/>
+  <rect x="20" y="260" width="140" height="160" rx="6" fill="none"/>
+  <line x1="20" y1="288" x2="160" y2="288"/>
+  <!-- invoices -->
+  <rect x="173" y="260" width="140" height="138" rx="6" fill="#FFFFFF"/>
+  <rect x="173" y="260" width="140" height="28" rx="6" fill="#E5E7EB" stroke="none"/>
+  <rect x="173" y="280" width="140" height="8" fill="#E5E7EB" stroke="none"/>
+  <rect x="173" y="260" width="140" height="138" rx="6" fill="none"/>
+  <line x1="173" y1="288" x2="313" y2="288"/>
+  <!-- tickets -->
+  <rect x="326" y="260" width="140" height="160" rx="6" fill="#FFFFFF"/>
+  <rect x="326" y="260" width="140" height="28" rx="6" fill="#E5E7EB" stroke="none"/>
+  <rect x="326" y="280" width="140" height="8" fill="#E5E7EB" stroke="none"/>
+  <rect x="326" y="260" width="140" height="160" rx="6" fill="none"/>
+  <line x1="326" y1="288" x2="466" y2="288"/>
+  <!-- usage -->
+  <rect x="479" y="260" width="140" height="94" rx="6" fill="#FFFFFF"/>
+  <rect x="479" y="260" width="140" height="28" rx="6" fill="#E5E7EB" stroke="none"/>
+  <rect x="479" y="280" width="140" height="8" fill="#E5E7EB" stroke="none"/>
+  <rect x="479" y="260" width="140" height="94" rx="6" fill="none"/>
+  <line x1="479" y1="288" x2="619" y2="288"/>
+</g>
+<!-- the key everything refers to -->
+<rect x="231" y="49" width="178" height="21" fill="#ECECFE"/>
+<line x1="230" y1="70" x2="410" y2="70" stroke="#6667F4" stroke-width="1.2"/>
+<g font-family="Consolas, DejaVu Sans Mono, monospace" font-size="14" font-weight="600" fill="#1F2937">
+  <text x="242" y="39">customers</text>
+  <text x="492" y="39">daily</text>
+  <text x="32" y="279">subscriptions</text>
+  <text x="185" y="279">invoices</text>
+  <text x="338" y="279">tickets</text>
+  <text x="491" y="279">usage</text>
+</g>
+<g font-family="Consolas, DejaVu Sans Mono, monospace" font-size="13" fill="#1F2937">
+  <text x="242" y="64" font-weight="600">customer_id</text>
+  <text x="242" y="86">name, email</text>
+  <text x="242" y="108">signup_date</text>
+  <text x="242" y="130">region, zip</text>
+  <text x="242" y="152">birth_date, channel</text>
+  <text x="492" y="64">date</text>
+  <text x="492" y="86">signups, ...</text>
+  <text x="30" y="304">customer_id</text>
+  <text x="30" y="326">plan, contract</text>
+  <text x="30" y="348">monthly_charge</text>
+  <text x="30" y="370">payment_method</text>
+  <text x="30" y="392">start_date</text>
+  <text x="30" y="414">end_date</text>
+  <text x="183" y="304">invoice_id</text>
+  <text x="183" y="326">customer_id</text>
+  <text x="183" y="348">invoice_date</text>
+  <text x="183" y="370">amount</text>
+  <text x="183" y="392">paid_date</text>
+  <text x="336" y="304">ticket_id</text>
+  <text x="336" y="326">customer_id</text>
+  <text x="336" y="348">opened</text>
+  <text x="336" y="370">category</text>
+  <text x="336" y="392">hours_to_resolve</text>
+  <text x="336" y="414">text</text>
+  <text x="489" y="304">customer_id</text>
+  <text x="489" y="326">month</text>
+  <text x="489" y="348">hours</text>
+</g>
+<!-- key tags -->
+<g font-size="11" font-weight="600" text-anchor="end">
+  <text x="400" y="64" fill="#4B4FD1">PK</text>
+  <text x="610" y="64" fill="#6B7280">PK</text>
+  <text x="152" y="304" fill="#4B4FD1">PK, FK</text>
+  <text x="305" y="304" fill="#6B7280">PK</text>
+  <text x="305" y="326" fill="#4B4FD1">FK</text>
+  <text x="458" y="304" fill="#6B7280">PK</text>
+  <text x="458" y="326" fill="#4B4FD1">FK</text>
+  <text x="611" y="304" fill="#4B4FD1">PK, FK</text>
+  <text x="611" y="326" fill="#6B7280">PK</text>
+</g>
+<!-- foreign keys to customers.customer_id -->
+<g fill="none" stroke="#6667F4" stroke-width="2" marker-end="url(#arrowAccent)">
+  <path d="M90,258 C90,200 266,200 266,162"/>
+  <path d="M243,258 C243,215 302,210 302,162"/>
+  <path d="M396,258 C396,215 338,210 338,162"/>
+  <path d="M549,258 C549,200 374,200 374,162"/>
+</g>
+<g font-size="12" fill="#4B4FD1">
+  <text x="112" y="242">1 to 1</text>
+  <text x="462" y="196">many rows per customer</text>
+</g>
+<text x="222" y="178" font-size="12" fill="#6B7280" text-anchor="end">one customer</text>
+</svg>

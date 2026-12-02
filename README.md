@@ -12,6 +12,7 @@ This repository matches the **first printing, 2026**. Corrections are listed in 
 | `tests/` | The library's tests, one file per chapter from 2 to 16, plus `test_appc.py` for the simulator of Appendix C (Appendix A, Section A.5) |
 | `labs/` | Each chapter's lab listings that aren't module code, as one runnable script per chapter, generated from the chapter |
 | `appendices/` | The online supplements to Appendix A: the full mapping from `tinyds` to pandas, SQL, Matplotlib, SciPy, statsmodels, scikit-learn, and R (Section A.10), and the full troubleshooting table (Section A.12) |
+| `diagrams/` | The book's 14 diagrams as SVG files, one per figure (`chNN/figNN_MM.svg` is Figure N.M). They're part of the book, not the code: see License below |
 | `CHECKSUMS.txt` | The SHA-256 hash of every file in `tinyds/` |
 | `ERRATA.md` | Corrections to the book and the code |
 
@@ -72,4 +73,4 @@ The solutions manual, the graded labs and their reference solutions, exam materi
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE), copyright 2026 Kevin A. Lee. The book's text, including the appendix text in `appendices/`, is not covered by that license; it remains under the book's copyright, all rights reserved.
+The code in this repository is released under the [MIT License](LICENSE), copyright 2026 Kevin A. Lee. The book's text, including the appendix text in `appendices/`, is not covered by that license; it remains under the book's copyright, all rights reserved. The diagrams in `diagrams/` are part of the book too: they are copyright 2026 Kevin A. Lee, all rights reserved, and not covered by the MIT License.

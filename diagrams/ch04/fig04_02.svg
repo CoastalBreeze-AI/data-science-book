@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="172" viewBox="0 0 640 172" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Data flows from sources (exports, APIs, partners) by a get step into raw/, which holds the exact bytes, never edited, plus a MANIFEST, and is read-only. Code turns raw/ into clean/, typed, valid, and documented with a cleaning log, rebuilt from raw. Code turns clean/ into analysis/, tables and results for one question, rebuilt from clean.">
+<title>The raw, clean, and analysis layers</title>
+<rect width="640" height="172" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+</defs>
+<g font-size="12" fill="#6B7280" text-anchor="middle">
+  <text x="80" y="28" letter-spacing="1">SOURCES</text>
+</g>
+<g font-size="14" font-weight="600" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">
+  <text x="240" y="29">raw/</text>
+  <text x="400" y="29">clean/</text>
+  <text x="560" y="29">analysis/</text>
+</g>
+<rect x="20" y="42" width="120" height="84" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="180" y="42" width="120" height="84" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.2"/>
+<rect x="340" y="42" width="120" height="84" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<rect x="500" y="42" width="120" height="84" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<g font-size="13" fill="#1F2937" text-anchor="middle">
+  <text x="80" y="68">exports</text>
+  <text x="80" y="88">APIs</text>
+  <text x="80" y="108">partners</text>
+  <text x="240" y="68">exact bytes,</text>
+  <text x="240" y="88">never edited,</text>
+  <text x="240" y="108">+ <tspan font-family="Consolas, DejaVu Sans Mono, monospace">MANIFEST</tspan></text>
+  <text x="400" y="68">typed, valid,</text>
+  <text x="400" y="88">documented</text>
+  <text x="400" y="108">+ cleaning log</text>
+  <text x="560" y="68">tables and</text>
+  <text x="560" y="88">results for</text>
+  <text x="560" y="108">one question</text>
+</g>
+<g stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)">
+  <line x1="140" y1="84" x2="178" y2="84"/>
+  <line x1="300" y1="84" x2="338" y2="84"/>
+  <line x1="460" y1="84" x2="498" y2="84"/>
+</g>
+<g font-size="12" fill="#1F2937" text-anchor="middle">
+  <text x="159" y="76">get</text>
+  <text x="319" y="76">code</text>
+  <text x="479" y="76">code</text>
+</g>
+<g font-size="12" text-anchor="middle" font-style="italic">
+  <text x="240" y="148" fill="#4B4FD1">read-only</text>
+  <text x="400" y="148" fill="#6B7280">rebuilt from raw</text>
+  <text x="560" y="148" fill="#6B7280">rebuilt from clean</text>
+</g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="458" viewBox="0 0 640 458" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The causal diagram of the retention offers. Contract, support calls, tenure, and electronic payment each affect both the offer and churn within 90 days. The offer affects churn. Monthly charge and age affect churn. Among the causes, region, monthly charge, and age affect support calls, age affects contract, and contract affects tenure.">
+<title>The causal diagram of the retention offers</title>
+<rect width="640" height="458" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+</defs>
+<!-- confounders, each a cause of both the offer and churn -->
+<rect x="40" y="20" width="560" height="52" rx="8" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<g stroke="#6667F4" stroke-width="2" fill="#ECECFE">
+  <rect x="69" y="31" width="100" height="30" rx="6"/>
+  <rect x="181" y="31" width="120" height="30" rx="6"/>
+  <rect x="313" y="31" width="96" height="30" rx="6"/>
+  <rect x="421" y="31" width="150" height="30" rx="6"/>
+</g>
+<g font-size="13" fill="#1F2937" text-anchor="middle">
+  <text x="119" y="51">contract</text>
+  <text x="241" y="51">support calls</text>
+  <text x="361" y="51">tenure</text>
+  <text x="496" y="51">electronic payment</text>
+</g>
+<g stroke="#1F2937" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+  <line x1="130" y1="72" x2="130" y2="148"/>
+  <line x1="480" y1="72" x2="480" y2="148"/>
+  <path d="M320,248 C420,248 480,236 480,192"/>
+</g>
+<!-- treatment and outcome -->
+<rect x="60" y="150" width="140" height="40" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="130" y="175" font-size="14" font-weight="600" fill="#1F2937" text-anchor="middle">offer</text>
+<rect x="360" y="150" width="240" height="40" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="480" y="175" font-size="14" font-weight="600" fill="#1F2937" text-anchor="middle">churn within 90 days</text>
+<line x1="200" y1="170" x2="357" y2="170" stroke="#1F2937" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="140" y="230" width="180" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="230" y="253" font-size="13" fill="#1F2937" text-anchor="middle">monthly charge, age</text>
+<!-- arrows among the causes -->
+<text x="40" y="310" font-size="12" fill="#6B7280" letter-spacing="1">ARROWS AMONG THE CAUSES</text>
+<g stroke="#1F2937" stroke-width="1.2" fill="#F3F4F6">
+  <rect x="40" y="326" width="140" height="30" rx="6"/>
+  <rect x="40" y="366" width="140" height="30" rx="6"/>
+  <rect x="40" y="406" width="140" height="30" rx="6"/>
+  <rect x="490" y="406" width="120" height="30" rx="6" stroke="#6667F4" stroke-width="2" fill="#ECECFE"/>
+  <rect x="300" y="346" width="140" height="30" rx="6" stroke="#6667F4" stroke-width="2" fill="#ECECFE"/>
+  <rect x="300" y="406" width="140" height="30" rx="6" stroke="#6667F4" stroke-width="2" fill="#ECECFE"/>
+</g>
+<g font-size="13" fill="#1F2937" text-anchor="middle">
+  <text x="110" y="346">region</text>
+  <text x="110" y="386">monthly charge</text>
+  <text x="110" y="426">age</text>
+  <text x="370" y="366">support calls</text>
+  <text x="370" y="426">contract</text>
+  <text x="550" y="426">tenure</text>
+</g>
+<g stroke="#1F2937" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+  <path d="M180,341 C240,341 250,355 298,355"/>
+  <line x1="180" y1="381" x2="298" y2="363"/>
+  <path d="M180,421 C240,421 250,370 298,370"/>
+  <line x1="180" y1="421" x2="298" y2="421"/>
+  <line x1="440" y1="421" x2="488" y2="421"/>
+</g>
+</svg>

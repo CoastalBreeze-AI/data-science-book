@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="210" viewBox="0 0 640 210" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="A reproducible project in three folders. raw/, read-only, holds exports, API downloads, and a MANIFEST.json of hashes and sources. code/, in version control, holds clean.py, analysis.py, report.py, and an environment lock file. out/, rebuilt and never edited, holds tables, charts, report.md, and a MANIFEST.json of file hashes, seed, parameters, and versions. A check runs from out/ back to raw/: rerun and compare hashes.">
+<title>A reproducible project</title>
+<rect width="640" height="210" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<g font-size="12" fill="#6B7280" text-anchor="middle">
+  <text x="95" y="28"><tspan font-family="Consolas, DejaVu Sans Mono, monospace" font-size="14" font-weight="600" fill="#1F2937">raw/</tspan>  (read-only)</text>
+  <text x="290" y="28"><tspan font-family="Consolas, DejaVu Sans Mono, monospace" font-size="14" font-weight="600" fill="#1F2937">code/</tspan>  (version control)</text>
+  <text x="515" y="28"><tspan font-family="Consolas, DejaVu Sans Mono, monospace" font-size="14" font-weight="600" fill="#1F2937">out/</tspan>  (rebuilt, never edited)</text>
+</g>
+<g stroke="#1F2937" stroke-width="1.2" fill="#F3F4F6">
+  <rect x="20" y="42" width="150" height="100" rx="6"/>
+  <rect x="200" y="42" width="180" height="100" rx="6"/>
+  <rect x="410" y="42" width="210" height="100" rx="6"/>
+</g>
+<g font-size="13" fill="#1F2937">
+  <text x="32" y="66">exports, API</text>
+  <text x="32" y="86">downloads</text>
+  <text x="32" y="106" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#4B4FD1" font-weight="600">MANIFEST.json</text>
+  <text x="32" y="126">(hashes, source)</text>
+  <g font-family="Consolas, DejaVu Sans Mono, monospace">
+    <text x="212" y="66">clean.py</text>
+    <text x="212" y="86">analysis.py</text>
+    <text x="212" y="106">report.py</text>
+  </g>
+  <text x="212" y="126">environment lock file</text>
+  <text x="422" y="66">tables, charts, <tspan font-family="Consolas, DejaVu Sans Mono, monospace">report.md</tspan></text>
+  <text x="422" y="86" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#4B4FD1" font-weight="600">MANIFEST.json:</text>
+  <text x="436" y="106">file hashes, seed,</text>
+  <text x="436" y="126">parameters, versions</text>
+</g>
+<g stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)">
+  <line x1="170" y1="92" x2="198" y2="92"/>
+  <line x1="380" y1="92" x2="408" y2="92"/>
+</g>
+<!-- the check loop -->
+<path d="M515,142 L515,184 L95,184 L95,145" fill="none" stroke="#6667F4" stroke-width="2.4" marker-end="url(#arrowAccent)"/>
+<text x="305" y="176" font-size="13" fill="#4B4FD1" text-anchor="middle">check: rerun, compare hashes</text>
+</svg>
