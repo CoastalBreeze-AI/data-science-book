@@ -1,9 +1,8 @@
 """Chapter 10 lab: Listings 10.15, 10.16, 10.17.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from the book's root
-folder, so that figures are written to Figures/, for example:
-    python "Instructor Materials/Labs/labs/ch10_testing_lab.py"
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyds/:
+    python labs/ch10_testing_lab.py
 """
 import os
 import sys

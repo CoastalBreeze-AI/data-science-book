@@ -1,9 +1,8 @@
 """Chapter 13 lab: Listings 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 13.11, 13.12, 13.13, 13.14, 13.15, 13.20, 13.21.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from the book's root
-folder, so that figures are written to Figures/, for example:
-    python "Instructor Materials/Labs/labs/ch13_offers_lab.py"
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyds/:
+    python labs/ch13_offers_lab.py
 """
 import os
 import sys

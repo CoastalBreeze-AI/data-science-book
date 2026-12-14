@@ -1,9 +1,8 @@
 """Chapter 2 lab: Listings 2.22, 2.23, 2.24, 2.25.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from the book's root
-folder, so that figures are written to Figures/, for example:
-    python "Instructor Materials/Labs/labs/ch02_tables_lab.py"
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyds/:
+    python labs/ch02_tables_lab.py
 """
 import os
 import sys

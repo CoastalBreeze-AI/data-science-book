@@ -1,9 +1,9 @@
 """Chapter 4 lab: Listings 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.19, 4.20, 4.21, 4.22, 4.23, 4.24.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from the book's root
-folder, so that figures are written to Figures/, for example:
-    python "Instructor Materials/Labs/labs/ch04_reading_data_lab.py"
+Generated from the chapter, so it matches the printed code.
+It writes data files to the current folder, so run it from a new, empty
+folder next to labs/ and tinyds/:
+    python ../labs/ch04_reading_data_lab.py
 """
 import os
 import sys

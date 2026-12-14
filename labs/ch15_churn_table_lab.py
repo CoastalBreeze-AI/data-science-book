@@ -1,9 +1,8 @@
 """Chapter 15 lab: Listings 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.19, 15.20.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from the book's root
-folder, so that figures are written to Figures/, for example:
-    python "Instructor Materials/Labs/labs/ch15_churn_table_lab.py"
+Generated from the chapter, so it matches the printed code.
+Run it from the folder that contains labs/ and tinyds/:
+    python labs/ch15_churn_table_lab.py
 """
 import os
 import sys

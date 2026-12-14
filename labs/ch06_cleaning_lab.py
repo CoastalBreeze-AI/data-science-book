@@ -1,9 +1,9 @@
 """Chapter 6 lab: Listings 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.20, 6.21.
 
-Generated from the chapter by tools/listings.py, so it matches the printed
-code; regenerate it rather than editing it. Run it from the book's root
-folder, so that figures are written to Figures/, for example:
-    python "Instructor Materials/Labs/labs/ch06_cleaning_lab.py"
+Generated from the chapter, so it matches the printed code.
+It writes data files to the current folder, so run it from a new, empty
+folder next to labs/ and tinyds/:
+    python ../labs/ch06_cleaning_lab.py
 """
 import os
 import sys
