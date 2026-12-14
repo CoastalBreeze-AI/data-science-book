@@ -1,6 +1,7 @@
 """Tests for Chapter 2: the Table class.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch02
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch02
 """
 import datetime
 import os

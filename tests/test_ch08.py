@@ -1,6 +1,7 @@
 """Tests for Chapter 8: the SVG plotting module.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch08
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch08
 """
 import os
 import sys

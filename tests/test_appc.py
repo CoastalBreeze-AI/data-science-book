@@ -1,6 +1,7 @@
 """Tests for Appendix C: the company simulator and the other generators.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_appc
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_appc
 """
 import csv
 import json

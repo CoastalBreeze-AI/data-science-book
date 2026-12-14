@@ -1,6 +1,7 @@
 """Tests for Chapter 14: time series and forecasting.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch14
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch14
 """
 import os
 import sys

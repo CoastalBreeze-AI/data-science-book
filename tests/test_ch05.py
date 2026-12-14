@@ -1,6 +1,7 @@
 """Tests for Chapter 5: moving Tables in and out of SQLite.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch05
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch05
 """
 import os
 import sqlite3

@@ -1,7 +1,8 @@
 """Tests for Chapter 10: hypothesis testing and multiple comparisons
 (tinyds.hypothesis).
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch10
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch10
 
 Reference values marked "SciPy" were computed once with SciPy 1.18
 (scipy.stats.ttest_ind, ttest_1samp, ttest_rel, chi2_contingency, chisquare,

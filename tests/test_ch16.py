@@ -1,6 +1,7 @@
 """Tests for Chapter 16: reproducible reports and privacy checks.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch16
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch16
 """
 import json
 import math

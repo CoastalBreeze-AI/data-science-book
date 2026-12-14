@@ -1,6 +1,7 @@
 """Tests for Chapter 6: cleaning and transforming data.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch06
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch06
 """
 import os
 import shutil

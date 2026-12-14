@@ -1,6 +1,7 @@
 """Tests for Chapter 9: estimation and uncertainty (tinyds.infer).
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch09
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch09
 """
 import math
 import os

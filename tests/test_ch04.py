@@ -1,6 +1,7 @@
 """Tests for Chapter 4: reading files and fetching data from the web API.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch04
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch04
 """
 import json
 import os

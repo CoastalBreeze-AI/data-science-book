@@ -1,6 +1,7 @@
 """Tests for Chapter 7: exploratory data analysis.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch07
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch07
 """
 import os
 import sys

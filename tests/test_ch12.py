@@ -1,6 +1,7 @@
 """Tests for Chapter 12: experiments and A/B testing (tinyds.experiment).
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch12
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch12
 """
 import math
 import os

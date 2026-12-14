@@ -1,6 +1,7 @@
 """Tests for Chapter 15: from data to prediction.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch15
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch15
 """
 import os
 import sys

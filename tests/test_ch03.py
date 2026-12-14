@@ -1,6 +1,7 @@
 """Tests for Chapter 3: probability distributions and Monte Carlo helpers.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch03
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch03
 
 The reference values were computed once with SciPy 1.18 and are written
 out here, so the tests need only NumPy.

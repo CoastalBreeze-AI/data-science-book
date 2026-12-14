@@ -1,6 +1,7 @@
 """Tests for Chapter 11: regression for explanation.
 
-Run from Instructor Materials/Labs with:  python -m unittest tests.test_ch11
+Run it from the folder that contains tests/ and tinyds/:
+    python -m unittest tests.test_ch11
 """
 import os
 import sys
