@@ -7,7 +7,7 @@ Most of these problems came up while this book's code was being tested.
 | Symptom | Likely cause | What to try |
 |---|---|---|
 | `ModuleNotFoundError: No module named 'tinyds'` | The folder that contains `tinyds` isn't on Python's path. Often the script is saved in another folder, or Python was started elsewhere | Run from the project folder, or set `PYTHONPATH` (Section A.6) |
-| `ModuleNotFoundError: No module named 'tinyds.regress'` | You haven't built that module yet, or a module you built imports one you skipped | Build it from the listings in Table A.1, then rerun. Check the last column of Table A.1 |
+| `ModuleNotFoundError: No module named 'tinyds.regress'` | That module isn't in your `tinyds` folder | Download the complete `tinyds` folder from the book's repository (Section A.4), then rerun |
 | `ModuleNotFoundError: No module named 'tinyds.data'` in Chapter 1 or 2 | The simulator hasn't been downloaded | Download `data.py` and check its hash (Appendix C, Section C.10) |
 | `ImportError: cannot import name ... from 'tinyds...'` | The listing that defines it hasn't been added yet, or its name was mistyped | Check Table A.1, and compare the spelling with the listing |
 | The Chapter 7 tests fail on `lscv_bandwidth` | Listing 7.28, in the Advanced section, is missing from `explore.py` | Add it (Section A.4) |

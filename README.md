@@ -16,11 +16,13 @@ This repository matches the **first printing, 2026**. Corrections are listed in 
 | `CHECKSUMS.txt` | The SHA-256 hash of every file in `tinyds/` |
 | `ERRATA.md` | Corrections to the book and the code |
 
-**Building it yourself is the point.** `tinyds/` here is the finished library. The labs teach by having you type each module from its listings, run the tests, and break things on purpose to see what fails. Use this copy to check your work or to unblock yourself, not as a substitute (Appendix A, Section A.4).
+**Download it and use it.** `tinyds/` here is the finished library, so you don't need to type any module. The labs teach by having you read each module beside its listings, run the tests, break things on purpose to see what fails, and extend the code (Appendix A, Section A.4). Keep an untouched copy, so that you can go back to it after you change a module.
 
 ## Quick start
 
 You need **Python 3.10 or newer** (the book was tested on Python 3.14.6) and **NumPy** (tested with 2.5.2). Nothing else: SQL comes from Python's `sqlite3`, and the charts are SVG files that a web browser opens.
+
+No Git? On this page, choose **Code**, then **Download ZIP**, and unzip it. Otherwise, clone the repository:
 
 ```text
 git clone https://github.com/coastalbreeze-ai/data-science-book.git
