@@ -11,6 +11,7 @@ This repository matches the **first printing, 2026**. Corrections are listed in 
 | `tinyds/` | The complete library: 17 modules and an empty `__init__.py`. The book prints the key parts of each module in its listings (Appendix A, Table A.1), with a `# ... omitted:` line where code is left out; this folder has every line. The company simulator, `data.py`, isn't printed at all |
 | `tests/` | The library's tests, one file per chapter from 2 to 16, plus `test_appc.py` for the simulator of Appendix C (Appendix A, Section A.5) |
 | `labs/` | Each chapter's lab listings that aren't module code, as one runnable script per chapter, generated from the chapter |
+| `demos/` | Each chapter's script listings outside the lab section, as one runnable script per chapter, generated from the chapter. Where a lab continues the chapter's session, `labs/` repeats some of them |
 | `appendices/` | The online supplements to Appendix A: the full mapping from `tinyds` to pandas, SQL, Matplotlib, SciPy, statsmodels, scikit-learn, and R (Section A.10), and the full troubleshooting table (Section A.12) |
 | `diagrams/` | The book's 14 diagrams as SVG files, one per figure (`chNN/figNN_MM.svg` is Figure N.M). They're part of the book, not the code: see License below |
 | `CHECKSUMS.txt` | The SHA-256 hash of every file in `tinyds/` |
@@ -55,7 +56,15 @@ cd scratch
 python ../labs/ch04_reading_data_lab.py
 ```
 
-Each lab script puts this folder on Python's path itself, so `tinyds` imports from anywhere. Your own scripts should live in this folder, next to `tinyds`, or set `PYTHONPATH` to it (Appendix A, Section A.6).
+**Run a chapter's demonstrations** from this folder; they print the output shown in the book:
+
+```text
+python -X utf8 demos/ch03_demo.py
+```
+
+Run Chapters 4 and 6 from an empty folder, as for their lab scripts (`python -X utf8 ../demos/ch04_demo.py`). Most take a few seconds; Chapter 5's takes about five minutes, because some of its queries run before the index that speeds them up is added.
+
+Each lab and demo script puts this folder on Python's path itself, so `tinyds` imports from anywhere. Your own scripts should live in this folder, next to `tinyds`, or set `PYTHONPATH` to it (Appendix A, Section A.6).
 
 Printed numbers should match the book exactly, except timings and, on a different machine or BLAS library, the last digits of a few results (Appendix A, Section A.7).
 
