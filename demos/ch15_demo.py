@@ -277,9 +277,8 @@ def hours(month):
 
 
 # Viewing in December 2024 relative to August to October, on the
-# log scale;
-# 0 for customers too new to have a baseline. Known at the
-# cutoff.
+# log scale; 0 for customers too new to have a baseline. Known
+# at the cutoff.
 earlier = (hours("2024-08-01") + hours("2024-09-01") + hours("2024-10-01")) / 3
 change = np.log((hours("2024-12-01") + 1) / (earlier + 1))
 table = table.with_columns(

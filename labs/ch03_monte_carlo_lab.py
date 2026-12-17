@@ -21,8 +21,7 @@ rng = np.random.default_rng(6)
 n, reps = 6, 200_000
 
 # Samples of 6 from Normal(10, 3), and from a skewed population
-# with the
-# same mean and sd (10 + 3 * (Exponential(1) - 1)).
+# with the same mean and sd (10 + 3 * (Exponential(1) - 1)).
 normal = rng.normal(10, 3, size=(reps, n))
 skewed = 10 + 3 * (rng.exponential(1.0, size=(reps, n)) - 1)
 
@@ -74,8 +73,7 @@ for lo, hi in bins:
     print(f"{lo:3d} to {hi:2d}   {observed:8d}   {one:11.1f}   {per_day:15.1f}")
 
 # If each day's count is Poisson with mean rate, (y - rate) /
-# sqrt(rate) has
-# mean 0 and variance 1, whatever the rate.
+# sqrt(rate) has mean 0 and variance 1, whatever the rate.
 z = (y - rate) / np.sqrt(rate)
 print(f"standardized counts: mean {z.mean():.3f}, variance {z.var():.3f}")
 year = daily["date"].astype("datetime64[Y]").astype(int) + 1970

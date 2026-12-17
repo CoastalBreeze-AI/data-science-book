@@ -341,8 +341,8 @@ def three_intervals(serials, rng, m_sub=5, n_boot=1000):
     draws = serials[rng.integers(0, k, (n_boot, k))].max(axis=1)
     percentile = np.quantile(draws + draws / k - 1, [lo_q, hi_q])
     # k (N - M) / N has a limiting distribution; estimate it
-    # from resamples of
-    # size m_sub, where m_sub (M - M*) / M plays the same role.
+    # from resamples of size m_sub, where m_sub (M - M*) / M
+    # plays the same role.
     small = serials[rng.integers(0, k, (n_boot, m_sub))].max(axis=1)
     t_lo, t_hi = np.quantile(m_sub * (M - small) / M, [lo_q, hi_q])
     m_out_of_n = M / (1 - t_lo / k), M / (1 - min(t_hi, 0.999 * k) / k)

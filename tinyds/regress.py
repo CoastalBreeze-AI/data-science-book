@@ -204,9 +204,8 @@ class Logit:
             # minus the Hessian
             information = (X.T * (p * (1 - p))) @ X
             # lstsq rather than solve: under separation the
-            # information
-            # matrix becomes singular as the probabilities reach
-            # 0 or 1.
+            # information matrix becomes singular as the
+            # probabilities reach 0 or 1.
             step = np.linalg.lstsq(information, gradient, rcond=None)[0]
             # A full Newton step can overshoot; halve it until
             # the fit improves.

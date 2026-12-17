@@ -188,13 +188,12 @@ class KNNClassifier:
         squared = (self.X_ ** 2).sum(axis=1)
         found = []
         # Work in batches, so that the distance matrix never
-        # holds more than
-        # batch_size * len(X_) numbers.
+        # holds more than batch_size * len(X_) numbers.
         for start in range(0, len(X), self.batch_size):
             Q = X[start:start + self.batch_size]
             # |q - x|^2 = |q|^2 - 2 q.x + |x|^2, and |q|^2
-            # doesn't change
-            # which x is nearest, so it is left out.
+            # doesn't change which x is nearest, so it is left
+            # out.
             d = squared[None, :] - 2 * Q @ self.X_.T
             # argpartition finds the k smallest without sorting
             # them all.

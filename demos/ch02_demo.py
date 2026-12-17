@@ -66,8 +66,8 @@ import math
 import numpy as np
 
 # Variance two ways: the one-pass textbook formula E[x^2] -
-# E[x]^2, and the
-# two-pass formula that subtracts the mean first.
+# E[x]^2, and the two-pass formula that subtracts the mean
+# first.
 rng = np.random.default_rng(0)
 # true variance 1, huge offset
 x = 1e9 + rng.normal(0.0, 1.0, 100_000)

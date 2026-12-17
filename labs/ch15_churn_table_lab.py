@@ -272,9 +272,8 @@ for name, b, se, truth in zip(names, fitted.coef_, fitted.se_, make_churn_truth)
 
 # ---- Listing 15.20 ----
 # The same split with customer_id kept (same rows: same seed and
-# strata),
-# plus the leaky count of cancellation tickets opened after the
-# cutoff.
+# strata), plus the leaky count of cancellation tickets opened
+# after the cutoff.
 leaky = table.with_column("cancels_after", features["cancellation tickets after"])
 train_ids, test_ids = train_test_split(leaky, test_size=0.2, seed=0, stratify="churned")
 y_train, y_test = train["churned"], test["churned"]

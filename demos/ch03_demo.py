@@ -55,8 +55,8 @@ binomial = rng.binomial(20, 0.3, size=n_draws)
 # Poisson(8): signups on a day when 8 are expected.
 poisson = rng.poisson(8.0, size=n_draws)
 # Geometric(0.15): the first month (1, 2, ...) in which a
-# customer cancels,
-# if each month they cancel with probability 0.15.
+# customer cancels, if each month they cancel with probability
+# 0.15.
 geometric = rng.geometric(0.15, size=n_draws)
 
 
@@ -83,9 +83,8 @@ company = make_company()
 customers, subs = company["customers"], company["subscriptions"]
 
 # Month-to-month customers who signed up in 2020. Almost all
-# have churned by
-# the snapshot, so their tenure at cancellation is almost fully
-# observed.
+# have churned by the snapshot, so their tenure at cancellation
+# is almost fully observed.
 cohort = ((subs["contract"] == "month-to-month")
           & (customers["signup_date"] < np.datetime64("2021-01-01"))
           & ~np.isnat(subs["end_date"]))
@@ -121,8 +120,7 @@ print(f"density at the mean {norm_pdf(45, 45, 15):.4f}; "
       f"density of Normal(0, 0.1) at 0: {norm_pdf(0, 0, 0.1):.4f}")
 
 # Exponential with rate 8 per day: the wait, in days, between
-# signups when
-# they arrive at random at 8 a day.
+# signups when they arrive at random at 8 a day.
 rate = 8.0
 print(f"\nP(wait > 1 hour) = {1 - expon_cdf(1 / 24, rate):.4f}; "
       f"mean wait {24 / rate:.1f} hours; median wait "
@@ -165,8 +163,8 @@ print(f"simulated: {positive.sum():,} positives, of whom {np.sum(sick & positive
       f"are sick: {np.mean(sick[positive]):.4f}")
 
 # A second, independent test on the people who tested positive
-# once. The
-# first posterior becomes the prior for the second test.
+# once. The first posterior becomes the prior for the second
+# test.
 second = np.where(sick, rng.random(n) < sensitivity, rng.random(n) < false_pos)
 both = positive & second
 exact = sensitivity * posterior / (sensitivity * posterior
@@ -188,8 +186,8 @@ tickets = company["tickets"].join(
 # B: the ticket is in the "cancellation" category.
 days_left = (tickets["end_date"] - tickets["opened"]).astype(int)
 # Customers who never cancelled have a NaT end date, which
-# astype(int) turns
-# into a huge negative number, so the NaT test must come first.
+# astype(int) turns into a huge negative number, so the NaT test
+# must come first.
 A = ~np.isnat(tickets["end_date"]) & (days_left <= 30)
 B = tickets["category"] == "cancellation"
 

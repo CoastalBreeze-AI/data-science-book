@@ -116,9 +116,8 @@ def proportion_interval(k, n, level=0.95, method="wilson"):
         center, half = p, z * np.sqrt(p * (1 - p) / n)
     elif method == "wilson":
         # The ends are the p0 values that put k/n exactly z
-        # standard errors
-        # away, where the standard error is computed at p0
-        # itself.
+        # standard errors away, where the standard error is
+        # computed at p0 itself.
         center = (k + z * z / 2) / (n + z * z)
         half = z * np.sqrt(n) / (n + z * z) * np.sqrt(p * (1 - p) + z * z / (4 * n))
     elif method == "agresti-coull":

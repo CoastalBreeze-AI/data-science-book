@@ -41,9 +41,8 @@ def norm_cdf(x, mu=0.0, sigma=1.0):
     """P(X <= x) for a normal X. NumPy has no erf, so math.erfc is vectorized."""
     z = (np.asarray(x, dtype=float) - mu) / sigma
     # Phi(z) = erfc(-z / sqrt(2)) / 2. Using erfc instead of 1 +
-    # erf keeps
-    # full relative accuracy far into the lower tail, where 1 +
-    # erf cancels.
+    # erf keeps full relative accuracy far into the lower tail,
+    # where 1 + erf cancels.
     return _out(0.5 * _erfc(-z / math.sqrt(2)))
 
 
@@ -202,9 +201,8 @@ def _invert(cdf, p, lo, hi):
     while cdf(hi) < p:
         hi = 2 * hi + 1
     # Stop at a relative width, so tiny answers (near 0) are
-    # found as
-    # precisely as large ones; the second test ends the search
-    # at 0 itself.
+    # found as precisely as large ones; the second test ends the
+    # search at 0 itself.
     while hi - lo > 1e-14 * max(abs(lo), abs(hi)) and hi - lo > 1e-300:
         mid = 0.5 * (lo + hi)
         if cdf(mid) < p:
@@ -226,13 +224,10 @@ def t_pdf(x, df):
 
 def _t_cdf(x, df):
     # P(|T| > |x|) = I_w(df / 2, 1 / 2) with w = df / (df +
-    # x^2), which also
-    # equals 1 - I_(1-w)(1 / 2, df / 2). Near 0, w rounds to 1
-    # and loses the
-    # information in x, so there the second form is used. For
-    # |x| < 1 the
-    # probability is above 0.3, so subtracting from 1 loses
-    # nothing.
+    # x^2), which also equals 1 - I_(1-w)(1 / 2, df / 2). Near
+    # 0, w rounds to 1 and loses the information in x, so there
+    # the second form is used. For |x| < 1 the probability is
+    # above 0.3, so subtracting from 1 loses nothing.
     if x * x < 1:
         both_tails = 1 - _betainc(0.5, df / 2, x * x / (df + x * x))
     else:

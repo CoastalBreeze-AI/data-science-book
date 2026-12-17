@@ -152,8 +152,8 @@ def simulate_peeking(n_looks, n_per_look, effect=0.0, alpha=0.05, n_sims=10_000,
     """
     rng = np.random.default_rng(seed)
     # A sum of m standard normal outcomes is normal with
-    # variance m, so each
-    # batch of users can be drawn as one number.
+    # variance m, so each batch of users can be drawn as one
+    # number.
     shape, sd = (n_sims, n_looks), math.sqrt(n_per_look)
     sum_t = rng.normal(effect * n_per_look, sd, shape).cumsum(axis=1)
     sum_c = rng.normal(0.0, sd, shape).cumsum(axis=1)

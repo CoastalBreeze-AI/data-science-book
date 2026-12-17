@@ -27,9 +27,8 @@ import numpy as np
 from tinyds.table import Table, is_missing
 
 # Tokens that mean "no value" in many exports. Data sets add
-# their own, such
-# as "unknown" or "-", so read_csv lets you pass a different
-# tuple.
+# their own, such as "unknown" or "-", so read_csv lets you pass
+# a different tuple.
 NA_VALUES = ("", "NA", "N/A", "n/a", "NaN", "nan", "NULL", "null", "None")
 
 TYPES = ("str", "int", "float", "date", "bool")
@@ -309,10 +308,9 @@ def explode_json(records, field, key="id", sep="."):
 
 
 # Status codes that mean "try again later": too many requests,
-# and server
-# errors that are usually temporary. Any other error is the
-# client's fault,
-# and retrying it would only repeat the mistake.
+# and server errors that are usually temporary. Any other error
+# is the client's fault, and retrying it would only repeat the
+# mistake.
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 
 

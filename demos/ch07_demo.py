@@ -23,9 +23,8 @@ company = make_company(seed=0)
 customers = company["customers"].join(
     company["subscriptions"].drop("start_date"), on="customer_id")
 # Cancellation tickets are opened by customers already on their
-# way out, so
-# they are left out of the count of support contacts (explained
-# below).
+# way out, so they are left out of the count of support contacts
+# (explained below).
 support = company["tickets"].where(company["tickets"]["category"] != "cancellation")
 counts = support.group("customer_id", tickets=("ticket_id", "size"))
 customers = customers.join(counts, on="customer_id", how="left")
@@ -33,9 +32,8 @@ customers = customers.join(counts, on="customer_id", how="left")
 signup, end = customers["signup_date"], customers["end_date"]
 stopped = np.where(np.isnat(end), SNAPSHOT, end)
 # First-year churn is defined only for customers who could be
-# watched for a
-# full year before the snapshot; for the rest it is missing, not
-# zero.
+# watched for a full year before the snapshot; for the rest it
+# is missing, not zero.
 watched = signup <= np.datetime64("2024-12-31")
 left_in_year = ~np.isnat(end) & ((end - signup).astype(int) <= 365)
 customers = customers.with_columns(
@@ -178,9 +176,8 @@ berkeley = Table.from_rows(rows, columns=["dept", "sex", "admitted"])
 rates = stratified_rates(berkeley, "admitted", by="sex", within="dept")
 rounded(rates).show()
 # Direct standardization: weight each department's rate by its
-# share of all
-# applicants, so that men and women are compared with the same
-# department mix.
+# share of all applicants, so that men and women are compared
+# with the same department mix.
 share = (rates["n_men"][1:] + rates["n_women"][1:]) / berkeley.num_rows
 for sex in ["men", "women"]:
     print(f"{sex:<6} crude {rates[sex][0]:.3f}  standardized "

@@ -24,9 +24,8 @@ customers = company["customers"].join(
 jan, jul = np.datetime64("2025-01-01"), np.datetime64("2025-07-01")
 
 # The 2025 customers: signed up before 2025 and still active at
-# the snapshot,
-# so every one of them was watched for all twelve months of the
-# year.
+# the snapshot, so every one of them was watched for all twelve
+# months of the year.
 year = customers.where(np.isnat(customers["end_date"])
                        & (customers["signup_date"] < jan))
 tickets = company["tickets"].where(company["tickets"]["opened"] >= jan)
@@ -129,10 +128,9 @@ rounded(full.summary()).show()
 print(f"R^2 {full.r2_:.3f}")
 
 # Holding the others fixed, by hand: remove from both the charge
-# and the
-# tickets the part that the other columns explain, then regress
-# residual on
-# residual (the Frisch-Waugh-Lovell theorem).
+# and the tickets the part that the other columns explain, then
+# regress residual on residual (the Frisch-Waugh-Lovell
+# theorem).
 others = np.delete(A, 1, axis=1)
 charge_left = OLS().fit(others, year["monthly_charge"]).resid_
 tickets_left = OLS().fit(others, year["tickets"]).resid_
@@ -203,9 +201,8 @@ for model in [crude, adjusted]:
     rounded(model.summary(kind="HC1").select("term", "coef", "se", "lo", "hi")).show()
 
 # The omitted-variable formula: regress each omitted column on
-# the included
-# ones, and combine the slopes with the omitted columns'
-# coefficients.
+# the included ones, and combine the slopes with the omitted
+# columns' coefficients.
 delta = np.array([OLS().fit(A_short, A_long[:, j]).coef_[1] for j in (2, 3)])
 print("slopes of the contract dummies on age_10:", np.round(delta, 4))
 print(f"adjusted + bias = {adjusted.coef_[1]:.5f} + {adjusted.coef_[2:] @ delta:.5f}"

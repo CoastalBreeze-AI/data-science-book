@@ -30,10 +30,9 @@ for name, values in checks:
     print(f"{name:<24}{v[~treated].mean():9.3f}{v[treated].mean():11.3f}")
 
 # Suppose users had chosen whether to see the new row, and
-# heavier viewers
-# chose it more often. Among control users, who never saw it,
-# compare those
-# who would have opted in with those who wouldn't.
+# heavier viewers chose it more often. Among control users, who
+# never saw it, compare those who would have opted in with those
+# who wouldn't.
 control = exp.where(~treated)
 rng = np.random.default_rng(1)
 pre = control["pre_hours"]

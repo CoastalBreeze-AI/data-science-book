@@ -89,9 +89,8 @@ def decompose(values, period):
         trend = rolling(values, period, center=True)
     else:
         # An even window has no middle value, so average two
-        # adjacent windows
-        # (a "2 x m" moving average), which centers the result
-        # on a period.
+        # adjacent windows (a "2 x m" moving average), which
+        # centers the result on a period.
         trailing = rolling(values, period)
         trend = np.full(n, np.nan)
         trend[period // 2:n - period // 2] = (trailing[period - 1:-1]

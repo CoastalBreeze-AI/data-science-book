@@ -200,11 +200,9 @@ class Table(dict):
         flags = (descending if isinstance(descending, (list, tuple))
                  else [descending] * len(names))
         # np.lexsort sorts by its last key first, so keys are
-        # listed from the
-        # least to the most important. Replacing each column by
-        # its rank among
-        # the distinct values lets strings and dates be reversed
-        # by negation.
+        # listed from the least to the most important. Replacing
+        # each column by its rank among the distinct values lets
+        # strings and dates be reversed by negation.
         keys = []
         for name, flag in reversed(list(zip(names, flags))):
             _, rank = np.unique(self[name], return_inverse=True)
@@ -242,18 +240,15 @@ class Table(dict):
                 result[name] = np.array([], dtype=float)
             return result
         # Number the distinct keys 0, 1, 2, ... in sorted order.
-        # With several
-        # key columns, number each distinct combination of their
-        # numbers.
+        # With several key columns, number each distinct
+        # combination of their numbers.
         codes = np.column_stack([np.unique(self[k], return_inverse=True)[1]
                                  for k in keys])
         group_of_row = np.unique(codes, axis=0, return_inverse=True)[1].ravel()
         # Sorting rows by group number puts each group's rows
-        # next to each
-        # other, so each group is a segment found where the
-        # number changes.
-        # The sort is stable, so rows keep their original order
-        # in a group.
+        # next to each other, so each group is a segment found
+        # where the number changes. The sort is stable, so rows
+        # keep their original order in a group.
         order = np.argsort(group_of_row, kind="stable")
         sorted_groups = group_of_row[order]
         starts = np.flatnonzero(np.r_[True, sorted_groups[1:] != sorted_groups[:-1]])
@@ -394,8 +389,8 @@ def _aggregate(values, starts, how):
         return counts
     if how in ("sum", "mean"):
         # reduceat adds each segment in one compiled pass.
-        # Missing values
-        # count as 0 in the sum and are left out of the count.
+        # Missing values count as 0 in the sum and are left out
+        # of the count.
         sums = np.add.reduceat(np.where(present, values, 0).astype(float), starts)
         if how == "sum":
             return sums

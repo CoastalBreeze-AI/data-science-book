@@ -294,15 +294,14 @@ def adjust_pvalues(pvalues, method="holm"):
         adjusted = ranked * m
     elif method == "holm":
         # Step down: the i-th smallest is compared with alpha /
-        # (m - i + 1),
-        # and an adjusted p-value can't be smaller than the one
-        # before it.
+        # (m - i + 1), and an adjusted p-value can't be smaller
+        # than the one before it.
         adjusted = np.maximum.accumulate(ranked * (m - rank + 1))
     elif method in ("bh", "by"):
         c = np.sum(1 / rank) if method == "by" else 1.0
         # Step up: the i-th smallest is compared with alpha i /
-        # m, so take
-        # running minima from the largest p-value down.
+        # m, so take running minima from the largest p-value
+        # down.
         adjusted = np.minimum.accumulate((ranked * m * c / rank)[::-1])[::-1]
     else:
         raise ValueError(f"unknown method {method!r}")

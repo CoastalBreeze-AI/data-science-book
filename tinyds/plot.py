@@ -14,9 +14,8 @@ from xml.sax.saxutils import escape
 import numpy as np
 
 # The Okabe-Ito palette, ordered so that the colors easiest to
-# see on white come
-# first. Yellow is nearly invisible as a thin line, so it comes
-# last but one.
+# see on white come first. Yellow is nearly invisible as a thin
+# line, so it comes last but one.
 OKABE_ITO = {"blue": "#0072B2", "orange": "#E69F00", "green": "#009E73",
              "vermillion": "#D55E00", "purple": "#CC79A7", "sky": "#56B4E9",
              "yellow": "#F0E442", "black": "#000000"}
@@ -485,11 +484,9 @@ class Figure:
 
     def __getattr__(self, name):
         # Python calls this only when normal lookup fails. It
-        # forwards
-        # fig.scatter(...) and the like to the panel of a
-        # one-panel figure, and
-        # returns the figure instead of the panel, so calls can
-        # be chained.
+        # forwards fig.scatter(...) and the like to the panel of
+        # a one-panel figure, and returns the figure instead of
+        # the panel, so calls can be chained.
         panels = self.__dict__.get("panels", [])
         if len(panels) == 1 and not name.startswith("_"):
             method = getattr(panels[0], name)
@@ -595,9 +592,8 @@ class Figure:
         if folder:
             os.makedirs(folder, exist_ok=True)
         # newline="\n" writes the same bytes on every operating
-        # system, so a
-        # figure's checksum doesn't depend on where it was made
-        # (Chapter 16).
+        # system, so a figure's checksum doesn't depend on where
+        # it was made (Chapter 16).
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(self.to_svg())
         return path

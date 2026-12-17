@@ -83,9 +83,8 @@ def to_sqlite(tables, conn=None, primary_keys=None, foreign_keys=None):
         key = primary_keys.get(name, [])
         key = [key] if isinstance(key, str) else list(key)
         # SQLite lets a PRIMARY KEY column hold NULL, an old bug
-        # it keeps for
-        # compatibility, so key columns are declared NOT NULL
-        # explicitly.
+        # it keeps for compatibility, so key columns are
+        # declared NOT NULL explicitly.
         lines = [f"{_quote(c)} {sqlite_type(table[c])}"
                  + (" NOT NULL" if c in key else "") for c in table]
         if key:
