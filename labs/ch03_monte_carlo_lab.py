@@ -14,8 +14,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 # ---- Listing 3.16 ----
 import numpy as np
 
-from tinyds.prob import (chi2_cdf, chi2_ppf, ecdf_function, norm_cdf, t_cdf,
-                         t_ppf)
+from tinyds.prob import (
+    chi2_cdf, chi2_ppf, ecdf_function, norm_cdf, t_cdf, t_ppf)
 
 rng = np.random.default_rng(6)
 n, reps = 6, 200_000
@@ -101,8 +101,8 @@ def stays_a_year(rng, payment="credit_card", region="north"):
     # signup month
     tickets = [rng.poisson(ticket_rate(CHARGE, AGE, region))]
     for tenure in range(1, 13):
-        p = cancel_probability("month-to-month", tenure, CHARGE,
-                               sum(tickets[-3:]), payment, AGE)
+        p = cancel_probability(
+            "month-to-month", tenure, CHARGE, sum(tickets[-3:]), payment, AGE)
         if rng.random() < p:
             return 0.0
         tickets.append(rng.poisson(ticket_rate(CHARGE, AGE, region)))
@@ -116,9 +116,9 @@ print(f"P(stays 12 months), simulated: {estimate:.4f} +/- {1.96 * se:.4f} "
 
 # Without tickets, the answer has a closed form: a product of 12
 # survival terms.
-never_calls = np.prod([1 - cancel_probability("month-to-month", t, CHARGE, 0,
-                                              "credit_card", AGE)
-                       for t in range(1, 13)])
+never_calls = np.prod([
+    1 - cancel_probability("month-to-month", t, CHARGE, 0, "credit_card", AGE)
+    for t in range(1, 13)])
 print(f"P(stays 12 months | never opens a ticket), exact: {never_calls:.4f}")
 
 # Similar customers in the company's records.

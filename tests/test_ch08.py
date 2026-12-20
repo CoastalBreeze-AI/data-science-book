@@ -13,9 +13,9 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from tinyds.plot import (DASHES, MARKERS, PALETTE, Figure, Scale,  # noqa: E402
-                         date_ticks, facet, format_tick, log_ticks, nice_number,
-                         nice_ticks)
+from tinyds.plot import (
+    DASHES, MARKERS, PALETTE, Figure, Scale,  # noqa: E402
+    date_ticks, facet, format_tick, log_ticks, nice_number, nice_ticks)
 
 SVG = "{http://www.w3.org/2000/svg}"
 
@@ -40,11 +40,11 @@ class TestTicks(unittest.TestCase):
 
     def test_nice_ticks_known_answers(self):
         np.testing.assert_allclose(nice_ticks(0, 97), [0, 20, 40, 60, 80, 100])
-        np.testing.assert_allclose(nice_ticks(0.013, 0.087),
-                                   [0, 0.02, 0.04, 0.06, 0.08, 0.1])
+        np.testing.assert_allclose(
+            nice_ticks(0.013, 0.087), [0, 0.02, 0.04, 0.06, 0.08, 0.1])
         np.testing.assert_allclose(nice_ticks(-3.2, 14.9), [-5, 0, 5, 10, 15])
-        np.testing.assert_allclose(nice_ticks(30.02, 120.05), [20, 40, 60, 80, 100,
-                                                               120, 140])
+        np.testing.assert_allclose(nice_ticks(30.02, 120.05), [
+            20, 40, 60, 80, 100, 120, 140])
 
     def test_nice_ticks_properties(self):
         rng = np.random.default_rng(0)
@@ -66,10 +66,10 @@ class TestTicks(unittest.TestCase):
         self.assertGreater(ticks[-1], 5)
 
     def test_log_ticks(self):
-        np.testing.assert_allclose(log_ticks(2, 700), [2, 5, 10, 20, 50, 100, 200,
-                                                       500, 1000])
-        np.testing.assert_allclose(log_ticks(0.3, 20000), [0.1, 1, 10, 100, 1e3,
-                                                           1e4, 1e5])
+        np.testing.assert_allclose(log_ticks(2, 700), [
+            2, 5, 10, 20, 50, 100, 200, 500, 1000])
+        np.testing.assert_allclose(log_ticks(0.3, 20000), [
+            0.1, 1, 10, 100, 1e3, 1e4, 1e5])
 
     def test_date_ticks(self):
         d = np.datetime64
@@ -133,8 +133,8 @@ class TestFigure(unittest.TestCase):
         self.assertEqual(root.get("font-family"), "sans-serif")
         self.assertEqual(root.find(SVG + "title").text, "Fish & chips <test>")
         background = root.find(SVG + "rect")
-        self.assertEqual((background.get("width"), background.get("fill")),
-                         ("500", "#FFFFFF"))
+        self.assertEqual(
+            (background.get("width"), background.get("fill")), ("500", "#FFFFFF"))
         text = fig.to_svg()
         for banned in ("<script", "@import", "href=", "<style"):
             self.assertNotIn(banned, text)
@@ -177,8 +177,8 @@ class TestFigure(unittest.TestCase):
         self.assertEqual(ys.lo, 0)
         heights = [float(b.get("height")) for b in bars]
         counts, _ = np.histogram(self.x, bins=5)
-        np.testing.assert_allclose(np.array(heights) / max(heights),
-                                   counts / counts.max(), atol=0.01)
+        np.testing.assert_allclose(
+            np.array(heights) / max(heights), counts / counts.max(), atol=0.01)
 
     def test_grouped_bars_and_categories(self):
         fig = Figure()
@@ -263,8 +263,8 @@ class TestFigure(unittest.TestCase):
                   "middle": np.arange(20.0), "four": np.arange(4.0)}
         fig = facet(groups, lambda p, v: p.line(np.arange(v.size), v), ncols=3)
         self.assertEqual(len(fig.panels), 4)
-        self.assertEqual([p.title for p in fig.panels],
-                         ["small", "large", "middle", "four"])
+        self.assertEqual(
+            [p.title for p in fig.panels], ["small", "large", "middle", "four"])
         scales = fig._scales()
         self.assertEqual(len({(ys.lo, ys.hi) for _, ys in scales}), 1)
         self.assertEqual(len({(xs.lo, xs.hi) for xs, _ in scales}), 1)
@@ -297,8 +297,8 @@ class TestRedundantEncoding(unittest.TestCase):
         self.assertIsNone(DASHES[0])  # the first series is solid
         self.assertEqual(len(set(DASHES)), len(DASHES))
         paths = find(parse(fig.legend()), "path")
-        self.assertEqual([p.get("stroke-dasharray") for p in paths],
-                         DASHES + [DASHES[0]])
+        self.assertEqual(
+            [p.get("stroke-dasharray") for p in paths], DASHES + [DASHES[0]])
 
     def test_points_cycle_markers(self):
         fig = Figure()

@@ -12,8 +12,9 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from tinyds.regress import (OLS, Logit, add_constant, design_matrix,  # noqa: E402
-                            sigmoid, vif)
+from tinyds.regress import (
+    OLS, Logit, add_constant, design_matrix,  # noqa: E402
+    sigmoid, vif)
 from tinyds.table import Table  # noqa: E402
 
 
@@ -40,8 +41,8 @@ class TestDesignMatrix(unittest.TestCase):
 
     def test_levels_fix_columns(self):
         t = small().where(small()["plan"] != "premium")
-        A, names = design_matrix(t, ["plan"],
-                                 levels={"plan": ["basic", "premium", "standard"]})
+        A, names = design_matrix(
+            t, ["plan"], levels={"plan": ["basic", "premium", "standard"]})
         self.assertEqual(names, ["intercept", "plan=premium", "plan=standard"])
         np.testing.assert_array_equal(A[:, 1], np.zeros(4))
         with self.assertRaises(ValueError):
@@ -86,8 +87,8 @@ class TestOLS(unittest.TestCase):
     def test_summary_interval_uses_t(self):
         s = self.fit.summary(level=0.9)
         # The t quantile with 197 df at 0.95; SciPy gives 1.6526252192655.
-        np.testing.assert_allclose((s["hi"] - s["coef"]) / s["se"], 1.6526252193,
-                                   rtol=1e-8)
+        np.testing.assert_allclose(
+            (s["hi"] - s["coef"]) / s["se"], 1.6526252193, rtol=1e-8)
         np.testing.assert_allclose(s["p"], self.fit.p_)
 
     def test_robust_covariances(self):
@@ -96,8 +97,8 @@ class TestOLS(unittest.TestCase):
         hc0 = bread @ (A.T * e ** 2) @ A @ bread
         hc3 = bread @ (A.T * (e / (1 - h)) ** 2) @ A @ bread
         np.testing.assert_allclose(self.fit.cov("HC0"), hc0, rtol=1e-8)
-        np.testing.assert_allclose(self.fit.cov("HC1"), hc0 * self.n / (self.n - 3),
-                                   rtol=1e-8)
+        np.testing.assert_allclose(
+            self.fit.cov("HC1"), hc0 * self.n / (self.n - 3), rtol=1e-8)
         np.testing.assert_allclose(self.fit.cov("HC3"), hc3, rtol=1e-8)
         H = A @ bread @ A.T
         np.testing.assert_allclose(h, np.diag(H), rtol=1e-8)
@@ -146,12 +147,12 @@ class TestLogit(unittest.TestCase):
         self.assertTrue(m.converged_)
         self.assertAlmostEqual(m.coef_[0], np.log(c / d), places=8)
         self.assertAlmostEqual(m.coef_[1], np.log(a * d / (b * c)), places=8)
-        self.assertAlmostEqual(m.se_[1], np.sqrt(1 / a + 1 / b + 1 / c + 1 / d),
-                               places=6)
+        self.assertAlmostEqual(
+            m.se_[1], np.sqrt(1 / a + 1 / b + 1 / c + 1 / d), places=6)
         ame = m.marginal_effects(add_constant(x))["ame"]
         self.assertAlmostEqual(ame[1], 0.30 - 0.45, places=8)
-        self.assertAlmostEqual(m.null_loglik_, 75 * np.log(75 / 200)
-                               + 125 * np.log(125 / 200), places=8)
+        self.assertAlmostEqual(
+            m.null_loglik_, 75 * np.log(75 / 200) + 125 * np.log(125 / 200), places=8)
 
     def test_recovers_truth_and_score_is_zero(self):
         rng = np.random.default_rng(4)

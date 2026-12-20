@@ -90,8 +90,8 @@ def rounded(table, digits=4):
     """A copy of table with float columns rounded to a few significant digits."""
     def r(column):
         return np.array([float(f"{v:.{digits}g}") for v in column])
-    return table.with_columns(**{name: r(c) for name, c in table.items()
-                                 if c.dtype.kind == "f"})
+    return table.with_columns(**{
+        name: r(c) for name, c in table.items() if c.dtype.kind == "f"})
 
 
 A, names = design_matrix(year, ["monthly_charge"])
@@ -121,8 +121,8 @@ print(f"95% intervals that cover the population slope: {covered / 2000:.3f}")
 
 
 # ---- Listing 11.6 ----
-A, names = design_matrix(year, ["monthly_charge", "age", "region"],
-                         reference={"region": "north"})
+A, names = design_matrix(
+    year, ["monthly_charge", "age", "region"], reference={"region": "north"})
 full = OLS().fit(A, year["tickets"], names)
 rounded(full.summary()).show()
 print(f"R^2 {full.r2_:.3f}")
@@ -140,10 +140,11 @@ print(f"slope of residual on residual: {fwl:.6f}")
 
 # ---- Listing 11.7 ----
 # centered at the threshold
-year = year.with_columns(age_65=year["age"] - 65,
-                         senior=(year["age"] >= 65).astype(float))
-A, names = design_matrix(year, ["monthly_charge", "region", "age_65", "senior",
-                                "age_65:senior"], reference={"region": "north"})
+year = year.with_columns(
+    age_65=year["age"] - 65, senior=(year["age"] >= 65).astype(float))
+A, names = design_matrix(
+    year, ["monthly_charge", "region", "age_65", "senior", "age_65:senior"],
+    reference={"region": "north"})
 hinge = OLS().fit(A, year["tickets"], names)
 rounded(hinge.summary()).show()
 print(f"R^2 {hinge.r2_:.3f}")
@@ -213,10 +214,9 @@ print(f"adjusted + bias = {adjusted.coef_[1]:.5f} + {adjusted.coef_[2:] @ delta:
 # ---- Listing 11.11 ----
 from tinyds.regress import Logit
 
-A, names = design_matrix(watched, ["contract", "payment_method", "age_10",
-                                   "charge_10", "region"],
-                         reference={"payment_method": "mailed_check",
-                                    "region": "north"})
+A, names = design_matrix(
+    watched, ["contract", "payment_method", "age_10", "charge_10", "region"],
+    reference={"payment_method": "mailed_check", "region": "north"})
 logit = Logit().fit(A, watched["churn_1y"], names)
 table = logit.summary().join(logit.marginal_effects(A), on="term")
 rounded(table.select("term", "coef", "se", "p", "odds_ratio", "or_lo", "or_hi",

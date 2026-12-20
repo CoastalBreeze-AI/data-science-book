@@ -13,9 +13,9 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tinyds.data import make_company  # noqa: E402
-from tinyds.sql import (COMPANY_FOREIGN_KEYS, COMPANY_KEYS,  # noqa: E402
-                        company_database, describe_schema, explain, query,
-                        sqlite_type, to_sqlite)
+from tinyds.sql import (
+    COMPANY_FOREIGN_KEYS, COMPANY_KEYS,  # noqa: E402
+    company_database, describe_schema, explain, query, sqlite_type, to_sqlite)
 from tinyds.table import Table  # noqa: E402
 
 
@@ -45,13 +45,16 @@ class TestTypes(unittest.TestCase):
     def test_missing_values_become_null(self):
         conn = to_sqlite({"t": sample()})
         self.addCleanup(conn.close)
-        row = conn.execute("SELECT region, spend, joined, zip FROM t "
-                           "WHERE name = 'bob'").fetchone()
+        row = conn.execute(
+            "SELECT region, spend, joined, zip FROM t "
+            "WHERE name = 'bob'").fetchone()
         self.assertEqual(row, (None, None, None, "02134"))
-        self.assertEqual(conn.execute("SELECT typeof(joined) FROM t "
-                                      "WHERE name = 'ann'").fetchone()[0], "text")
-        self.assertEqual(conn.execute("SELECT joined FROM t WHERE name = 'ann'")
-                         .fetchone()[0], "2024-01-05")
+        self.assertEqual(conn.execute(
+            "SELECT typeof(joined) FROM t "
+            "WHERE name = 'ann'").fetchone()[0], "text")
+        self.assertEqual(
+            conn.execute("SELECT joined FROM t WHERE name = 'ann'")
+            .fetchone()[0], "2024-01-05")
 
     def test_round_trip(self):
         t = sample()
@@ -169,8 +172,8 @@ class TestKeysAndSchema(unittest.TestCase):
 
     def test_describe_schema(self):
         s = describe_schema(self.conn)
-        self.assertEqual(s.columns, ["table", "column", "type", "key", "references",
-                                     "rows"])
+        self.assertEqual(s.columns, [
+            "table", "column", "type", "key", "references", "rows"])
         self.assertEqual(s["table"].tolist(), ["parents", "kids", "kids"])
         self.assertEqual(s["key"].tolist(), ["PK", "PK", ""])
         self.assertEqual(s["references"].tolist(), ["", "", "parents.pid"])
@@ -213,12 +216,14 @@ class TestCompanyDatabase(unittest.TestCase):
     def test_known_numbers(self):
         def one(sql):
             return self.conn.execute(sql).fetchone()[0]
-        self.assertEqual(one("SELECT COUNT(*) FROM subscriptions "
-                             "WHERE end_date IS NULL"), 6158)
-        self.assertEqual(one("SELECT COUNT(*) FROM invoices WHERE paid_date IS NULL"),
-                         2672)
-        self.assertEqual(round(one("SELECT SUM(amount) FROM invoices "
-                                   "WHERE invoice_date LIKE '2025%'")), 3492472)
+        self.assertEqual(one(
+            "SELECT COUNT(*) FROM subscriptions "
+            "WHERE end_date IS NULL"), 6158)
+        self.assertEqual(
+            one("SELECT COUNT(*) FROM invoices WHERE paid_date IS NULL"), 2672)
+        self.assertEqual(round(one(
+            "SELECT SUM(amount) FROM invoices "
+            "WHERE invoice_date LIKE '2025%'")), 3492472)
         years = query(self.conn, "SELECT strftime('%Y', signup_date) AS y, "
                                  "COUNT(*) AS n FROM customers GROUP BY y")
         self.assertEqual(years["n"].tolist(), [1580, 1952, 2419, 3230, 3710, 4665])

@@ -12,11 +12,12 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from tinyds.data import (EXPERIMENT_HOURS_LIFT, EXPERIMENT_UPGRADE_LIFT,  # noqa: E402
-                         make_experiment)
-from tinyds.experiment import (ABResult, Peeking, SRMResult, analyze_ab,  # noqa: E402
-                               cuped, detectable_effect, power_of, sample_size,
-                               simulate_peeking, srm_check)
+from tinyds.data import (
+    EXPERIMENT_HOURS_LIFT, EXPERIMENT_UPGRADE_LIFT,  # noqa: E402
+    make_experiment)
+from tinyds.experiment import (
+    ABResult, Peeking, SRMResult, analyze_ab,  # noqa: E402
+    cuped, detectable_effect, power_of, sample_size, simulate_peeking, srm_check)
 from tinyds.prob import norm_ppf  # noqa: E402
 
 
@@ -165,8 +166,9 @@ class TestPeeking(unittest.TestCase):
 
 class TestModule(unittest.TestCase):
     def test_does_not_depend_on_chapter_10(self):
-        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                            "tinyds", "experiment.py")
+        path = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "tinyds", "experiment.py")
         source = open(path, encoding="utf-8").read()
         self.assertNotIn("tinyds.hypothesis", source)
 

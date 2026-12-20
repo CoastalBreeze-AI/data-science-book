@@ -220,8 +220,8 @@ def diff_medians(a, b):
 
 
 inv, use = company["invoices"], company["usage"]
-rev = inv.where(in_2025(inv["invoice_date"])).group("customer_id",
-                                                    rev=("amount", "sum"))
+rev = inv.where(in_2025(inv["invoice_date"])).group(
+    "customer_id", rev=("amount", "sum"))
 hrs = use.where(in_2025(use["month"])).group("customer_id", hours=("hours", "sum"))
 both = rev.join(hrs, on="customer_id")
 # one row per customer
@@ -349,8 +349,9 @@ def three_intervals(serials, rng, m_sub=5, n_boot=1000):
     return percentile, m_out_of_n, exact_interval(M, k)
 
 
-print("for this sample:", ", ".join(f"[{lo:.0f}, {hi:.0f}]"
-                                    for lo, hi in three_intervals(serials, rng)))
+print("for this sample:", ", ".join(
+    f"[{lo:.0f}, {hi:.0f}]"
+    for lo, hi in three_intervals(serials, rng)))
 hits = np.zeros(3)
 for _ in range(2000):
     s = rng.choice(N, k, replace=False) + 1

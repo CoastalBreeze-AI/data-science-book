@@ -65,8 +65,9 @@ def parse_number(values, currency="$", thousands=",", decimal=".", errors="raise
 
 
 DATE_FORMATS = ("%Y-%m-%d", "%m/%d/%Y", "%d %b %Y")
-_TIMESTAMP = re.compile(r"(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2})?)"
-                        r"(Z|[+-]\d{2}:?\d{2})?")
+_TIMESTAMP = re.compile(
+    r"(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2})?)"
+    r"(Z|[+-]\d{2}:?\d{2})?")
 
 
 def _strptime(text, fmt):
@@ -149,8 +150,9 @@ def normalize_text(values, case="fold", accents=True, punctuation=True):
     for raw in values:
         text = unicodedata.normalize("NFC", str(raw))
         if not accents:
-            text = "".join(c for c in unicodedata.normalize("NFKD", text)
-                           if not unicodedata.combining(c))
+            text = "".join(
+                c for c in unicodedata.normalize("NFKD", text)
+                if not unicodedata.combining(c))
         if not punctuation:
             text = re.sub(r"[^\w\s]|_", " ", text)
         text = " ".join(text.split())
@@ -246,11 +248,12 @@ def levenshtein(a, b):
         current = [i]
         for j, cb in enumerate(b, 1):
             # delete ca
-            current.append(min(previous[j] + 1,
-                               # insert cb
-                               current[j - 1] + 1,
-                               # substitute
-                               previous[j - 1] + (ca != cb)))
+            current.append(min(
+                previous[j] + 1,
+                # insert cb
+                current[j - 1] + 1,
+                # substitute
+                previous[j - 1] + (ca != cb)))
         previous = current
     return previous[-1]
 
@@ -374,8 +377,9 @@ def require(table, rules, id_column=None):
     report = validate(table, rules, id_column)
     failed = report.where(report["failed"] > 0)
     if failed.num_rows:
-        raise ValidationError(f"{failed.num_rows} rule(s) failed:\n"
-                              + failed.format(len(rules)))
+        raise ValidationError(
+            f"{failed.num_rows} rule(s) failed:\n"
+            + failed.format(len(rules)))
     return table
 
 
@@ -401,16 +405,16 @@ def between(column, low, high):
 def matches(column, pattern):
     """A rule: every value matches the regular expression. Missing values pass."""
     rx = re.compile(pattern)
-    return lambda t: np.array([v == "" or bool(rx.fullmatch(v)) for v in t[column]],
-                              dtype=bool)
+    return lambda t: np.array(
+        [v == "" or bool(rx.fullmatch(v)) for v in t[column]], dtype=bool)
 
 
 def unique(column):
     """A rule: no value appears in more than one row. Missing values pass."""
     def rule(t):
         values = np.asarray(t[column]).astype(str)
-        _, inverse, counts = np.unique(values, return_inverse=True,
-                                       return_counts=True)
+        _, inverse, counts = np.unique(
+            values, return_inverse=True, return_counts=True)
         return is_missing(t[column]) | (counts[inverse] == 1)
     return rule
 
@@ -455,8 +459,8 @@ class CleaningLog:
 
     def record(self, step, column, rows, note=""):
         """Adds an entry."""
-        self.entries.append({"step": step, "column": column, "rows": int(rows),
-                             "note": note})
+        self.entries.append({
+            "step": step, "column": column, "rows": int(rows), "note": note})
 
     def changed(self, step, column, before, after, note=""):
         """Records how many text values differ between before and after.

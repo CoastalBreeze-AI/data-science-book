@@ -11,10 +11,10 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from tinyds.causal import (balance_table, bootstrap, diff_in_diff,  # noqa: E402
-                           e_value, effective_sample_size, ipw_effect, ipw_weights,
-                           match, naive_effect, propensity_scores, regression_effect,
-                           stratified_effect)
+from tinyds.causal import (
+    balance_table, bootstrap, diff_in_diff,  # noqa: E402
+    e_value, effective_sample_size, ipw_effect, ipw_weights,
+    match, naive_effect, propensity_scores, regression_effect, stratified_effect)
 from tinyds.data import PROPENSITY, make_company, make_retention_study  # noqa: E402
 from tinyds.regress import OLS, add_constant  # noqa: E402
 from tinyds.table import Table  # noqa: E402
@@ -87,11 +87,11 @@ class TestRetentionStudy(unittest.TestCase):
     def test_propensity_model(self):
         coef = dict(zip(self.model.names_, self.model.coef_))
         # The model uses month-to-month as the reference level.
-        self.assertAlmostEqual(coef["intercept"],
-                               PROPENSITY["intercept"] + PROPENSITY["month_to_month"],
-                               delta=0.25)
-        self.assertAlmostEqual(coef["support_calls"], PROPENSITY["support_calls"],
-                               delta=0.1)
+        self.assertAlmostEqual(
+            coef["intercept"], PROPENSITY["intercept"] + PROPENSITY["month_to_month"],
+            delta=0.25)
+        self.assertAlmostEqual(
+            coef["support_calls"], PROPENSITY["support_calls"], delta=0.1)
         self.assertAlmostEqual(coef["tenure_months"], PROPENSITY["tenure"], delta=0.01)
         self.assertEqual(self.e.shape, (6000,))
         self.assertTrue(np.all((self.e > 0) & (self.e < 1)))
@@ -110,8 +110,9 @@ class TestRetentionStudy(unittest.TestCase):
     def test_balance_improves(self):
         columns = ["contract", "support_calls", "tenure_months", "payment_method"]
         before = balance_table(self.study, "offer", columns)
-        after = balance_table(self.study, "offer", columns,
-                              weights=ipw_weights(self.study["offer"], self.e))
+        after = balance_table(
+            self.study, "offer", columns,
+            weights=ipw_weights(self.study["offer"], self.e))
         self.assertEqual(before["column"][0], "contract=month-to-month")
         self.assertGreater(np.abs(before["smd"]).max(), 1.0)
         confounder_rows = [0, 1, 2, 3, 4, 7]  # contracts, calls, tenure, electronic
@@ -136,8 +137,8 @@ class TestWeights(unittest.TestCase):
         self.assertAlmostEqual(ipw_effect(y, t, e, normalized=False), ht)
         hajek = (2 + 4) / 6 - (0 + 4) / 6
         self.assertAlmostEqual(ipw_effect(y, t, e), hajek)
-        self.assertAlmostEqual(ipw_effect(y, t, e, trim=0.3),
-                               ipw_effect(y[:2], t[:2], e[:2]))
+        self.assertAlmostEqual(
+            ipw_effect(y, t, e, trim=0.3), ipw_effect(y[:2], t[:2], e[:2]))
 
     def test_effective_sample_size(self):
         self.assertAlmostEqual(effective_sample_size(np.ones(10)), 10)
@@ -164,8 +165,8 @@ class TestDiffInDiff(unittest.TestCase):
         estimate, means = diff_in_diff(table, "y", "g", "p")
         self.assertAlmostEqual(estimate, (7 - 3) - (2 - 1))
         np.testing.assert_allclose(means["change"], [1, 4])
-        A = add_constant(np.column_stack([table["g"], table["p"],
-                                          table["g"] * table["p"]]))
+        A = add_constant(np.column_stack([
+            table["g"], table["p"], table["g"] * table["p"]]))
         self.assertAlmostEqual(OLS().fit(A, table["y"]).coef_[3], estimate)
 
     def test_price_change(self):

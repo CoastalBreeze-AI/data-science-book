@@ -166,9 +166,9 @@ for name, forecast in baselines.items():
 from tinyds.timeseries import fit_holt_winters, holt_winters
 
 recent = train[-730:]  # two years of history
-for name, period, trend in [("simple", None, False), ("Holt (trend)", None, True),
-                            ("Holt-Winters", 7, True),
-                            ("Holt-Winters, no trend", 7, False)]:
+for name, period, trend in [
+        ("simple", None, False), ("Holt (trend)", None, True),
+        ("Holt-Winters", 7, True), ("Holt-Winters, no trend", 7, False)]:
     params = fit_holt_winters(recent, period, trend)
     forecast = holt_winters(recent, H, period, trend, params)
     print(f"{name:<23} (alpha, beta, gamma) = {params}  "

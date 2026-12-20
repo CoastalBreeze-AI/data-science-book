@@ -183,8 +183,8 @@ for a, b in [("kitten", "sitting"), ("taylor", "talyor"), ("patricia", "pat")]:
           f"similarity {similarity(a, b):.3f}")
 
 keys = normalize_text(work["name"], accents=False, punctuation=False)
-work = work.with_column("name_key", np.array([" ".join(sorted(k.split()))
-                                              for k in keys]))
+work = work.with_column(
+    "name_key", np.array([" ".join(sorted(k.split())) for k in keys]))
 truth = {frozenset(p) for p in raw["true_duplicates"]}
 ids = work["customer_id"]
 everything = candidate_pairs(work)
@@ -205,8 +205,9 @@ from tinyds.clean import find_duplicates, pair_quality
 print("fields             threshold  found  precision  recall")
 for fields in [{"name_key": 1}, {"name_key": 1, "email": 1}]:
     for threshold in [0.9, 0.8, 0.7]:
-        found = find_duplicates(work, fields, block="signup_date",
-                                threshold=threshold, id_column="customer_id")
+        found = find_duplicates(
+            work, fields, block="signup_date",
+            threshold=threshold, id_column="customer_id")
         q = pair_quality(zip(found["left"], found["right"]), raw["true_duplicates"])
         print(f"{' + '.join(fields):<18} {threshold:>9}  {found.num_rows:>5}  "
               f"{q['precision']:>9.3f}  {q['recall']:>6.3f}")
@@ -342,8 +343,9 @@ def clean_customers(path):
 
     keys = normalize_text(t["name"], accents=False, punctuation=False)
     keyed = t.with_column("key", np.array([" ".join(sorted(k.split())) for k in keys]))
-    merged = find_duplicates(keyed, {"key": 1, "email": 1}, block="signup_date",
-                             threshold=0.8, id_column="customer_id")
+    merged = find_duplicates(
+        keyed, {"key": 1, "email": 1}, block="signup_date",
+        threshold=0.8, id_column="customer_id")
     t = t.where(~np.isin(t["customer_id"], merged["right"]))
     log.record("merge", "*", merged.num_rows, "same person, second id; kept lower id")
     return require(t, rules, id_column="customer_id"), log, merged
@@ -360,9 +362,10 @@ os.makedirs("clean", exist_ok=True)
 files = {"customers.csv": clean, "cleaning_log.csv": clean_log.table()}
 for name, table in files.items():
     write_csv(table, os.path.join("clean", name))
-write_manifest([file_record(os.path.join("clean", name), source="Listing 6.20",
-                            notes=f"from raw file with sha256 {expected[:12]}")
-                for name in files], os.path.join("clean", "MANIFEST.json"))
+write_manifest([
+    file_record(os.path.join("clean", name), source="Listing 6.20",
+                notes=f"from raw file with sha256 {expected[:12]}")
+    for name in files], os.path.join("clean", "MANIFEST.json"))
 back = read_csv(os.path.join("clean", "customers.csv"), dtypes={"zip": "str"})
 print("read back with the same column types:", repr(back) == repr(clean))
 

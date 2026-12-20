@@ -90,17 +90,19 @@ def to_sqlite(tables, conn=None, primary_keys=None, foreign_keys=None):
         if key:
             lines.append(f"PRIMARY KEY ({', '.join(map(_quote, key))})")
         for column, other, other_column in foreign_keys.get(name, []):
-            lines.append(f"FOREIGN KEY ({_quote(column)}) REFERENCES "
-                         f"{_quote(other)} ({_quote(other_column)})")
+            lines.append(
+                f"FOREIGN KEY ({_quote(column)}) REFERENCES "
+                f"{_quote(other)} ({_quote(other_column)})")
         columns = [_python_values(table[c]) for c in table]
         marks = ", ".join("?" * len(columns))
         # One transaction per table: all its rows go in, or none
         # do.
         with conn:
-            conn.execute(f"CREATE TABLE {_quote(name)} (\n    "
-                         + ",\n    ".join(lines) + "\n)")
-            conn.executemany(f"INSERT INTO {_quote(name)} VALUES ({marks})",
-                             zip(*columns))
+            conn.execute(
+                f"CREATE TABLE {_quote(name)} (\n    "
+                + ",\n    ".join(lines) + "\n)")
+            conn.executemany(
+                f"INSERT INTO {_quote(name)} VALUES ({marks})", zip(*columns))
     return conn
 
 
@@ -117,8 +119,8 @@ def _column_from_sqlite(values, parse_dates=True):
         return np.array([np.nan if v is None else v for v in values], dtype=float)
     if (parse_dates and all(isinstance(v, str) for v in present)
             and all(ISO_DATE.fullmatch(v) for v in present)):
-        return np.array(["NaT" if v is None else v for v in values],
-                        dtype="datetime64[D]")
+        return np.array(
+            ["NaT" if v is None else v for v in values], dtype="datetime64[D]")
     # Text, or a mix of types (SQLite allows that): everything
     # becomes text.
     return np.array(["" if v is None else str(v) for v in values], dtype=str)
@@ -137,8 +139,9 @@ def query(conn, sql, params=(), parse_dates=True):
         return Table()
     names = [d[0] for d in cursor.description]
     if len(set(names)) < len(names):
-        raise ValueError(f"result has repeated column names {names}; "
-                         "rename them with AS")
+        raise ValueError(
+            f"result has repeated column names {names}; "
+            "rename them with AS")
     rows = cursor.fetchall()
     columns = list(zip(*rows)) if rows else [()] * len(names)
     return Table({name: _column_from_sqlite(list(values), parse_dates)
@@ -148,19 +151,21 @@ def query(conn, sql, params=(), parse_dates=True):
 def describe_schema(conn):
     """Returns one row per column of every table: its type, keys, and rows."""
     rows = []
-    tables = conn.execute("SELECT name FROM sqlite_master WHERE type = 'table' "
-                          "ORDER BY rowid").fetchall()
+    tables = conn.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table' "
+        "ORDER BY rowid").fetchall()
     for (name,) in tables:
         n = conn.execute(f"SELECT COUNT(*) FROM {_quote(name)}").fetchone()[0]
         refs = {fk[3]: f"{fk[2]}.{fk[4]}" for fk in
                 conn.execute(f"PRAGMA foreign_key_list({_quote(name)})")}
         for _, column, declared, notnull, _, pk in conn.execute(
                 f"PRAGMA table_info({_quote(name)})"):
-            rows.append({"table": name, "column": column, "type": declared,
-                         "key": "PK" if pk else "", "references": refs.get(column, ""),
-                         "rows": n})
-    return Table.from_rows(rows, columns=["table", "column", "type", "key",
-                                          "references", "rows"])
+            rows.append({
+                "table": name, "column": column, "type": declared,
+                "key": "PK" if pk else "", "references": refs.get(column, ""),
+                "rows": n})
+    return Table.from_rows(rows, columns=[
+        "table", "column", "type", "key", "references", "rows"])
 
 
 def explain(conn, sql, params=()):

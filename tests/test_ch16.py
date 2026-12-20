@@ -15,15 +15,15 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tinyds.data import make_company  # noqa: E402
-from tinyds.privacy import (DATE_LEVELS, anonymize, apply_levels,  # noqa: E402
-                            class_sizes, equivalence_classes,
-                            generalization_lattice, generalize_date,
-                            generalize_zip, k_anonymity, l_diversity,
-                            randomized_response, rr_epsilon, rr_estimate,
-                            suppress)
-from tinyds.report import (check_manifest, environment,  # noqa: E402
-                           figure_markdown, manifest, markdown_table,
-                           render_report, to_json, write_json, write_text)
+from tinyds.privacy import (
+    DATE_LEVELS, anonymize, apply_levels,  # noqa: E402
+    class_sizes, equivalence_classes, generalization_lattice, generalize_date,
+    generalize_zip, k_anonymity, l_diversity,
+    randomized_response, rr_epsilon, rr_estimate, suppress)
+from tinyds.report import (
+    check_manifest, environment,  # noqa: E402
+    figure_markdown, manifest, markdown_table,
+    render_report, to_json, write_json, write_text)
 from tinyds.table import Table  # noqa: E402
 
 
@@ -78,15 +78,17 @@ class TestFiles(unittest.TestCase):
         self.assertIn("created", manifest([p1], self.folder, 0, created="today"))
         self.assertEqual(check_manifest(record, self.folder), [])
         # Identical inputs give an identical manifest.
-        self.assertEqual(to_json(record),
-                         to_json(manifest([p2, p1], self.folder, 3, {"k": 5})))
+        self.assertEqual(
+            to_json(record), to_json(manifest([p2, p1], self.folder, 3, {"k": 5})))
         write_text("two\n", p1)
         os.remove(p2)
-        self.assertEqual(check_manifest(record, self.folder),
-                         ["missing: a/r.json", "changed: b.txt"])
+        self.assertEqual(
+            check_manifest(record, self.folder),
+            ["missing: a/r.json", "changed: b.txt"])
         record["environment"]["numpy"] = "0.0"
-        self.assertTrue(any(p.startswith("environment: numpy")
-                            for p in check_manifest(record, self.folder)))
+        self.assertTrue(any(
+            p.startswith("environment: numpy")
+            for p in check_manifest(record, self.folder)))
 
     def test_environment(self):
         env = environment()
@@ -107,10 +109,11 @@ class TestMarkdown(unittest.TestCase):
         folder = tempfile.mkdtemp()
         path = write_text("x\n", os.path.join(folder, "f.txt"))
         record = manifest([path], folder, seed=7, parameters={"cutoff": "2024"})
-        text = render_report("T", ["First.", "Second."],
-                             [("Part", ["Para.", figure_markdown("f.svg", "alt",
-                                                                 "Cap.")])],
-                             record)
+        text = render_report(
+            "T", ["First.", "Second."],
+            [("Part", ["Para.", figure_markdown("f.svg", "alt",
+                                                "Cap.")])],
+            record)
         self.assertTrue(text.startswith("# T\n\n## Summary\n\n- First.\n- Second."))
         self.assertIn("## Part\n\nPara.\n\n![alt](f.svg)\n\n*Cap.*", text)
         self.assertIn("- Seed: 7", text)
@@ -137,8 +140,8 @@ class TestKAnonymity(unittest.TestCase):
     def test_l_diversity(self):
         t = small().where(small()["zip"] != "30305")
         self.assertEqual(l_diversity(t, ["zip"], "churned"), 1)  # 01701: all churned
-        self.assertEqual(l_diversity(t.where(t["zip"] == "01702"), ["zip"],
-                                     "churned"), 2)
+        self.assertEqual(l_diversity(
+            t.where(t["zip"] == "01702"), ["zip"], "churned"), 2)
 
     def test_suppress(self):
         kept = suppress(small(), ["zip"], 2)
@@ -195,8 +198,9 @@ class TestCompanyRelease(unittest.TestCase):
         self.assertAlmostEqual(np.mean(sizes == 1), 0.940, places=3)
 
     def test_anonymize_customers(self):
-        released, levels = anonymize(self.customers.select("zip", "birth_date"),
-                                     LADDERS, k=5, max_suppressed=0.01)
+        released, levels = anonymize(
+            self.customers.select("zip", "birth_date"),
+            LADDERS, k=5, max_suppressed=0.01)
         self.assertEqual(levels, {"zip": "5 digits", "birth_date": "5 years"})
         self.assertEqual(released.num_rows, 17443)
         self.assertEqual(k_anonymity(released, ["zip", "birth_date"]), 5)

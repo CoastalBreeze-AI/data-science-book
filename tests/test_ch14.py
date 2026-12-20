@@ -12,11 +12,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tinyds.data import HOURS_WEEKDAY, OUTAGE_DATE, make_company, signup_rate  # noqa: E402
-from tinyds.timeseries import (ALPHAS, BETAS, GAMMAS, accuracy, acf,  # noqa: E402
-                               backtest, coverage, decompose, difference, drift,
-                               fit_ar, fit_holt_winters, forecast_ar, holt_winters,
-                               interval_from_errors, mase_scale, naive, resample,
-                               rolling, seasonal_naive)
+from tinyds.timeseries import (
+    ALPHAS, BETAS, GAMMAS, accuracy, acf,  # noqa: E402
+    backtest, coverage, decompose, difference, drift,
+    fit_ar, fit_holt_winters, forecast_ar, holt_winters,
+    interval_from_errors, mase_scale, naive, resample, rolling, seasonal_naive)
 
 _COMPANY = None
 
@@ -44,8 +44,9 @@ class TestResample(unittest.TestCase):
     def test_weeks_start_on_monday_and_count_days(self):
         dates = np.arange("2024-01-03", "2024-01-17", dtype="datetime64[D]")  # Wed..Tue
         weekly = resample(dates, np.ones(dates.size), "W")
-        self.assertEqual(list(weekly["start"].astype(str)),
-                         ["2024-01-01", "2024-01-08", "2024-01-15"])
+        self.assertEqual(
+            list(weekly["start"].astype(str)),
+            ["2024-01-01", "2024-01-08", "2024-01-15"])
         self.assertEqual(list(weekly["days"]), [5, 7, 2])
         self.assertEqual(list(weekly["value"]), [5.0, 7.0, 2.0])
 
@@ -80,8 +81,8 @@ class TestRollingAndAcf(unittest.TestCase):
     def test_trailing_and_centered(self):
         x = np.arange(1.0, 8.0)
         np.testing.assert_allclose(rolling(x, 3), [np.nan, np.nan, 2, 3, 4, 5, 6])
-        np.testing.assert_allclose(rolling(x, 3, center=True),
-                                   [np.nan, 2, 3, 4, 5, 6, np.nan])
+        np.testing.assert_allclose(
+            rolling(x, 3, center=True), [np.nan, 2, 3, 4, 5, 6, np.nan])
         np.testing.assert_allclose(rolling(x, 3, how="sum")[2:], [6, 9, 12, 15, 18])
         np.testing.assert_allclose(rolling(x, 3, how="std")[2:], np.ones(5))
         np.testing.assert_allclose(rolling(x, 3, how="median")[2:], [2, 3, 4, 5, 6])
@@ -140,16 +141,16 @@ class TestBaselines(unittest.TestCase):
 class TestExponentialSmoothing(unittest.TestCase):
     def test_alpha_one_is_naive(self):
         y = np.array([3.0, 1.0, 4.0, 1.0, 5.0])
-        np.testing.assert_allclose(holt_winters(y, 3, trend=False,
-                                                params=(1.0, 0.0, 0.0)), [5, 5, 5])
+        np.testing.assert_allclose(holt_winters(
+            y, 3, trend=False, params=(1.0, 0.0, 0.0)), [5, 5, 5])
 
     def test_ses_is_a_weighted_average(self):
         y = np.array([2.0, 4.0, 6.0])
         level = 2.0
         for value in y[1:]:
             level = 0.3 * value + 0.7 * level
-        np.testing.assert_allclose(holt_winters(y, 2, trend=False,
-                                                params=(0.3, 0.0, 0.0)), [level] * 2)
+        np.testing.assert_allclose(holt_winters(
+            y, 2, trend=False, params=(0.3, 0.0, 0.0)), [level] * 2)
 
     def test_exact_seasonal_series(self):
         season = np.array([1.0, -2.0, 0.5, 0.5])
@@ -180,11 +181,11 @@ class TestAutoregression(unittest.TestCase):
 
     def test_forecast_recursion(self):
         coef = np.array([1.0, 0.5])
-        np.testing.assert_allclose(forecast_ar(np.array([0.0, 4.0]), coef, 3),
-                                   [3.0, 2.5, 2.25])
+        np.testing.assert_allclose(
+            forecast_ar(np.array([0.0, 4.0]), coef, 3), [3.0, 2.5, 2.25])
         coef2 = np.array([0.0, 0.0, 1.0])  # y[t] = y[t-2]
-        np.testing.assert_allclose(forecast_ar(np.array([1.0, 2.0]), coef2, 4),
-                                   [1, 2, 1, 2])
+        np.testing.assert_allclose(
+            forecast_ar(np.array([1.0, 2.0]), coef2, 4), [1, 2, 1, 2])
 
 
 class TestEvaluation(unittest.TestCase):

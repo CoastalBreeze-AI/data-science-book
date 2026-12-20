@@ -65,8 +65,9 @@ print("6 bins: ", " ".join(f"{c:,}" for c in counts))
 counts, edges = np.histogram(charge, bins=60)
 peaks = [i for i in range(1, 59) if counts[i] > max(counts[i - 1], counts[i + 1])
          and counts[i] > 300]
-print("60 bins, peaks at", ", ".join(f"{edges[i]:.1f}-{edges[i + 1]:.1f}"
-                                     for i in peaks))
+print("60 bins, peaks at", ", ".join(
+    f"{edges[i]:.1f}-{edges[i + 1]:.1f}"
+    for i in peaks))
 
 
 # ---- Listing 8.4 ----
@@ -74,8 +75,8 @@ resolve = company["tickets"]["hours_to_resolve"]
 fig = Figure(640, 300, "Hours to resolve a support ticket",
              xlabel="Hours to resolve", ylabel="Tickets", ncols=2)
 fig.panels[0].hist(resolve, bins=40).set(title="Linear scale")
-fig.panels[1].hist(resolve, bins=np.logspace(-1, 3, 41)).set(title="Log scale",
-                                                             xscale="log")
+fig.panels[1].hist(resolve, bins=np.logspace(-1, 3, 41)).set(
+    title="Log scale", xscale="log")
 fig.save("Figures/ch08/fig08_04.svg")
 
 q = np.percentile(resolve, [1, 25, 50, 75, 99])
@@ -139,8 +140,8 @@ from tinyds.prob import binom_cdf
 from tinyds.table import Table
 
 year, nxt = np.datetime64("2024-01-01"), np.datetime64("2025-01-01")
-customers, subs, tickets = (company[k] for k in ["customers", "subscriptions",
-                                                 "tickets"])
+customers, subs, tickets = (
+    company[k] for k in ["customers", "subscriptions", "tickets"])
 whole_year = (customers["signup_date"] < year) & (
     np.isnat(subs["end_date"]) | (subs["end_date"] > nxt))
 opened = (tickets["opened"] >= year) & (tickets["opened"] < nxt) & (
@@ -169,10 +170,10 @@ panels = {}
 for k in range(20):
     values = n_tickets if k == real else rng.permutation(n_tickets)
     panels[str(k + 1)] = mean_by_age(values)
-fig = facet(panels, lambda panel, means: panel.scatter(ages, means, size=2.5,
-                                                       alpha=0.9),
-            ncols=5, width=640, height=560, xlabel="Age",
-            ylabel="Mean tickets in 2024", title="Which panel is the real data?")
+fig = facet(
+    panels, lambda panel, means: panel.scatter(ages, means, size=2.5, alpha=0.9),
+    ncols=5, width=640, height=560, xlabel="Age",
+    ylabel="Mean tickets in 2024", title="Which panel is the real data?")
 fig.save("Figures/ch08/fig08_09.svg")
 print(f"{people.num_rows:,} customers, ages {ages[0]} to {ages[-1]}")
 

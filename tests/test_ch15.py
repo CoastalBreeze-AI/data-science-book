@@ -12,11 +12,12 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tinyds.data import make_company  # noqa: E402
-from tinyds.predict import (KNNClassifier, MajorityBaseline,  # noqa: E402
-                            bootstrap_interval, calibration_table, churn_table,
-                            confusion_matrix, count_by_customer, encode,
-                            precision_recall, roc_auc, roc_curve, standardize,
-                            train_test_split, wilson_interval, window_end)
+from tinyds.predict import (
+    KNNClassifier, MajorityBaseline,  # noqa: E402
+    bootstrap_interval, calibration_table, churn_table,
+    confusion_matrix, count_by_customer, encode,
+    precision_recall, roc_auc, roc_curve, standardize,
+    train_test_split, wilson_interval, window_end)
 from tinyds.table import Table  # noqa: E402
 
 COLUMNS = ["tenure_months", "monthly_charges", "total_charges", "contract",
@@ -51,8 +52,8 @@ class TestDates(unittest.TestCase):
         events = Table(customer_id=["a", "a", "b", "a"],
                        when=np.array(["2024-01-01", "2024-02-01", "2024-02-15",
                                       "2024-03-01"], dtype="datetime64[D]"))
-        counts = count_by_customer(events, np.array(["c", "a", "b"]), "when",
-                                   "2024-01-15", "2024-03-01")
+        counts = count_by_customer(
+            events, np.array(["c", "a", "b"]), "when", "2024-01-15", "2024-03-01")
         np.testing.assert_array_equal(counts, [0.0, 2.0, 1.0])
 
 
@@ -66,8 +67,9 @@ class TestChurnTable(unittest.TestCase):
         for name in ["contract", "payment_method", "region"]:
             self.assertEqual(t[name].dtype.kind, "U")
         self.assertEqual(set(t["contract"]), {"month-to-month", "one-year", "two-year"})
-        self.assertEqual(set(t["payment_method"]),
-                         {"electronic", "mailed_check", "bank_transfer", "credit_card"})
+        self.assertEqual(
+            set(t["payment_method"]),
+            {"electronic", "mailed_check", "bank_transfer", "credit_card"})
         self.assertEqual(set(t["region"]), {"north", "south", "east", "west"})
 
     def test_population_and_rate(self):
@@ -115,8 +117,8 @@ class TestSplitAndEncode(unittest.TestCase):
         train, test = train_test_split(t, test_size=0.2, seed=0, stratify="churned")
         self.assertEqual(train.num_rows + test.num_rows, t.num_rows)
         self.assertEqual(len(set(train["customer_id"]) & set(test["customer_id"])), 0)
-        self.assertAlmostEqual(train["churned"].mean(), test["churned"].mean(),
-                               places=2)
+        self.assertAlmostEqual(
+            train["churned"].mean(), test["churned"].mean(), places=2)
         again, _ = train_test_split(t, test_size=0.2, seed=0, stratify="churned")
         self.assertTrue(again.equals(train))
 
@@ -149,8 +151,8 @@ class TestModels(unittest.TestCase):
         y = np.array([0, 0, 0, 1, 1, 1])
         self.assertIs(model.fit(X, y), model)
         np.testing.assert_array_equal(model.predict([[0.05], [5.05]]), [0, 1])
-        np.testing.assert_allclose(KNNClassifier(k=6).fit(X, y).predict_proba([[0.0]]),
-                                   [[0.5, 0.5]])
+        np.testing.assert_allclose(
+            KNNClassifier(k=6).fit(X, y).predict_proba([[0.0]]), [[0.5, 0.5]])
         one = KNNClassifier(k=1, batch_size=2).fit(X, y)
         np.testing.assert_array_equal(one.neighbors(X).ravel(), np.arange(6))
 

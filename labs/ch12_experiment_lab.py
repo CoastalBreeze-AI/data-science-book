@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import numpy as np
 
 from tinyds.data import EXPERIMENT_HOURS_LIFT, EXPERIMENT_UPGRADE_LIFT, make_experiment
-from tinyds.experiment import (analyze_ab, cuped, detectable_effect, sample_size,
-                               srm_check)
+from tinyds.experiment import (
+    analyze_ab, cuped, detectable_effect, sample_size, srm_check)
 
 exp = make_experiment()
 treated = exp["variant"] == "treatment"

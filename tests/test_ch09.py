@@ -13,10 +13,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tinyds.data import make_company  # noqa: E402
-from tinyds.infer import (Coverage, Interval, bootstrap,  # noqa: E402
-                          bootstrap_replicates, coverage, mean_diff_interval,
-                          proportion_interval, proportion_se, standard_error,
-                          t_critical, t_interval, z_critical)
+from tinyds.infer import (
+    Coverage, Interval, bootstrap,  # noqa: E402
+    bootstrap_replicates, coverage, mean_diff_interval,
+    proportion_interval, proportion_se, standard_error,
+    t_critical, t_interval, z_critical)
 from tinyds.prob import binom_pmf  # noqa: E402
 
 

@@ -33,8 +33,8 @@ class TestConstruction(unittest.TestCase):
     def test_columns_and_rows(self):
         t = sample()
         self.assertIsInstance(t, dict)
-        self.assertEqual(t.columns, ["name", "region", "spend", "visits", "joined",
-                                     "active"])
+        self.assertEqual(t.columns, [
+            "name", "region", "spend", "visits", "joined", "active"])
         self.assertEqual(t.num_rows, 6)
         self.assertEqual(len(t), 6)  # dict semantics: the number of columns
         self.assertEqual(Table(a=[1, 2, 3]).num_rows, 3)
@@ -77,8 +77,8 @@ class TestConstruction(unittest.TestCase):
         self.assertTrue(np.isnat(t["day"][1]))
 
     def test_from_rows_tuples(self):
-        t = Table.from_rows([(1, "a", True), (2, "b", False)],
-                            columns=["n", "s", "flag"])
+        t = Table.from_rows(
+            [(1, "a", True), (2, "b", False)], columns=["n", "s", "flag"])
         self.assertEqual(t["n"].tolist(), [1, 2])
         self.assertEqual(t["flag"].dtype, bool)
         with self.assertRaises(ValueError):
@@ -88,8 +88,8 @@ class TestConstruction(unittest.TestCase):
 
     def test_is_missing(self):
         t = sample()
-        self.assertEqual(is_missing(t["spend"]).tolist(),
-                         [False, True, False, False, False, True])
+        self.assertEqual(
+            is_missing(t["spend"]).tolist(), [False, True, False, False, False, True])
         self.assertEqual(is_missing(t["region"]).sum(), 1)
         self.assertEqual(is_missing(t["joined"]).sum(), 1)
         self.assertEqual(is_missing(t["visits"]).sum(), 0)
@@ -100,8 +100,8 @@ class TestColumnsAndRows(unittest.TestCase):
         t = sample()
         self.assertEqual(t.select("spend", "name").columns, ["spend", "name"])
         self.assertEqual(t.select(["spend", "name"]).columns, ["spend", "name"])
-        self.assertEqual(t.drop("spend", "active").columns,
-                         ["name", "region", "visits", "joined"])
+        self.assertEqual(
+            t.drop("spend", "active").columns, ["name", "region", "visits", "joined"])
         self.assertEqual(t.rename({"spend": "amount"}).columns[2], "amount")
         with self.assertRaises(KeyError):
             t.drop("nope")
@@ -162,33 +162,37 @@ class TestColumnsAndRows(unittest.TestCase):
 class TestSort(unittest.TestCase):
     def test_numeric_missing_last(self):
         t = sample()
-        self.assertEqual(t.sort("spend")["name"].tolist(),
-                         ["dee", "ann", "eve", "cy", "bob", "fay"])
-        self.assertEqual(t.sort("spend", descending=True)["name"].tolist(),
-                         ["cy", "eve", "ann", "dee", "bob", "fay"])
+        self.assertEqual(
+            t.sort("spend")["name"].tolist(), ["dee", "ann", "eve", "cy", "bob", "fay"])
+        self.assertEqual(
+            t.sort("spend", descending=True)["name"].tolist(),
+            ["cy", "eve", "ann", "dee", "bob", "fay"])
 
     def test_strings_dates_and_stability(self):
         t = sample()
         # "" is missing, so dee goes last; ties keep their original order.
-        self.assertEqual(t.sort("region")["name"].tolist(),
-                         ["ann", "cy", "fay", "bob", "eve", "dee"])
-        self.assertEqual(t.sort("region", descending=True)["name"].tolist(),
-                         ["bob", "eve", "ann", "cy", "fay", "dee"])
-        self.assertEqual(t.sort("joined")["name"].tolist(),
-                         ["eve", "bob", "fay", "ann", "dee", "cy"])
+        self.assertEqual(
+            t.sort("region")["name"].tolist(),
+            ["ann", "cy", "fay", "bob", "eve", "dee"])
+        self.assertEqual(
+            t.sort("region", descending=True)["name"].tolist(),
+            ["bob", "eve", "ann", "cy", "fay", "dee"])
+        self.assertEqual(
+            t.sort("joined")["name"].tolist(),
+            ["eve", "bob", "fay", "ann", "dee", "cy"])
 
     def test_several_keys(self):
         t = sample()
         out = t.sort(["region", "visits"], descending=[False, True])
-        self.assertEqual(out["name"].tolist(),
-                         ["fay", "cy", "ann", "eve", "bob", "dee"])
+        self.assertEqual(
+            out["name"].tolist(), ["fay", "cy", "ann", "eve", "bob", "dee"])
 
 
 class TestGroup(unittest.TestCase):
     def test_aggregates_skip_missing(self):
-        g = sample().group("region", n=("name", "size"), spent=("spend", "count"),
-                           total=("spend", "sum"), mean=("spend", "mean"),
-                           visits=("visits", "sum"))
+        g = sample().group(
+            "region", n=("name", "size"), spent=("spend", "count"),
+            total=("spend", "sum"), mean=("spend", "mean"), visits=("visits", "sum"))
         self.assertEqual(g["region"].tolist(), ["", "north", "south"])
         self.assertEqual(g["n"].tolist(), [1, 3, 2])
         self.assertEqual(g["spent"].tolist(), [1, 2, 1])
@@ -225,8 +229,8 @@ class TestGroup(unittest.TestCase):
     def test_several_keys_sorted(self):
         t = Table(a=["y", "x", "y", "x", "x"], b=[2, 1, 1, 1, 2], v=[1.0, 2, 3, 4, 5])
         g = t.group(["a", "b"], total=("v", "sum"))
-        self.assertEqual(list(zip(g["a"], g["b"])),
-                         [("x", 1), ("x", 2), ("y", 1), ("y", 2)])
+        self.assertEqual(
+            list(zip(g["a"], g["b"])), [("x", 1), ("x", 2), ("y", 1), ("y", 2)])
         self.assertEqual(g["total"].tolist(), [6.0, 5.0, 3.0, 1.0])
 
     def test_empty(self):
@@ -236,12 +240,13 @@ class TestGroup(unittest.TestCase):
 
 class TestJoin(unittest.TestCase):
     def setUp(self):
-        self.orders = Table(order=[1, 2, 3, 4, 5], cust=["a", "b", "a", "z", ""],
-                            amount=[5.0, 7.0, 9.0, 1.0, 2.0])
-        self.people = Table(cust=["a", "b", "c"], age=[30, 40, 50],
-                            city=["Oslo", "Rome", "Lima"],
-                            since=np.array(["2020-01-01", "2021-01-01", "2022-01-01"],
-                                           dtype="datetime64[D]"))
+        self.orders = Table(
+            order=[1, 2, 3, 4, 5], cust=["a", "b", "a", "z", ""],
+            amount=[5.0, 7.0, 9.0, 1.0, 2.0])
+        self.people = Table(
+            cust=["a", "b", "c"], age=[30, 40, 50], city=["Oslo", "Rome", "Lima"],
+            since=np.array(["2020-01-01", "2021-01-01", "2022-01-01"],
+                           dtype="datetime64[D]"))
 
     def test_inner_many_to_one(self):
         j = self.orders.join(self.people, on="cust")
@@ -262,16 +267,17 @@ class TestJoin(unittest.TestCase):
         left = Table(k=[1.0, np.nan], v=[1, 2])
         right = Table(k=[np.nan, 1.0], w=[10, 20])
         self.assertEqual(left.join(right, on="k")["w"].tolist(), [20])
-        self.assertEqual(self.orders.join(Table(cust=[""], x=[1]), on="cust").num_rows,
-                         0)
+        self.assertEqual(
+            self.orders.join(Table(cust=[""], x=[1]), on="cust").num_rows, 0)
 
     def test_many_to_many_and_suffix(self):
         left = Table(k=["a", "a", "b"], v=[1, 2, 3])
         right = Table(k=["a", "a", "b", "c"], v=[10, 20, 30, 40])
         j = left.join(right, on="k")
         self.assertEqual(j.columns, ["k", "v", "v_right"])
-        self.assertEqual(list(zip(j["v"], j["v_right"])),
-                         [(1, 10), (1, 20), (2, 10), (2, 20), (3, 30)])
+        self.assertEqual(
+            list(zip(j["v"], j["v_right"])),
+            [(1, 10), (1, 20), (2, 10), (2, 20), (3, 30)])
         self.assertIn("v_r", left.join(right, on="k", suffix="_r"))
 
     def test_several_keys_and_bad_how(self):

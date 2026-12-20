@@ -96,13 +96,15 @@ class TestCompany(unittest.TestCase):
         self.assertTrue((p["end_date"][ended] > p["signup_date"][ended]).all())
         self.assertTrue((p["end_date"][ended] <= data.END).all())
         # Nobody cancels in the month they sign up.
-        self.assertTrue((month_index(p["end_date"][ended])
-                         > month_index(p["signup_date"][ended])).all())
+        self.assertTrue((
+            month_index(p["end_date"][ended])
+            > month_index(p["signup_date"][ended])).all())
 
     def test_invoices_only_in_active_months(self):
         inv = self.company["invoices"].join(self.people, on="customer_id")
-        self.assertTrue((month_index(inv["invoice_date"])
-                         > month_index(inv["signup_date"])).all())  # free trial
+        self.assertTrue((
+            month_index(inv["invoice_date"])
+            > month_index(inv["signup_date"])).all())  # free trial
         open_ = np.isnat(inv["end_date"])
         self.assertTrue((inv["invoice_date"][~open_] < inv["end_date"][~open_]).all())
         self.assertTrue((inv["invoice_date"] <= data.END).all())
@@ -133,8 +135,9 @@ class TestCompany(unittest.TestCase):
                 start = month.astype("datetime64[D]")
                 stop = (month + np.timedelta64(1, "M")).astype("datetime64[D]")
                 in_group = (p["region"] == "west") == west
-                at_risk = (in_group & (p["signup_date"] < start)
-                           & (np.isnat(p["end_date"]) | (p["end_date"] >= start)))
+                at_risk = (
+                    in_group & (p["signup_date"] < start)
+                    & (np.isnat(p["end_date"]) | (p["end_date"] >= start)))
                 quit = at_risk & (p["end_date"] < stop)
                 rates.append(quit.sum() / at_risk.sum())
             return np.mean(rates)
@@ -152,11 +155,11 @@ class TestCompany(unittest.TestCase):
         m2m = data.cancel_probability(np.array(["month-to-month"]), **args)
         locked = data.cancel_probability(np.array(["one-year"]), **args)
         self.assertGreater(m2m[0], 5 * locked[0])
-        raised = data.cancel_probability(np.array(["month-to-month"]), **args,
-                                         price_increase=True)
+        raised = data.cancel_probability(
+            np.array(["month-to-month"]), **args, price_increase=True)
         logit = lambda q: np.log(q / (1 - q))  # noqa: E731
-        self.assertAlmostEqual(logit(raised[0]) - logit(m2m[0]),
-                               data.PRICE_CHANGE_LOGIT)
+        self.assertAlmostEqual(
+            logit(raised[0]) - logit(m2m[0]), data.PRICE_CHANGE_LOGIT)
 
     def test_tickets(self):
         tk = self.company["tickets"].join(self.people, on="customer_id")
@@ -189,18 +192,18 @@ class TestCompany(unittest.TestCase):
         c, d = self.company, self.company["daily"]
         days = (d["date"] - data.START).astype(int)
         np.testing.assert_array_equal(days, np.arange(2192))
-        signups = np.bincount((c["customers"]["signup_date"] - data.START).astype(int),
-                              minlength=2192)
+        signups = np.bincount(
+            (c["customers"]["signup_date"] - data.START).astype(int), minlength=2192)
         np.testing.assert_array_equal(d["signups"], signups)
         end = c["subscriptions"]["end_date"]
-        quits = np.bincount((end[~np.isnat(end)] - data.START).astype(int),
-                            minlength=2192)
+        quits = np.bincount(
+            (end[~np.isnat(end)] - data.START).astype(int), minlength=2192)
         np.testing.assert_array_equal(d["cancellations"], quits)
         np.testing.assert_array_equal(d["active"], np.cumsum(signups - quits))
         self.assertEqual(d["active"][-1], np.isnat(end).sum())
         monthly = np.bincount(month_index(d["date"]), weights=d["hours_streamed"])
-        usage = np.bincount(month_index(c["usage"]["month"]),
-                            weights=c["usage"]["hours"])
+        usage = np.bincount(
+            month_index(c["usage"]["month"]), weights=c["usage"]["hours"])
         np.testing.assert_allclose(monthly, usage, atol=1.0)
 
     def test_daily_patterns(self):
@@ -208,19 +211,19 @@ class TestCompany(unittest.TestCase):
         weekday = (d["date"].astype(int) + 3) % 7
         hours = d["hours_streamed"]
         self.assertGreater(hours[weekday == 5].mean(), hours[weekday == 1].mean() * 1.2)
-        self.assertGreater(d["signups"][weekday >= 5].mean(),
-                           d["signups"][weekday < 5].mean())
+        self.assertGreater(
+            d["signups"][weekday >= 5].mean(), d["signups"][weekday < 5].mean())
         i = int(np.flatnonzero(d["date"] == data.OUTAGE_DATE)[0])
         self.assertLess(hours[i], 0.5 * min(hours[i - 7], hours[i + 7]))
         promo = ((d["date"] >= data.PROMO_START)
                  & (d["date"] < data.PROMO_START + data.PROMO_DAYS))
         month = d["date"].astype("datetime64[M]") == data.PROMO_START.astype(
             "datetime64[M]")
-        self.assertGreater(d["signups"][promo].mean(),
-                           2 * d["signups"][month & ~promo].mean())
+        self.assertGreater(
+            d["signups"][promo].mean(), 2 * d["signups"][month & ~promo].mean())
         year = d["date"].astype("datetime64[Y]").astype(int) + 1970
-        self.assertGreater(d["signups"][year == 2025].sum(),
-                           2 * d["signups"][year == 2020].sum())
+        self.assertGreater(
+            d["signups"][year == 2025].sum(), 2 * d["signups"][year == 2020].sum())
 
     def test_contract_predicts_churn(self):
         p = self.people
@@ -234,9 +237,10 @@ class TestExperiment(unittest.TestCase):
     def test_shape_and_determinism(self):
         e = data.make_experiment(n=1000, seed=5)
         self.assertEqual(e.num_rows, 1000)
-        self.assertEqual(e.columns, ["user_id", "variant", "region", "device",
-                                     "pre_hours", "hours_week1", "hours_week2",
-                                     "hours_week3", "hours_week4", "upgraded"])
+        self.assertEqual(e.columns, [
+            "user_id", "variant", "region", "device",
+            "pre_hours", "hours_week1", "hours_week2",
+            "hours_week3", "hours_week4", "upgraded"])
         self.assertTrue(e.equals(data.make_experiment(n=1000, seed=5)))
         self.assertTrue(set(np.unique(e["upgraded"])) <= {0, 1})
 
@@ -246,11 +250,11 @@ class TestExperiment(unittest.TestCase):
         self.assertAlmostEqual(t.mean(), 0.5, delta=0.005)
         for week, lift in enumerate(data.EXPERIMENT_HOURS_LIFT, start=1):
             hours = e[f"hours_week{week}"]
-            self.assertAlmostEqual(hours[t].mean() / hours[~t].mean() - 1, lift,
-                                   delta=0.012)
+            self.assertAlmostEqual(
+                hours[t].mean() / hours[~t].mean() - 1, lift, delta=0.012)
         up = e["upgraded"]
-        self.assertAlmostEqual(up[t].mean() - up[~t].mean(),
-                               data.EXPERIMENT_UPGRADE_LIFT, delta=0.003)
+        self.assertAlmostEqual(
+            up[t].mean() - up[~t].mean(), data.EXPERIMENT_UPGRADE_LIFT, delta=0.003)
         self.assertGreater(np.corrcoef(e["pre_hours"], e["hours_week1"])[0, 1], 0.7)
 
     def test_sample_ratio_mismatch(self):
@@ -277,15 +281,15 @@ class TestRetentionStudy(unittest.TestCase):
     def test_potential_outcomes(self):
         table, truth = data.make_retention_study(n=2000, seed=3)
         y1, y0 = truth["churned_if_offered"], truth["churned_if_not_offered"]
-        np.testing.assert_array_equal(table["churned_90d"],
-                                      np.where(table["offer"] == 1, y1, y0))
+        np.testing.assert_array_equal(
+            table["churned_90d"], np.where(table["offer"] == 1, y1, y0))
         self.assertTrue((y1 <= y0).all())
         self.assertAlmostEqual(truth["ate_sample"], np.mean(y1 - y0))
         self.assertEqual(truth["propensity_coef"], data.PROPENSITY)
-        self.assertEqual(table.columns, ["customer_id", "tenure_months",
-                                         "monthly_charges", "contract", "support_calls",
-                                         "payment_method", "age", "region", "offer",
-                                         "churned_90d"])
+        self.assertEqual(table.columns, [
+            "customer_id", "tenure_months",
+            "monthly_charges", "contract", "support_calls",
+            "payment_method", "age", "region", "offer", "churned_90d"])
 
 
 class TestRawExportsAndApi(unittest.TestCase):
@@ -314,8 +318,8 @@ class TestRawExportsAndApi(unittest.TestCase):
         self.assertTrue(any(s[:4].isdigit() and "-" in s for s in dates))
         self.assertTrue(any(s.split()[-1].isdigit() and " " in s for s in dates))
         self.assertTrue(any(r["region"] in ("N", " north", "NORTH") for r in rows))
-        self.assertTrue(any(r["total_paid"].startswith("$") and "," in r["total_paid"]
-                            for r in rows))
+        self.assertTrue(any(
+            r["total_paid"].startswith("$") and "," in r["total_paid"] for r in rows))
         self.assertTrue(any(len(r["zip"]) == 4 for r in rows))  # lost a leading zero
 
     def test_partner_file_is_latin1(self):

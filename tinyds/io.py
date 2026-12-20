@@ -92,13 +92,15 @@ def _convert(name, raw, missing, kind, lines):
             else:
                 raise ValueError
         except (KeyError, ValueError):
-            raise ValueError(f"column {name!r}, line {line}: cannot read "
-                             f"{value!r} as {kind}") from None
+            raise ValueError(
+                f"column {name!r}, line {line}: cannot read "
+                f"{value!r} as {kind}") from None
     if kind == "bool":
         return np.array(out, dtype=bool)
     if kind == "date":
-        return np.array([np.datetime64("NaT", "D") if v is None else v
-                         for v in out], dtype="datetime64[D]")
+        return np.array([
+            np.datetime64("NaT", "D") if v is None else v
+            for v in out], dtype="datetime64[D]")
     if kind == "int" and not missing.any():
         return np.array(out, dtype=np.int64)
     # An integer column with gaps becomes float, the only type
@@ -116,9 +118,10 @@ def _decode(data, encoding, path):
         return data.decode(codec)
     except UnicodeDecodeError as error:
         line = data[:error.start].count(b"\n") + 1
-        raise ValueError(f"{path}, line {line}: byte {data[error.start]:#04x} is "
-                         f"not valid {encoding}; pass the file's real encoding"
-                         ) from None
+        raise ValueError(
+            f"{path}, line {line}: byte {data[error.start]:#04x} is "
+            f"not valid {encoding}; pass the file's real encoding"
+            ) from None
 
 
 def read_csv(path, delimiter=",", encoding="utf-8", na_values=NA_VALUES,
@@ -148,8 +151,9 @@ def read_csv(path, delimiter=",", encoding="utf-8", na_values=NA_VALUES,
         if not row:
             continue  # a blank line
         if len(row) != len(header):
-            raise ValueError(f"{path}, line {reader.line_num}: expected "
-                             f"{len(header)} fields, found {len(row)}")
+            raise ValueError(
+                f"{path}, line {reader.line_num}: expected "
+                f"{len(header)} fields, found {len(row)}")
         rows.append(row)
         lines.append(reader.line_num)
     na = set(na_values)
@@ -388,16 +392,18 @@ class ApiClient:
         """Fetches path with query params and returns the decoded JSON body."""
         url = self.url(path, **params)
         if url in self.cache:
-            self.log.append({"time": _utc_now(), "url": url, "status": "cached",
-                             "attempt": 0, "bytes": 0, "wait": 0.0})
+            self.log.append({
+                "time": _utc_now(), "url": url, "status": "cached",
+                "attempt": 0, "bytes": 0, "wait": 0.0})
             return self.cache[url]
         for attempt in range(self.max_retries + 1):
             status, body, retry_after = self._request(url)
             done = status == 200 or attempt == self.max_retries or (
                 status is not None and status not in RETRY_STATUSES)
             wait = 0.0 if done else self._delay(attempt, retry_after)
-            self.log.append({"time": _utc_now(), "url": url, "status": status,
-                             "attempt": attempt, "bytes": len(body), "wait": wait})
+            self.log.append({
+                "time": _utc_now(), "url": url, "status": status,
+                "attempt": attempt, "bytes": len(body), "wait": wait})
             if status == 200:
                 self.cache[url] = json.loads(body)
                 return self.cache[url]
@@ -417,8 +423,9 @@ class ApiClient:
             rows.extend(body["data"])
             page = body["next_page"]
         if len(rows) != body["total"]:
-            raise ApiError(200, self.url(path, **params),
-                           f"got {len(rows)} rows, but total is {body['total']}")
+            raise ApiError(
+                200, self.url(path, **params),
+                f"got {len(rows)} rows, but total is {body['total']}")
         return rows
 
     def get_table(self, path, dates=(), per_page=100, **params):

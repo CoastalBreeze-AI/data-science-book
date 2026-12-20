@@ -294,8 +294,8 @@ print("group: ", dict(zip(plans.tolist(), (totals / sizes).round(2).tolist())))
 where = {key: j for j, key in enumerate(people["customer"].tolist())}
 right = np.array([where.get(key, -1) for key in subs["customer"].tolist()])
 matched = right >= 0
-print("join:  ", list(zip(subs["customer"][matched].tolist(),
-                          people["region"][right[matched]].tolist())))
+print("join:  ", list(zip(
+    subs["customer"][matched].tolist(), people["region"][right[matched]].tolist())))
 
 
 # ---- Listing 2.26 ----

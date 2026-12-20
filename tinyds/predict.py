@@ -38,8 +38,8 @@ def count_by_customer(events, ids, column, start, end):
     ids, with 0 for a customer who has none.
     """
     when = events[column]
-    rows = events.where((when >= np.datetime64(start, "D"))
-                        & (when <= np.datetime64(end, "D")))
+    rows = events.where(
+        (when >= np.datetime64(start, "D")) & (when <= np.datetime64(end, "D")))
     counts = rows.group("customer_id", n=("customer_id", "size"))
     joined = Table(customer_id=ids).join(counts, on="customer_id", how="left")
     # no match means no events
@@ -203,8 +203,8 @@ class KNNClassifier:
     def predict_proba(self, X):
         """The share of the k neighbors in each class, in the order of classes_."""
         votes = self.y_[self.neighbors(X)]
-        return np.column_stack([(votes == c).mean(axis=1)
-                                for c in range(len(self.classes_))])
+        return np.column_stack([
+            (votes == c).mean(axis=1) for c in range(len(self.classes_))])
 
     def predict(self, X):
         return self.classes_[np.argmax(self.predict_proba(X), axis=1)]

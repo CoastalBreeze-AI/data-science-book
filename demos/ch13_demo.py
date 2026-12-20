@@ -181,9 +181,9 @@ from tinyds.causal import effective_sample_size, ipw_effect
 
 true_e = truth["propensity"]
 print(f"{'':<22}{'ATE':>9}{'ATT':>9}")
-for label, scores, normalized in [("Horvitz-Thompson", e, False),
-                                  ("Hajek", e, True),
-                                  ("Hajek, true scores", true_e, True)]:
+for label, scores, normalized in [
+        ("Horvitz-Thompson", e, False), ("Hajek", e, True),
+        ("Hajek, true scores", true_e, True)]:
     print(f"{label:<22}" + "".join(
         f"{ipw_effect(churned, offer, scores, k, normalized):>+9.4f}"
         for k in ["ate", "att"]))
@@ -214,12 +214,13 @@ pieces = []
 for month in np.arange(np.datetime64("2024-01"), np.datetime64("2026-01")):
     # At risk: joined before this month and hadn't cancelled
     # before it.
-    rows = np.flatnonzero((signup_month < month)
-                          & (np.isnat(end_month) | (end_month >= month)))
-    pieces.append(Table(customer_id=customers["customer_id"][rows],
-                        west=(customers["region"][rows] == "west").astype(float),
-                        month=np.full(len(rows), month.astype("datetime64[D]")),
-                        cancel=(end_month[rows] == month).astype(float)))
+    rows = np.flatnonzero(
+        (signup_month < month) & (np.isnat(end_month) | (end_month >= month)))
+    pieces.append(Table(
+        customer_id=customers["customer_id"][rows],
+        west=(customers["region"][rows] == "west").astype(float),
+        month=np.full(len(rows), month.astype("datetime64[D]")),
+        cancel=(end_month[rows] == month).astype(float)))
 panel = Table({name: np.concatenate([p[name] for p in pieces])
                for name in pieces[0].columns})
 print(repr(panel))
@@ -246,8 +247,8 @@ def did_table(panel, start, change, end):
     """Customer-months from start to end, with post = 1 from change on."""
     month = panel["month"]
     part = panel.where((month >= np.datetime64(start)) & (month < np.datetime64(end)))
-    return part.with_column("post",
-                            (part["month"] >= np.datetime64(change)).astype(float))
+    return part.with_column(
+        "post", (part["month"] >= np.datetime64(change)).astype(float))
 
 
 def did(table):
@@ -264,8 +265,8 @@ print(f"truth (ATT on the monthly probability) "
       f"{company_truth['price_change_att']:+.4f}")
 placebo = did_table(panel, "2024-07-01", "2025-01-01", "2025-07-01")
 print(f"placebo change on 2025-01-01: {did(placebo):+.4f}")
-A = add_constant(np.column_stack([year["west"], year["post"],
-                                  year["west"] * year["post"]]))
+A = add_constant(np.column_stack([
+    year["west"], year["post"], year["west"] * year["post"]]))
 print(f"regression with an interaction: {OLS().fit(A, year['cancel']).coef_[3]:+.4f}")
 
 
@@ -289,8 +290,8 @@ _, lo, hi = bootstrap(ipw_rr, study, n_boot=200, seed=2)
 point, limit = e_value(risk_ratio, hi)
 print(f"risk ratio {risk_ratio:.3f}, 95% interval [{lo:.3f}, {hi:.3f}]")
 print(f"E-value {point:.2f}; for the upper limit {limit:.2f}")
-without_calls, _ = propensity_scores(study, "offer",
-                                     ["contract", "tenure_months", "electronic"])
+without_calls, _ = propensity_scores(
+    study, "offer", ["contract", "tenure_months", "electronic"])
 print(f"IPW ATE if support calls had not been recorded: "
       f"{ipw_effect(churned, offer, without_calls):+.4f}")
 

@@ -17,8 +17,8 @@ def class_sizes(table, quasi):
     """For each row, the size of its equivalence class: the number of rows
     with the same values in every column of quasi."""
     keys = [np.unique(table[name], return_inverse=True)[1] for name in quasi]
-    _, inverse, counts = np.unique(np.column_stack(keys), axis=0,
-                                   return_inverse=True, return_counts=True)
+    _, inverse, counts = np.unique(
+        np.column_stack(keys), axis=0, return_inverse=True, return_counts=True)
     return counts[inverse.ravel()]
 
 
@@ -65,8 +65,8 @@ def generalize_date(dates, level):
     elif level in ("5 years", "10 years"):
         width = 5 if level == "5 years" else 10
         start = year // width * width
-        out = np.char.add(np.char.add(start.astype(str), "-"),
-                          (start + width - 1).astype(str))
+        out = np.char.add(
+            np.char.add(start.astype(str), "-"), (start + width - 1).astype(str))
     elif level == "none":
         out = np.full(dates.shape, "*")
     else:
@@ -123,8 +123,8 @@ def anonymize(table, hierarchies, k, max_suppressed=0.01):
         raise ValueError("no generalization reaches k within max_suppressed")
     best = ok.sort(["height", "at_risk"]).row(0)
     levels = dict(zip(hierarchies, map(int, best["_levels"].split(","))))
-    released = suppress(apply_levels(table, hierarchies, levels),
-                        list(hierarchies), k)
+    released = suppress(
+        apply_levels(table, hierarchies, levels), list(hierarchies), k)
     return released, {n: hierarchies[n][levels[n]][0] for n in hierarchies}
 
 

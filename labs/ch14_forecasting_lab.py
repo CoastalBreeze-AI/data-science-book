@@ -17,9 +17,9 @@ import numpy as np
 from tinyds.data import make_company, signup_rate
 from tinyds.explore import robust_z
 from tinyds.plot import Figure
-from tinyds.timeseries import (backtest, coverage, decompose, fit_ar, forecast_ar,
-                               holt_winters, interval_from_errors,
-                               seasonal_naive)
+from tinyds.timeseries import (
+    backtest, coverage, decompose, fit_ar, forecast_ar,
+    holt_winters, interval_from_errors, seasonal_naive)
 
 daily = make_company()["daily"]
 dates, hours = daily["date"], daily["hours_streamed"]

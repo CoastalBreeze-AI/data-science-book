@@ -217,8 +217,9 @@ class Logit:
                 self.converged_ = True
                 break
         if not self.converged_ or np.abs(w).max() > 20:
-            warnings.warn("Logit may not have converged; check for separation "
-                          "(Section 11.7)", RuntimeWarning, stacklevel=2)
+            warnings.warn(
+                "Logit may not have converged; check for separation "
+                "(Section 11.7)", RuntimeWarning, stacklevel=2)
         p = sigmoid(X @ w)
         self.coef_, self.fitted_, self.n_iter_ = w, p, iteration
         self.cov_ = np.linalg.pinv((X.T * (p * (1 - p))) @ X)
@@ -269,8 +270,8 @@ class Logit:
             if np.isin(column, [0.0, 1.0]).all():
                 on, off = X.copy(), X.copy()
                 on[:, j], off[:, j] = 1.0, 0.0
-                out[j] = np.mean(self.predict_proba(on)[:, 1]
-                                 - self.predict_proba(off)[:, 1])
+                out[j] = np.mean(
+                    self.predict_proba(on)[:, 1] - self.predict_proba(off)[:, 1])
             else:
                 out[j] = np.mean(p * (1 - p)) * self.coef_[j]
         return Table(term=np.array(self.names_), ame=out)

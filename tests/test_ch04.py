@@ -120,11 +120,11 @@ class TestReadCsv(unittest.TestCase):
         path = write_bytes("latin.csv", text.encode("latin-1"))
         with self.assertRaisesRegex(ValueError, "line 2"):
             read_csv(path)
-        self.assertEqual(list(read_csv(path, encoding="latin-1")["name"]),
-                         ["José", "Zoë"])
+        self.assertEqual(
+            list(read_csv(path, encoding="latin-1")["name"]), ["José", "Zoë"])
         self.assertEqual(guess_encoding(path), "cp1252")
-        self.assertEqual(guess_encoding(write_bytes("u16.csv", text.encode("utf-16"))),
-                         "utf-16")
+        self.assertEqual(
+            guess_encoding(write_bytes("u16.csv", text.encode("utf-16"))), "utf-16")
 
     def test_write_csv_round_trip(self):
         t = Table(id=["C1", "C2", "C3"], name=["Smith, Ann", 'a "b"', "Zoë"],
@@ -149,8 +149,8 @@ class TestRawExports(unittest.TestCase):
         lengths = np.char.str_len(t["zip"][t["zip"] != ""])
         self.assertTrue((lengths == 4).any() and (lengths == 5).any())
         self.assertTrue(any("," in v for v in t["total_paid"]))  # quoted fields
-        wider = read_csv(RAW["files"]["customers"],
-                         na_values=NA_VALUES + ("unknown", "-"))
+        wider = read_csv(
+            RAW["files"]["customers"], na_values=NA_VALUES + ("unknown", "-"))
         self.assertGreater((wider["region"] == "").sum(), (t["region"] == "").sum())
         self.assertFalse(np.isin(wider["region"], ["unknown", "-"]).any())
 
@@ -173,8 +173,9 @@ class TestRawExports(unittest.TestCase):
         records = read_jsonl(RAW["files"]["tickets"])
         self.assertEqual(len(records), RAW["rows"]["tickets"])
         t = flatten_json(records)
-        self.assertEqual(t.columns, ["id", "customer.id", "customer.region", "opened",
-                                     "tags", "text", "resolution.hours"])
+        self.assertEqual(t.columns, [
+            "id", "customer.id", "customer.region", "opened",
+            "tags", "text", "resolution.hours"])
         nulls = sum(r["resolution"] is None for r in records)
         self.assertEqual(int(np.isnan(t["resolution.hours"]).sum()), nulls)
         no_tags = sum("tags" not in r for r in records)
@@ -182,8 +183,9 @@ class TestRawExports(unittest.TestCase):
         tags = explode_json(records, "tags")
         self.assertEqual(tags.num_rows, sum(len(r.get("tags", [])) for r in records))
         self.assertEqual(tags.columns, ["id", "position", "tags"])
-        self.assertEqual(int((tags["tags"] == "urgent").sum()),
-                         sum("urgent" in r.get("tags", []) for r in records))
+        self.assertEqual(
+            int((tags["tags"] == "urgent").sum()),
+            sum("urgent" in r.get("tags", []) for r in records))
 
     def test_bad_jsonl_line(self):
         path = write_bytes("bad.jsonl", b'{"a": 1}\n\n{"a": 2,}\n')
@@ -195,8 +197,8 @@ class TestFlatten(unittest.TestCase):
     def test_flatten_record_and_json(self):
         records = [{"id": 1, "c": {"x": 1, "y": {"z": "a"}}, "r": None},
                    {"id": 2, "c": {"x": 2.5}, "r": {"h": 3}, "l": [1, 2]}]
-        self.assertEqual(flatten_record(records[0]),
-                         {"id": 1, "c.x": 1, "c.y.z": "a", "r": None})
+        self.assertEqual(
+            flatten_record(records[0]), {"id": 1, "c.x": 1, "c.y.z": "a", "r": None})
         t = flatten_json(records)
         self.assertEqual(t.columns, ["id", "c.x", "c.y.z", "r.h", "l"])
         self.assertEqual(list(t["c.y.z"]), ["a", ""])
@@ -228,8 +230,8 @@ class TestApiClient(unittest.TestCase):
 
     def test_customers_round_trip(self):
         client = self.client()
-        t = client.get_table("customers", per_page=500,
-                             dates=["signup_date", "birth_date"])
+        t = client.get_table(
+            "customers", per_page=500, dates=["signup_date", "birth_date"])
         self.assertTrue(t.equals(COMPANY["customers"]))
         statuses = [e["status"] for e in client.log]
         self.assertEqual(statuses.count(200), 36)  # ceil(17,556 / 500) pages
@@ -242,8 +244,8 @@ class TestApiClient(unittest.TestCase):
 
     def test_tickets_since(self):
         client = self.client()
-        t = client.get_table("tickets", since="2025-12-01", per_page=500,
-                             dates=["opened"])
+        t = client.get_table(
+            "tickets", since="2025-12-01", per_page=500, dates=["opened"])
         truth = COMPANY["tickets"]
         expected = int((truth["opened"] >= np.datetime64("2025-12-01")).sum())
         self.assertEqual(t.num_rows, expected)
@@ -307,14 +309,15 @@ class TestProvenance(unittest.TestCase):
         self.assertEqual(sha256_file(path), "ba7816bf8f01cfea414140de5dae2223"
                                             "b00361a396177a9cb410ff61f20015ad")
         self.assertEqual(sha256_file(path, chunk_size=1), sha256_file(path))
-        self.assertEqual(sha256_json({"a": 1, "b": [1, 2]}),
-                         sha256_json({"b": [1, 2], "a": 1}))
+        self.assertEqual(
+            sha256_json({"a": 1, "b": [1, 2]}), sha256_json({"b": [1, 2], "a": 1}))
         self.assertNotEqual(sha256_json({"a": 1}), sha256_json({"a": 2}))
 
     def test_manifest(self):
         path = RAW["files"]["customers"]
-        record = file_record(path, source="write_raw_exports(seed=0)",
-                             retrieved="2026-01-01T00:00:00+00:00")
+        record = file_record(
+            path, source="write_raw_exports(seed=0)",
+            retrieved="2026-01-01T00:00:00+00:00")
         self.assertEqual(record["file"], "customers_export.csv")
         self.assertEqual(record["bytes"], os.path.getsize(path))
         out = os.path.join(FOLDER, "manifest.json")

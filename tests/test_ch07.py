@@ -51,8 +51,8 @@ class TestQuantilesAndRobust(unittest.TestCase):
         z = rng.normal(5, 2, 200_000)
         self.assertAlmostEqual(mad(z), 2.0, delta=0.02)
         self.assertAlmostEqual(skewness(z), 0.0, delta=0.02)
-        self.assertAlmostEqual(skewness(rng.exponential(size=200_000)), 2.0,
-                               delta=0.1)
+        self.assertAlmostEqual(
+            skewness(rng.exponential(size=200_000)), 2.0, delta=0.1)
         self.assertAlmostEqual(skewness([1, 2, 3, np.nan]), 0.0)
 
     def test_robust_z(self):
@@ -179,8 +179,9 @@ class TestDensity(unittest.TestCase):
         self.assertAlmostEqual(np.sum(f) * (grid[1] - grid[0]), 1.0, places=3)
         truth = np.exp(-grid ** 2 / 2) / np.sqrt(2 * np.pi)
         self.assertLess(np.max(np.abs(f - truth)), 0.03)
-        self.assertAlmostEqual(silverman_bandwidth(x),
-                               0.9 * min(x.std(ddof=1), iqr(x) / 1.34) * 2000 ** -0.2)
+        self.assertAlmostEqual(
+            silverman_bandwidth(x),
+            0.9 * min(x.std(ddof=1), iqr(x) / 1.34) * 2000 ** -0.2)
 
     def test_reflection(self):
         rng = np.random.default_rng(5)
@@ -204,16 +205,16 @@ class TestDensity(unittest.TestCase):
         self.assertEqual(len(scores), 29)
         self.assertLess(abs(best - h), 0.2)
         # Grid rounding barely changes the score.
-        self.assertAlmostEqual(lscv_score(x, 0.4, step=0.001), lscv_score(x, 0.4),
-                               places=4)
+        self.assertAlmostEqual(
+            lscv_score(x, 0.4, step=0.001), lscv_score(x, 0.4), places=4)
 
 
 class TestCompany(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         company = data.make_company(seed=0)
-        cls.customers = company["customers"].join(company["subscriptions"],
-                                                  on="customer_id")
+        cls.customers = company["customers"].join(
+            company["subscriptions"], on="customer_id")
         cls.tickets = company["tickets"]
 
     def test_charge_has_three_modes(self):

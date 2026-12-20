@@ -58,8 +58,8 @@ def churn_population(company, cutoff="2024-12-31", horizon_months=6):
     pop = subs.where(active)
     churned = ~np.isnat(pop["end_date"]) & (pop["end_date"] < stop)
     tenure = (month - pop["start_date"].astype("datetime64[M]")).astype(int)
-    return pop.with_columns(tenure_months=tenure.astype(float),
-                            churned=churned.astype(float))
+    return pop.with_columns(
+        tenure_months=tenure.astype(float), churned=churned.astype(float))
 
 
 pop = churn_population(company)
@@ -96,8 +96,8 @@ release = release.select("customer_id", "zip", "birth_date", "plan", "churned")
 # Public information about a random tenth of all customers, with
 # names.
 rng = np.random.default_rng(16)
-public = customers.take(rng.choice(customers.num_rows, customers.num_rows // 10,
-                                   replace=False))
+public = customers.take(rng.choice(
+    customers.num_rows, customers.num_rows // 10, replace=False))
 public = public.select("customer_id", "name", "zip", "birth_date")
 links = public.join(release.rename({"customer_id": "matched_id"}),
                     on=["zip", "birth_date"])
@@ -161,8 +161,9 @@ import shutil
 
 from tinyds.infer import proportion_interval
 from tinyds.io import write_csv
-from tinyds.report import (check_manifest, figure_markdown, manifest,
-                           markdown_table, render_report, to_json, write_json)
+from tinyds.report import (
+    check_manifest, figure_markdown, manifest,
+    markdown_table, render_report, to_json, write_json)
 
 
 def build_report(folder, seed=0, cutoff="2024-12-31", horizon_months=6,
@@ -205,9 +206,9 @@ def build_report(folder, seed=0, cutoff="2024-12-31", horizon_months=6,
             figure_markdown("churn_by_contract.svg", "Churn by contract type: "
                             "month-to-month far above one-year and two-year",
                             "Churn by contract, with 95% intervals.")]
-    text = render_report("Who Cancels? Churn by Contract", summary,
-                         [("Churn by contract", body)],
-                         manifest(paths, folder, seed, params))
+    text = render_report(
+        "Who Cancels? Churn by Contract", summary, [("Churn by contract", body)],
+        manifest(paths, folder, seed, params))
     paths.append(write_text(text, os.path.join(folder, "report.md")))
     record = manifest(paths, folder, seed, params)
     write_json(record, os.path.join(folder, "MANIFEST.json"))
@@ -230,9 +231,9 @@ with open(os.path.join(runs[0], "report.md"), encoding="utf-8") as f:
 
 
 # ---- Listing 16.14 ----
-from tinyds.privacy import (DATE_LEVELS, anonymize, equivalence_classes,
-                            generalization_lattice, generalize_zip, k_anonymity,
-                            l_diversity)
+from tinyds.privacy import (
+    DATE_LEVELS, anonymize, equivalence_classes,
+    generalization_lattice, generalize_zip, k_anonymity, l_diversity)
 
 quasi = ["zip", "birth_date"]
 print(f"release: {release.num_rows:,} rows, k = {k_anonymity(release, quasi)}")

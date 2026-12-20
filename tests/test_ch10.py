@@ -17,13 +17,11 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from tinyds.hypothesis import (Power, TestResult, adjust_pvalues,  # noqa: E402
-                               chi2_goodness_of_fit, chi2_independence,
-                               cohens_d, expected_counts, mean_difference,
-                               paired_t_test, permutation_distribution,
-                               permutation_test, power_by_simulation,
-                               proportion_test, risk_ratio, t_test,
-                               welch_t_test)
+from tinyds.hypothesis import (
+    Power, TestResult, adjust_pvalues,  # noqa: E402
+    chi2_goodness_of_fit, chi2_independence, cohens_d, expected_counts, mean_difference,
+    paired_t_test, permutation_distribution, permutation_test, power_by_simulation,
+    proportion_test, risk_ratio, t_test, welch_t_test)
 from tinyds.infer import mean_diff_interval  # noqa: E402
 
 X = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
@@ -87,16 +85,17 @@ class TestPermutation(unittest.TestCase):
         self.assertAlmostEqual(r.pvalue, 1 / 1000)  # only the data itself counts
         # Under H0, P(p <= alpha) <= alpha.
         rng = np.random.default_rng(2)
-        ps = [permutation_test(rng.normal(size=10), rng.normal(size=12), n_perm=199,
-                               seed=i).pvalue for i in range(300)]
+        ps = [permutation_test(
+            rng.normal(size=10), rng.normal(size=12), n_perm=199,
+            seed=i).pvalue for i in range(300)]
         self.assertLess(np.mean(np.array(ps) <= 0.05), 0.05 + 3 * math.sqrt(0.05 * 0.95 / 300))
 
     def test_reproducible_and_custom_statistic(self):
         a = permutation_distribution(X, Y, n_perm=100, seed=5)
         b = permutation_distribution(X, Y, n_perm=100, seed=5)
         np.testing.assert_array_equal(a, b)
-        r = permutation_test(X, Y, statistic=lambda u, v: np.median(u) - np.median(v),
-                             n_perm=500)
+        r = permutation_test(
+            X, Y, statistic=lambda u, v: np.median(u) - np.median(v), n_perm=500)
         self.assertEqual(r.statistic, -4.0)
         self.assertEqual(mean_difference(X, Y), -4.0)
 
@@ -174,16 +173,17 @@ class TestAdjust(unittest.TestCase):
     P = [0.01, 0.04, 0.03, 0.005, 0.2, 0.0001]
 
     def test_bonferroni_and_holm(self):
-        np.testing.assert_allclose(adjust_pvalues(self.P, "bonferroni"),
-                                   [0.06, 0.24, 0.18, 0.03, 1.0, 0.0006])
-        np.testing.assert_allclose(adjust_pvalues(self.P, "holm"),
-                                   [0.04, 0.09, 0.09, 0.025, 0.2, 0.0006])
+        np.testing.assert_allclose(
+            adjust_pvalues(self.P, "bonferroni"), [0.06, 0.24, 0.18, 0.03, 1.0, 0.0006])
+        np.testing.assert_allclose(
+            adjust_pvalues(self.P, "holm"), [0.04, 0.09, 0.09, 0.025, 0.2, 0.0006])
 
     def test_bh_and_by_match_scipy(self):
-        np.testing.assert_allclose(adjust_pvalues(self.P, "bh"),
-                                   [0.02, 0.048, 0.045, 0.015, 0.2, 0.0006])
-        np.testing.assert_allclose(adjust_pvalues(self.P, "by"),
-                                   [0.049, 0.1176, 0.11025, 0.03675, 0.49, 0.00147])
+        np.testing.assert_allclose(
+            adjust_pvalues(self.P, "bh"), [0.02, 0.048, 0.045, 0.015, 0.2, 0.0006])
+        np.testing.assert_allclose(
+            adjust_pvalues(self.P, "by"),
+            [0.049, 0.1176, 0.11025, 0.03675, 0.49, 0.00147])
         with self.assertRaises(ValueError):
             adjust_pvalues(self.P, "sidak")
 

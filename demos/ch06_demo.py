@@ -185,8 +185,8 @@ for a, b in [("kitten", "sitting"), ("taylor", "talyor"), ("patricia", "pat")]:
           f"similarity {similarity(a, b):.3f}")
 
 keys = normalize_text(work["name"], accents=False, punctuation=False)
-work = work.with_column("name_key", np.array([" ".join(sorted(k.split()))
-                                              for k in keys]))
+work = work.with_column(
+    "name_key", np.array([" ".join(sorted(k.split())) for k in keys]))
 truth = {frozenset(p) for p in raw["true_duplicates"]}
 ids = work["customer_id"]
 everything = candidate_pairs(work)
@@ -207,8 +207,9 @@ from tinyds.clean import find_duplicates, pair_quality
 print("fields             threshold  found  precision  recall")
 for fields in [{"name_key": 1}, {"name_key": 1, "email": 1}]:
     for threshold in [0.9, 0.8, 0.7]:
-        found = find_duplicates(work, fields, block="signup_date",
-                                threshold=threshold, id_column="customer_id")
+        found = find_duplicates(
+            work, fields, block="signup_date",
+            threshold=threshold, id_column="customer_id")
         q = pair_quality(zip(found["left"], found["right"]), raw["true_duplicates"])
         print(f"{' + '.join(fields):<18} {threshold:>9}  {found.num_rows:>5}  "
               f"{q['precision']:>9.3f}  {q['recall']:>6.3f}")

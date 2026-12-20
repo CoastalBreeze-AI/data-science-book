@@ -92,8 +92,9 @@ columns = {"hours_to_resolve": hours, "usage hours": usage["hours"],
            "tickets per customer": customers["tickets"]}
 print(f"{'':<22}{'raw':>8}{'sqrt':>8}{'log1p':>8}")
 for name, x in columns.items():
-    print(f"{name:<22}" + "".join(f"{skewness(f(x)):8.2f}"
-                                  for f in [np.asarray, np.sqrt, np.log1p]))
+    print(f"{name:<22}" + "".join(
+        f"{skewness(f(x)):8.2f}"
+        for f in [np.asarray, np.sqrt, np.log1p]))
 print(f"log of hours_to_resolve (no zeros, so no + 1): "
       f"skewness {skewness(np.log(hours)):.2f}")
 print()
@@ -110,9 +111,9 @@ band_names = np.array(["18-34", "35-49", "50-64", "65-74", "75+"])
 customers = customers.with_columns(
     age_band=band_names[age_band],
     tickets_per_month=customers["tickets"] / (customers["tenure_months"] + 1))
-rounded(customers.group("age_band", customers=("age", "size"),
-                        mean_age=("age", "mean"),
-                        tickets_per_month=("tickets_per_month", "mean"))).show()
+rounded(customers.group(
+    "age_band", customers=("age", "size"), mean_age=("age", "mean"),
+    tickets_per_month=("tickets_per_month", "mean"))).show()
 
 
 # ---- Listing 7.7 ----
@@ -137,8 +138,8 @@ rounded(crosstab(customers, "age_band", "contract", normalize="row")).show()
 print()
 rounded(crosstab(customers, "plan", "contract", normalize="row")).show()
 print()
-rounded(customers.group("contract", watched=("churn_1y", "count"),
-                        churn_1y=("churn_1y", "mean"))).show()
+rounded(customers.group(
+    "contract", watched=("churn_1y", "count"), churn_1y=("churn_1y", "mean"))).show()
 
 
 # ---- Listing 7.9 ----
@@ -166,8 +167,8 @@ men_admitted = [512, 353, 120, 138, 53, 22]
 women_applied = [108, 25, 593, 375, 393, 341]
 women_admitted = [89, 17, 202, 131, 94, 24]
 rows = []
-for sex, applied, admitted in [("men", men_applied, men_admitted),
-                               ("women", women_applied, women_admitted)]:
+for sex, applied, admitted in [
+        ("men", men_applied, men_admitted), ("women", women_applied, women_admitted)]:
     for d, n, k in zip(dept, applied, admitted):
         rows += [(d, sex, 1.0)] * k + [(d, sex, 0.0)] * (n - k)
 berkeley = Table.from_rows(rows, columns=["dept", "sex", "admitted"])
@@ -186,13 +187,13 @@ for sex in ["men", "women"]:
 customers = customers.with_column(
     "electronic", np.where(customers["payment_method"] == "electronic",
                            "electronic", "other"))
-rounded(stratified_rates(customers, "churn_1y", by="electronic",
-                         within="contract")).show()
+rounded(stratified_rates(
+    customers, "churn_1y", by="electronic", within="contract")).show()
 print()
 customers = customers.with_column(
     "age_50", np.where(customers["age"] >= 50, "50+", "under 50"))
-rounded(stratified_rates(customers, "churn_1y", by="age_50",
-                         within="contract")).show()
+rounded(stratified_rates(
+    customers, "churn_1y", by="age_50", within="contract")).show()
 
 
 # ---- Listing 7.12 ----
@@ -249,11 +250,10 @@ crosstab(customers, "signup_year", "month").drop("total").show()
 
 
 # ---- Listing 7.15 ----
-rounded(customers.group("signup_year", customers=("churned", "size"),
-                        churned_by_snapshot=("churned", "mean"),
-                        churn_1y=("churn_1y", "mean"),
-                        m2m_share=("contract", lambda c: np.mean(c == "month-to-month"))
-                        )).show()
+rounded(customers.group(
+    "signup_year", customers=("churned", "size"),
+    churned_by_snapshot=("churned", "mean"), churn_1y=("churn_1y", "mean"),
+    m2m_share=("contract", lambda c: np.mean(c == "month-to-month")))).show()
 
 
 # ---- Listing 7.16 ----
@@ -282,8 +282,8 @@ explore, confirm = watched.where(half), watched.where(~half)
 
 def excess_by(table, column):
     """First-year churn for each value of column, minus its region's rate."""
-    rates = table.group([column, "region"], n=("churn_1y", "size"),
-                        rate=("churn_1y", "mean"))
+    rates = table.group(
+        [column, "region"], n=("churn_1y", "size"), rate=("churn_1y", "mean"))
     regional = table.group("region", rate=("churn_1y", "mean"))
     base = dict(zip(regional["region"], regional["rate"]))
     return rates.with_column("excess", rates["rate"] - np.array(
@@ -321,8 +321,9 @@ rounded(describe(customers, numeric), 2).drop("count").show()
 
 
 # ---- Listing 7.26 ----
-segments = watched.group(["contract", "payment_method"], n=("churn_1y", "size"),
-                         churn_1y=("churn_1y", "mean"))
+segments = watched.group(
+    ["contract", "payment_method"], n=("churn_1y", "size"),
+    churn_1y=("churn_1y", "mean"))
 rounded(segments).show(12)
 print()
 gone = customers.where((customers["churned"] == 1)

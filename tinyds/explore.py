@@ -277,8 +277,8 @@ def correlation_matrix(table, columns, method="pearson"):
     """Returns a Table of pairwise correlations, one row per column."""
     result = Table(column=np.array(columns))
     for other in columns:
-        result[other] = [correlation(table[c], table[other], method)
-                         for c in columns]
+        result[other] = [
+            correlation(table[c], table[other], method) for c in columns]
     return result
 
 
@@ -342,8 +342,8 @@ def stratified_rates(table, outcome, by, within):
     for level in levels:
         in_level = groups == level
         result[f"n_{level}"] = [np.sum(m & in_level) for m in masks]
-        result[str(level)] = [y[m & in_level].mean() if np.any(m & in_level)
-                              else np.nan for m in masks]
+        result[str(level)] = [
+            y[m & in_level].mean() if np.any(m & in_level) else np.nan for m in masks]
     return result
 
 

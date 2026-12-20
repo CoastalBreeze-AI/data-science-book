@@ -225,8 +225,9 @@ for method in ("bonferroni", "holm", "bh"):
 # ---- Listing 10.10 ----
 from tinyds.hypothesis import proportion_test
 
-people = at_risk.join(company["customers"].select("customer_id", "channel",
-                                                  "birth_date"), on="customer_id")
+people = at_risk.join(
+    company["customers"].select("customer_id", "channel", "birth_date"),
+    on="customer_id")
 age_now = (cutoff - people["birth_date"]).astype(int) / 365.25
 end = people["end_date"]
 outcomes = {"6 months": end < horizon, "3 months": end < np.datetime64("2025-04-01")}
@@ -239,8 +240,8 @@ def p_value(rows, outcome):
     # no events (or all): nothing to compare
     if y.sum() in (0, y.size):
         return 1.0
-    return proportion_test(y[social].sum(), social.sum(),
-                           y[~social].sum(), (~social).sum()).pvalue
+    return proportion_test(
+        y[social].sum(), social.sum(), y[~social].sum(), (~social).sum()).pvalue
 
 
 rng = np.random.default_rng(7)
@@ -292,8 +293,9 @@ def simulate(rho, n_sims=2000):
         for name, adj in adjusted.items():
             reject = adj <= q
             false = np.sum(reject & ~real)
-            out[name] += [false / max(reject.sum(), 1), false > 0,
-                          np.sum(reject & real) / real.sum()]
+            out[name] += [
+                false / max(reject.sum(), 1), false > 0,
+                np.sum(reject & real) / real.sum()]
     return {name: v / n_sims for name, v in out.items()}
 
 

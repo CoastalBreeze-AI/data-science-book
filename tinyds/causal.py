@@ -54,8 +54,8 @@ def stratified_effect(table, treatment, outcome, strata, estimand="ate"):
     weight = {"ate": n, "att": treated}[estimand] * ~np.isnan(effect)
     estimate = np.nansum(effect * weight) / weight.sum()
     result = Table({name: table[name][first] for name in strata})
-    return estimate, result.with_columns(n=n, treated=treated.astype(int),
-                                         y_treated=y1, y_control=y0, effect=effect)
+    return estimate, result.with_columns(
+        n=n, treated=treated.astype(int), y_treated=y1, y_control=y0, effect=effect)
 
 
 def regression_effect(table, treatment, outcome, terms, estimand="ate", **options):
@@ -76,8 +76,8 @@ def regression_effect(table, treatment, outcome, terms, estimand="ate", **option
     for value in (1.0, 0.0):
         world = table.with_column(treatment, np.full(table.num_rows, value))
         A_world, _ = design_matrix(world, [treatment] + list(terms), **options)
-        predicted.append(model.predict_proba(A_world)[:, 1] if binary
-                         else model.predict(A_world))
+        predicted.append(
+            model.predict_proba(A_world)[:, 1] if binary else model.predict(A_world))
     difference = predicted[0] - predicted[1]
     if estimand == "att":
         difference = difference[_binary(table[treatment], treatment) == 1]
@@ -250,8 +250,8 @@ def bootstrap(statistic, table, n_boot=200, seed=0, level=0.95, cluster=None):
         else:
             chosen = rng.integers(0, len(sizes), len(sizes))
             lengths = sizes[chosen]
-            within = np.arange(lengths.sum()) - np.repeat(np.cumsum(lengths)
-                                                          - lengths, lengths)
+            within = np.arange(lengths.sum()) - np.repeat(
+                np.cumsum(lengths) - lengths, lengths)
             rows = order[np.repeat(starts[chosen], lengths) + within]
         replicates[b] = statistic(table.take(rows))
     tail = (1 - level) / 2

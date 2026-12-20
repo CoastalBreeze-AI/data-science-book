@@ -11,8 +11,8 @@ from typing import NamedTuple
 
 import numpy as np
 
-from tinyds.infer import (Interval, mean_diff_interval, standard_error,
-                          t_interval, z_critical)
+from tinyds.infer import (
+    Interval, mean_diff_interval, standard_error, t_interval, z_critical)
 from tinyds.prob import chi2_sf, norm_sf, t_sf
 
 ALTERNATIVES = ("two-sided", "greater", "less")
@@ -114,8 +114,8 @@ def mean_difference(x, y):
     return np.mean(x) - np.mean(y)
 
 
-def permutation_distribution(x, y, statistic=mean_difference, n_perm=9999,
-                             paired=False, seed=0):
+def permutation_distribution(
+        x, y, statistic=mean_difference, n_perm=9999, paired=False, seed=0):
     """The statistic recomputed on n_perm rearrangements of the data.
 
     Unpaired, the pooled values are shuffled and split into groups of the

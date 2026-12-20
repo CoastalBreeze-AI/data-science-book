@@ -325,10 +325,10 @@ sql_seconds = time.perf_counter() - start
 start = time.perf_counter()
 invoices = company["invoices"]
 recent = invoices.where(invoices["invoice_date"] >= np.datetime64("2025-01-01"))
-with_region = recent.join(company["customers"].select("customer_id", "region"),
-                          on="customer_id")
-in_table = with_region.group("region", invoices=("amount", "size"),
-                             revenue=("amount", "sum"))
+with_region = recent.join(
+    company["customers"].select("customer_id", "region"), on="customer_id")
+in_table = with_region.group(
+    "region", invoices=("amount", "size"), revenue=("amount", "sum"))
 table_seconds = time.perf_counter() - start
 
 in_sql.with_column("revenue", np.round(in_sql["revenue"]).astype(int)).show()

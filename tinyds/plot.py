@@ -133,8 +133,8 @@ class Scale:
         elif kind == "date":
             if not hi > lo:
                 lo, hi = lo - 1, hi + 1
-            dates, labels = date_ticks(np.datetime64(int(lo), "D"),
-                                       np.datetime64(int(hi), "D"), n + 1)
+            dates, labels = date_ticks(
+                np.datetime64(int(lo), "D"), np.datetime64(int(hi), "D"), n + 1)
             ticks = dates.astype(np.int64).astype(float)
         elif kind == "log":
             if not lo > 0:
@@ -235,8 +235,8 @@ class Panel:
         ys = [np.atleast_1d(np.asarray(y, float)) for y in ys]
         if any(len(y) != len(x) for y in ys):
             raise ValueError(f"{kind}: x and y have different lengths")
-        self.layers.append(dict(kind=kind, x=x, ys=ys, color=color, label=label,
-                                **style))
+        self.layers.append(dict(
+            kind=kind, x=x, ys=ys, color=color, label=label, **style))
         return self
 
     def scatter(self, x, y, color=None, size=3.0, alpha=0.7, label=None,
@@ -245,16 +245,17 @@ class Panel:
         shows where points pile up. marker is "circle", "square", "triangle",
         or "diamond"; by default, the next one on this panel."""
         marker = self._style("marker", color, marker)
-        return self._add("scatter", x, [y], self._color(color), label, size=size,
-                         alpha=alpha, marker=marker)
+        return self._add(
+            "scatter", x, [y], self._color(color), label, size=size,
+            alpha=alpha, marker=marker)
 
     def line(self, x, y, color=None, width=2.0, dash=None, label=None):
         """Joins the points in the order given. A missing value breaks the line.
         dash is an SVG dash pattern, such as "4 3", or "solid"; by default, the
         next one on this panel."""
         dash = self._style("dash", color, dash)
-        return self._add("line", x, [y], self._color(color), label, width=width,
-                         dash=dash)
+        return self._add(
+            "line", x, [y], self._color(color), label, width=width, dash=dash)
 
     def bar(self, x, height, color=None, label=None):
         """Draws a bar from zero for each category in x. Bars from several calls
@@ -266,10 +267,10 @@ class Panel:
         of equal-width bins or an array of edges. With density=True, the bar
         areas sum to 1, so groups of different sizes can be compared."""
         values = np.asarray(values, float)
-        counts, edges = np.histogram(values[~np.isnan(values)], bins=bins,
-                                     density=density)
-        return self._add("hist", edges[:-1], [counts], self._color(color), label,
-                         edges=edges)
+        counts, edges = np.histogram(
+            values[~np.isnan(values)], bins=bins, density=density)
+        return self._add(
+            "hist", edges[:-1], [counts], self._color(color), label, edges=edges)
 
     def band(self, x, lo, hi, color=None, alpha=0.2, label=None):
         """Shades the area between lo and hi, such as an interval around a line.
@@ -282,8 +283,8 @@ class Panel:
         """Draws a marker at each estimate y with a line from lo to hi. marker is
         as for scatter."""
         marker = self._style("marker", color, marker)
-        return self._add("errorbar", x, [y, lo, hi], self._color(color), label,
-                         marker=marker)
+        return self._add(
+            "errorbar", x, [y, lo, hi], self._color(color), label, marker=marker)
 
     def hline(self, y, color=MUTED, dash="4 3", label=None):
         """Draws a horizontal reference line at y across the panel."""
@@ -296,8 +297,8 @@ class Panel:
     def text(self, x, y, s, color=INK, size=11, anchor="start"):
         """Writes s at (x, y), to label a line or point directly. anchor is
         "start", "middle", or "end"."""
-        return self._add("text", [x], [[y]], color, None, s=str(s), size=size,
-                         anchor=anchor)
+        return self._add(
+            "text", [x], [[y]], color, None, s=str(s), size=size, anchor=anchor)
 
 
 def _categories(panel):
@@ -318,8 +319,8 @@ def _extent(panel, axis, categories):
                   for layer in panel.layers]
     else:
         kind, arrays = panel.yscale, [y for lay in panel.layers for y in lay["ys"]]
-        if kind == "linear" and any(lay["kind"] in ("bar", "hist")
-                                    for lay in panel.layers):
+        if kind == "linear" and any(
+                lay["kind"] in ("bar", "hist") for lay in panel.layers):
             arrays.append(np.zeros(1))  # bars start at zero
     v = np.concatenate(arrays) if arrays else np.zeros(0)
     v = v[np.isfinite(v) & ((v > 0) if kind == "log" else True)]
@@ -380,9 +381,10 @@ def _draw(panel, xs, ys, box, show_x, show_y, clip):
         elif kind == "errorbar":
             for a, b, lo, hi in zip(x, *y):
                 if np.isfinite(a + lo + hi):
-                    out += [_line(a, lo, a, hi, color, 1.5),
-                            _line(a - 4, lo, a + 4, lo, color, 1.5),
-                            _line(a - 4, hi, a + 4, hi, color, 1.5)]
+                    out += [
+                        _line(a, lo, a, hi, color, 1.5),
+                        _line(a - 4, lo, a + 4, lo, color, 1.5),
+                        _line(a - 4, hi, a + 4, hi, color, 1.5)]
                 if np.isfinite(a + b):
                     out.append(_marker(lay["marker"], a, b, 3.5, color))
         elif kind == "hline":
@@ -391,8 +393,8 @@ def _draw(panel, xs, ys, box, show_x, show_y, clip):
             out.append(_line(x[0], y0, x[0], y0 + h, color, 1.2, lay["dash"]))
         # drawn after the clipped group, so never cut off
         elif kind == "text":
-            labels.append(_text(x[0], y[0][0], lay["s"], lay["size"], color,
-                                lay["anchor"]))
+            labels.append(_text(
+                x[0], y[0][0], lay["s"], lay["size"], color, lay["anchor"]))
     out.append("</g>")
     if panel.title:
         out.append(_text(x0, y0 - 7, panel.title, 12, INK, weight="bold"))
@@ -563,20 +565,21 @@ class Figure:
                    cell_w - pad_left - gap, cell_h - pad_top - pad_bottom - vgap)
             # nothing below it
             show_x = not self.sharex or i + ncols >= n
-            out += _draw(panel, xs, ys, box, show_x, not self.sharey or col == 0,
-                         f"{tag}{i}")
+            out += _draw(
+                panel, xs, ys, box, show_x, not self.sharey or col == 0, f"{tag}{i}")
         # shrink a long title rather than let it run off the
         # edge
         if self.title:
             size = min(16.0, (W - 24) / (CHAR * len(self.title)))
             out.append(_text(12, 30, self.title, round(size, 1), weight="bold"))
         if self.xlabel:
-            out.append(_text((left + pad_left + W - right) / 2, H - 12, self.xlabel,
-                             13, anchor="middle"))
+            out.append(_text(
+                (left + pad_left + W - right) / 2, H - 12, self.xlabel,
+                13, anchor="middle"))
         if self.ylabel:
             middle = top + (H - top - bottom) / 2
-            out.append(_text(26, middle, self.ylabel, 13, anchor="middle",
-                             rotate=True))
+            out.append(_text(
+                26, middle, self.ylabel, 13, anchor="middle", rotate=True))
         x, y = W - legend_w - 6, top + pad_top + 4
         if items and self.legend_title:
             out.append(_text(x, y + 4, self.legend_title, 11, weight="bold"))

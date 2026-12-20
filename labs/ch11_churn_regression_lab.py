@@ -88,8 +88,8 @@ def rounded(table, digits=4):
     """A copy of table with float columns rounded to a few significant digits."""
     def r(column):
         return np.array([float(f"{v:.{digits}g}") for v in column])
-    return table.with_columns(**{name: r(c) for name, c in table.items()
-                                 if c.dtype.kind == "f"})
+    return table.with_columns(**{
+        name: r(c) for name, c in table.items() if c.dtype.kind == "f"})
 
 
 A, names = design_matrix(year, ["monthly_charge"])
@@ -119,8 +119,8 @@ print(f"95% intervals that cover the population slope: {covered / 2000:.3f}")
 
 
 # ---- Listing 11.6 ----
-A, names = design_matrix(year, ["monthly_charge", "age", "region"],
-                         reference={"region": "north"})
+A, names = design_matrix(
+    year, ["monthly_charge", "age", "region"], reference={"region": "north"})
 full = OLS().fit(A, year["tickets"], names)
 rounded(full.summary()).show()
 print(f"R^2 {full.r2_:.3f}")
@@ -138,10 +138,11 @@ print(f"slope of residual on residual: {fwl:.6f}")
 
 # ---- Listing 11.7 ----
 # centered at the threshold
-year = year.with_columns(age_65=year["age"] - 65,
-                         senior=(year["age"] >= 65).astype(float))
-A, names = design_matrix(year, ["monthly_charge", "region", "age_65", "senior",
-                                "age_65:senior"], reference={"region": "north"})
+year = year.with_columns(
+    age_65=year["age"] - 65, senior=(year["age"] >= 65).astype(float))
+A, names = design_matrix(
+    year, ["monthly_charge", "region", "age_65", "senior", "age_65:senior"],
+    reference={"region": "north"})
 hinge = OLS().fit(A, year["tickets"], names)
 rounded(hinge.summary()).show()
 print(f"R^2 {hinge.r2_:.3f}")
@@ -211,10 +212,9 @@ print(f"adjusted + bias = {adjusted.coef_[1]:.5f} + {adjusted.coef_[2:] @ delta:
 # ---- Listing 11.11 ----
 from tinyds.regress import Logit
 
-A, names = design_matrix(watched, ["contract", "payment_method", "age_10",
-                                   "charge_10", "region"],
-                         reference={"payment_method": "mailed_check",
-                                    "region": "north"})
+A, names = design_matrix(
+    watched, ["contract", "payment_method", "age_10", "charge_10", "region"],
+    reference={"payment_method": "mailed_check", "region": "north"})
 logit = Logit().fit(A, watched["churn_1y"], names)
 table = logit.summary().join(logit.marginal_effects(A), on="term")
 rounded(table.select("term", "coef", "se", "p", "odds_ratio", "or_lo", "or_hi",
@@ -235,8 +235,8 @@ for panel, outcome in zip(fig.panels, ["hours", "log_hours"]):
     print(f"{outcome}: R^2 {model.r2_:.3f}, largest Cook's distance "
           f"{model.influence()['cooks'].max():.4f}")
     rounded(table).show()
-    sd = [model.resid_[year["plan"] == p].std() for p in ["basic", "standard",
-                                                          "premium"]]
+    sd = [model.resid_[year["plan"] == p].std()
+          for p in ["basic", "standard", "premium"]]
     print("residual SD for basic, standard, premium:",
           " ".join(f"{s:.3f}" for s in sd))
     panel.scatter(model.fitted_, model.resid_, size=2.0, alpha=0.25)
@@ -291,8 +291,8 @@ def customer_months(customers, tickets):
 
 
 all_tickets = company["tickets"]
-honest = customer_months(customers,
-                         all_tickets.where(all_tickets["category"] != "cancellation"))
+honest = customer_months(
+    customers, all_tickets.where(all_tickets["category"] != "cancellation"))
 leaky = customer_months(customers, all_tickets)
 print(f"{honest.num_rows:,} customer-months, {int(honest['cancel'].sum()):,} "
       f"cancellations")
@@ -301,9 +301,9 @@ TERMS = ["locked_in", "tenure", "charge", "tickets", "electronic", "age", "price
 # the generator's coefficients
 TRUTH = dict(HAZARD, price=PRICE_CHANGE_LOGIT)
 fits = {}
-for label, panel, terms in [("true form", honest, TERMS),
-                            ("no contract", honest, TERMS[1:]),
-                            ("leaky tickets", leaky, TERMS)]:
+for label, panel, terms in [
+        ("true form", honest, TERMS), ("no contract", honest, TERMS[1:]),
+        ("leaky tickets", leaky, TERMS)]:
     A, names = design_matrix(panel, terms)
     fits[label] = Logit().fit(A, panel["cancel"], names)
 

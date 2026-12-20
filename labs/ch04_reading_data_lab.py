@@ -292,10 +292,10 @@ from tinyds.io import ApiClient
 server, base_url = serve_company_api(company, retry_after=1)
 try:
     client = ApiClient(base_url, api_key=os.environ.get("COMPANY_API_KEY"))
-    api_customers = client.get_table("customers", per_page=500,
-                                     dates=["signup_date", "birth_date"])
-    recent = client.get_table("tickets", since="2025-12-01", per_page=500,
-                              dates=["opened"])
+    api_customers = client.get_table(
+        "customers", per_page=500, dates=["signup_date", "birth_date"])
+    recent = client.get_table(
+        "tickets", since="2025-12-01", per_page=500, dates=["opened"])
 finally:
     server.shutdown()
     server.server_close()

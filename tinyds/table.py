@@ -53,14 +53,15 @@ def _to_column(values):
     if present and complete and all(isinstance(v, (bool, np.bool_)) for v in present):
         return np.array(values, dtype=bool)
     if all(isinstance(v, (int, float, np.integer, np.floating)) for v in present):
-        if present and complete and all(isinstance(v, (int, np.integer))
-                                        for v in present):
+        if present and complete and all(
+                isinstance(v, (int, np.integer)) for v in present):
             return np.array(values, dtype=np.int64)
         return np.array([np.nan if v is None else v for v in values], dtype=float)
     if all(isinstance(v, (datetime.date, np.datetime64)) for v in present):
         missing = np.datetime64("NaT", "D")
-        return np.array([missing if v is None else np.datetime64(v, "D")
-                         for v in values], dtype="datetime64[D]")
+        return np.array([
+            missing if v is None else np.datetime64(v, "D")
+            for v in values], dtype="datetime64[D]")
     return np.array(["" if v is None else str(v) for v in values], dtype=str)
 
 
@@ -99,8 +100,9 @@ class Table(dict):
             raise ValueError(f"column {name!r} must be 1-D, not {column.ndim}-D")
         others = [c for n, c in self.items() if n != name]
         if others and len(column) != len(others[0]):
-            raise ValueError(f"column {name!r} has {len(column)} rows, "
-                             f"but the table has {len(others[0])}")
+            raise ValueError(
+                f"column {name!r} has {len(column)} rows, "
+                f"but the table has {len(others[0])}")
         super().__setitem__(name, column)
 
     @classmethod
@@ -242,8 +244,8 @@ class Table(dict):
         # Number the distinct keys 0, 1, 2, ... in sorted order.
         # With several key columns, number each distinct
         # combination of their numbers.
-        codes = np.column_stack([np.unique(self[k], return_inverse=True)[1]
-                                 for k in keys])
+        codes = np.column_stack([
+            np.unique(self[k], return_inverse=True)[1] for k in keys])
         group_of_row = np.unique(codes, axis=0, return_inverse=True)[1].ravel()
         # Sorting rows by group number puts each group's rows
         # next to each other, so each group is a segment found
@@ -313,8 +315,8 @@ class Table(dict):
 
     def to_matrix(self, columns):
         """Returns the named numeric columns as an n x d float array."""
-        return np.column_stack([np.asarray(self[c], dtype=float)
-                                for c in _as_list(columns)])
+        return np.column_stack([
+            np.asarray(self[c], dtype=float) for c in _as_list(columns)])
 
     def copy(self):
         """Returns a Table whose column arrays are copies, not shared."""
@@ -356,8 +358,9 @@ class Table(dict):
         def line(parts):
             # Numbers align right so their digits line up; text
             # aligns left.
-            return "  ".join(p.rjust(w) if right else p.ljust(w)
-                             for p, w, right in zip(parts, widths, numeric)).rstrip()
+            return "  ".join(
+                p.rjust(w) if right else p.ljust(w)
+                for p, w, right in zip(parts, widths, numeric)).rstrip()
 
         lines = [line(list(shown)), line(["-" * w for w in widths])]
         lines += [line([col[i] for col in cells]) for i in range(shown.num_rows)]

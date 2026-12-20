@@ -14,12 +14,13 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from tinyds.prob import (  # noqa: E402
-                         betainc, binom_cdf, binom_pmf, chi2_cdf, chi2_pdf,
-                         chi2_ppf, chi2_sf, ecdf, ecdf_function, expon_cdf,
-                         expon_pdf, expon_ppf, gammainc, gammaincc, monte_carlo,
-                         monte_carlo_se, norm_cdf, norm_pdf, norm_ppf, norm_sf,
-                         poisson_cdf, poisson_pmf, t_cdf, t_pdf, t_ppf, t_sf)
+from tinyds.prob import (
+    # noqa: E402
+    betainc, binom_cdf, binom_pmf, chi2_cdf, chi2_pdf,
+    chi2_ppf, chi2_sf, ecdf, ecdf_function, expon_cdf,
+    expon_pdf, expon_ppf, gammainc, gammaincc, monte_carlo,
+    monte_carlo_se, norm_cdf, norm_pdf, norm_ppf, norm_sf,
+    poisson_cdf, poisson_pmf, t_cdf, t_pdf, t_ppf, t_sf)
 
 REFERENCE = [
     (norm_pdf, (0.5,), 0.3520653267642995),
@@ -86,8 +87,8 @@ class TestNormal(unittest.TestCase):
     def test_ppf_inverts_cdf(self):
         p = np.linspace(0.001, 0.999, 101)
         np.testing.assert_allclose(norm_cdf(norm_ppf(p)), p, rtol=1e-12)
-        np.testing.assert_allclose(norm_ppf(0.975, mu=10, sigma=2),
-                                   10 + 2 * 1.959963984540054, rtol=1e-12)
+        np.testing.assert_allclose(
+            norm_ppf(0.975, mu=10, sigma=2), 10 + 2 * 1.959963984540054, rtol=1e-12)
 
     def test_ppf_edges(self):
         np.testing.assert_array_equal(norm_ppf([0.0, 1.0]), [-np.inf, np.inf])
@@ -108,8 +109,8 @@ class TestTAndChiSquare(unittest.TestCase):
     def test_chi2(self):
         x = np.array([0.5, 2.0, 9.0])
         np.testing.assert_allclose(chi2_cdf(x, 3) + chi2_sf(x, 3), 1.0, rtol=1e-13)
-        np.testing.assert_allclose(chi2_cdf(chi2_ppf([0.1, 0.9], 6), 6), [0.1, 0.9],
-                                   rtol=1e-10)
+        np.testing.assert_allclose(
+            chi2_cdf(chi2_ppf([0.1, 0.9], 6), 6), [0.1, 0.9], rtol=1e-10)
         # With df = 2, the chi-square is exponential with rate 1/2.
         np.testing.assert_allclose(chi2_cdf(x, 2), expon_cdf(x, 0.5), rtol=1e-12)
         self.assertEqual(chi2_cdf(0.0, 4), 0.0)
@@ -130,18 +131,19 @@ class TestDiscrete(unittest.TestCase):
 
     def test_cdf_matches_cumulative_sum(self):
         k = np.arange(21)
-        np.testing.assert_allclose(binom_cdf(k, 20, 0.37),
-                                   np.cumsum(binom_pmf(k, 20, 0.37)), rtol=1e-11)
-        np.testing.assert_allclose(poisson_cdf(k, 6.0),
-                                   np.cumsum(poisson_pmf(k, 6.0)), rtol=1e-11)
+        np.testing.assert_allclose(
+            binom_cdf(k, 20, 0.37), np.cumsum(binom_pmf(k, 20, 0.37)), rtol=1e-11)
+        np.testing.assert_allclose(
+            poisson_cdf(k, 6.0), np.cumsum(poisson_pmf(k, 6.0)), rtol=1e-11)
         # A cdf is a step function, so a non-integer k counts whole values below it.
         self.assertAlmostEqual(binom_cdf(3.7, 20, 0.37), binom_cdf(3, 20, 0.37))
 
 
 class TestExponential(unittest.TestCase):
     def test_ppf_and_negative_x(self):
-        np.testing.assert_allclose(expon_cdf(expon_ppf([0.1, 0.5, 0.9], 3.0), 3.0),
-                                   [0.1, 0.5, 0.9], rtol=1e-13)
+        np.testing.assert_allclose(
+            expon_cdf(expon_ppf([0.1, 0.5, 0.9], 3.0), 3.0),
+            [0.1, 0.5, 0.9], rtol=1e-13)
         self.assertEqual(expon_pdf(-1.0), 0.0)
         self.assertEqual(expon_cdf(-1.0), 0.0)
 
@@ -152,8 +154,8 @@ class TestEmpiricalAndMonteCarlo(unittest.TestCase):
         np.testing.assert_array_equal(x, [1.0, 2.0, 2.0, 3.0])
         np.testing.assert_array_equal(F, [0.25, 0.5, 0.75, 1.0])
         G = ecdf_function([3.0, 1.0, 2.0, 2.0])
-        np.testing.assert_array_equal(G([0.5, 1.0, 2.0, 2.5, 9.0]),
-                                      [0.0, 0.25, 0.75, 0.75, 1.0])
+        np.testing.assert_array_equal(
+            G([0.5, 1.0, 2.0, 2.5, 9.0]), [0.0, 0.25, 0.75, 0.75, 1.0])
 
     def test_monte_carlo_is_reproducible_and_accurate(self):
         def mean_of_ten(rng):
@@ -176,8 +178,8 @@ class TestEmpiricalAndMonteCarlo(unittest.TestCase):
         # Section 3.5: exact 0.5073 for 23 people; the simulation agrees.
         exact = 1 - np.prod((365 - np.arange(23)) / 365)
         self.assertAlmostEqual(exact, 0.5073, places=4)
-        results = monte_carlo(lambda rng: float(len(np.unique(rng.integers(0, 365, 23)))
-                                                < 23), 5000, seed=4)
+        results = monte_carlo(lambda rng: float(
+            len(np.unique(rng.integers(0, 365, 23))) < 23), 5000, seed=4)
         self.assertLess(abs(results.mean() - exact), 4 * monte_carlo_se(results))
 
     def test_ecdf_function_matches_ecdf(self):
@@ -215,12 +217,12 @@ class TestMomentsAndApproximations(unittest.TestCase):
         # Listing 3.11: with the continuity correction, within 0.001 at n = 1000.
         mean, sd = 250, np.sqrt(1000 * 0.25 * 0.75)
         for k in (230, 270):
-            self.assertLess(abs(binom_cdf(k, 1000, 0.25) - norm_cdf(k + 0.5, mean, sd)),
-                            0.001)
+            self.assertLess(
+                abs(binom_cdf(k, 1000, 0.25) - norm_cdf(k + 0.5, mean, sd)), 0.001)
         # Rare events: the Poisson approximation is close, the normal is not.
         self.assertLess(abs(binom_cdf(1, 2000, 0.002) - poisson_cdf(1, 4.0)), 0.001)
-        self.assertGreater(abs(binom_cdf(0, 20, 0.05) - norm_cdf(0, 1, np.sqrt(0.95))),
-                           0.15)
+        self.assertGreater(
+            abs(binom_cdf(0, 20, 0.05) - norm_cdf(0, 1, np.sqrt(0.95))), 0.15)
 
     def test_t_approaches_normal_quantile(self):
         self.assertAlmostEqual(t_ppf(0.975, 5), 2.5706, places=4)

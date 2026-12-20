@@ -93,8 +93,8 @@ def decompose(values, period):
         # centers the result on a period.
         trailing = rolling(values, period)
         trend = np.full(n, np.nan)
-        trend[period // 2:n - period // 2] = (trailing[period - 1:-1]
-                                              + trailing[period:]) / 2
+        trend[period // 2:n - period // 2] = (
+            trailing[period - 1:-1] + trailing[period:]) / 2
     detrended = values - trend
     phase = np.arange(n) % period
     ok = ~np.isnan(detrended)

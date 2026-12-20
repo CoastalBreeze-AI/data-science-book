@@ -107,8 +107,8 @@ for k in [1, 2, 3, 6, 12, 24]:
 # ---- Listing 3.4 ----
 import numpy as np
 
-from tinyds.prob import (expon_cdf, expon_pdf, expon_ppf, norm_cdf, norm_pdf,
-                         norm_ppf)
+from tinyds.prob import (
+    expon_cdf, expon_pdf, expon_ppf, norm_cdf, norm_pdf, norm_ppf)
 
 # Normal(45, 15): roughly the age of a new customer.
 for k in [1, 2, 3]:
@@ -167,8 +167,8 @@ print(f"simulated: {positive.sum():,} positives, of whom {np.sum(sick & positive
 # test.
 second = np.where(sick, rng.random(n) < sensitivity, rng.random(n) < false_pos)
 both = positive & second
-exact = sensitivity * posterior / (sensitivity * posterior
-                                   + false_pos * (1 - posterior))
+exact = sensitivity * posterior / (
+    sensitivity * posterior + false_pos * (1 - posterior))
 print(f"after two positives: {np.mean(sick[both]):.4f} simulated, {exact:.4f} exact")
 
 

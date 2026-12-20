@@ -17,8 +17,8 @@ from itertools import combinations
 import numpy as np
 
 from tinyds.data import make_company
-from tinyds.hypothesis import (adjust_pvalues, chi2_independence, proportion_test,
-                               risk_ratio)
+from tinyds.hypothesis import (
+    adjust_pvalues, chi2_independence, proportion_test, risk_ratio)
 
 company = make_company()
 people = company["subscriptions"].join(company["customers"], on="customer_id")
@@ -87,8 +87,9 @@ for lo, hi in [(18, 35), (35, 50), (50, 65), (65, 120)]:
     seg = (age >= lo) & (age < hi)
     family.append((f"age {lo}-{min(hi, 99)}", seg, ~seg, True))
 
-p = np.array([proportion_test(churned[s].sum(), s.sum(), churned[r].sum(),
-                              r.sum()).pvalue for _, s, r, _ in family])
+p = np.array([
+    proportion_test(churned[s].sum(), s.sum(), churned[r].sum(), r.sum()).pvalue
+    for _, s, r, _ in family])
 real = np.array([f[3] for f in family])
 print(f"{len(family)} tests, {real.sum()} with a real difference in the generator")
 print(f"{'method':<12}{'rejected':>9}{'real':>6}{'false':>7}")

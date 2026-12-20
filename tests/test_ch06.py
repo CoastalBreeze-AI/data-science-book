@@ -13,12 +13,13 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from tinyds.clean import (CleaningLog, ValidationError, between,  # noqa: E402
-                          candidate_pairs, duplicated, find_duplicates,
-                          keyword_category, levenshtein, lump_rare, map_categories,
-                          matches, melt, normalize_text, not_missing, one_of,
-                          pair_quality, parse_date, parse_number, parse_timestamp,
-                          pivot, require, similarity, tokenize, unique, validate)
+from tinyds.clean import (
+    CleaningLog, ValidationError, between,  # noqa: E402
+    candidate_pairs, duplicated, find_duplicates,
+    keyword_category, levenshtein, lump_rare, map_categories,
+    matches, melt, normalize_text, not_missing, one_of,
+    pair_quality, parse_date, parse_number, parse_timestamp,
+    pivot, require, similarity, tokenize, unique, validate)
 from tinyds.data import make_company, write_raw_exports  # noqa: E402
 from tinyds.io import NA_VALUES, read_csv  # noqa: E402
 from tinyds.table import Table  # noqa: E402
@@ -50,8 +51,8 @@ class TestParseNumber(unittest.TestCase):
         np.testing.assert_array_equal(x[:5], [1234.5, 1234.5, -12.0, -3.0, 7.0])
         self.assertTrue(np.isnan(x[5]))
         self.assertEqual(x[6], 0.5)
-        self.assertEqual(parse_number(["1.234,50"], thousands=".", decimal=",")[0],
-                         1234.5)
+        self.assertEqual(
+            parse_number(["1.234,50"], thousands=".", decimal=",")[0], 1234.5)
 
     def test_refuses_what_it_cannot_read(self):
         for text in ["12,50", "1,2345", "$12.3.4", "about 5", "--3"]:
@@ -77,8 +78,8 @@ class TestDates(unittest.TestCase):
         t = parse_date(["03/05/2024", "03/25/2024", "25/03/2024", "05/05/2024"],
                        formats=("%m/%d/%Y", "%d/%m/%Y"))
         self.assertEqual(list(t["ambiguous"]), [True, False, False, False])
-        self.assertEqual(list(t["format"]), ["%m/%d/%Y", "%m/%d/%Y", "%d/%m/%Y",
-                                             "%m/%d/%Y"])
+        self.assertEqual(list(t["format"]), [
+            "%m/%d/%Y", "%m/%d/%Y", "%d/%m/%Y", "%m/%d/%Y"])
 
     def test_errors(self):
         with self.assertRaisesRegex(ValueError, "2024-02-30"):
@@ -86,8 +87,9 @@ class TestDates(unittest.TestCase):
         self.assertTrue(np.isnat(parse_date(["soon"], errors="missing")["date"][0]))
 
     def test_timestamps(self):
-        ts = parse_timestamp(["2024-03-10T01:30:00-05:00", "2024-03-10T12:00:00+05:30",
-                              "2020-01-19T11:13:19Z", ""])
+        ts = parse_timestamp([
+            "2024-03-10T01:30:00-05:00", "2024-03-10T12:00:00+05:30",
+            "2020-01-19T11:13:19Z", ""])
         self.assertEqual(ts.dtype, np.dtype("datetime64[s]"))
         self.assertEqual(str(ts[0]), "2024-03-10T06:30:00")
         self.assertEqual(str(ts[1]), "2024-03-10T06:30:00")
@@ -95,8 +97,9 @@ class TestDates(unittest.TestCase):
         self.assertTrue(np.isnat(ts[3]))
         with self.assertRaisesRegex(ValueError, "time zone"):
             parse_timestamp(["2024-03-10 01:30:00"])
-        self.assertEqual(str(parse_timestamp(["2024-03-10 01:30"], default_offset=-8)[0]),
-                         "2024-03-10T09:30:00")
+        self.assertEqual(
+            str(parse_timestamp(["2024-03-10 01:30"], default_offset=-8)[0]),
+            "2024-03-10T09:30:00")
         with self.assertRaises(ValueError):
             parse_timestamp(["yesterday"])
 
@@ -105,21 +108,22 @@ class TestStringsAndCategories(unittest.TestCase):
     def test_normalize_text(self):
         decomposed = "Zoë"
         self.assertEqual(normalize_text([decomposed], case=None)[0], "Zoë")
-        out = normalize_text(["  Zoë   MILLER ", "Gómez, Thomas", "Østergaard", "STRASSE"],
-                             accents=False, punctuation=False)
-        self.assertEqual(list(out), ["zoe miller", "gomez thomas", "østergaard",
-                                     "strasse"])
+        out = normalize_text(
+            ["  Zoë   MILLER ", "Gómez, Thomas", "Østergaard", "STRASSE"],
+            accents=False, punctuation=False)
+        self.assertEqual(list(out), [
+            "zoe miller", "gomez thomas", "østergaard", "strasse"])
         self.assertEqual(normalize_text(["straße"])[0], "strasse")  # casefold
-        self.assertEqual(normalize_text(["A_B"], punctuation=False, case="lower")[0],
-                         "a b")
+        self.assertEqual(
+            normalize_text(["A_B"], punctuation=False, case="lower")[0], "a b")
 
     def test_map_categories(self):
         out = map_categories([" North", "NORTH", "east.", "W", "", "south "], REGIONS)
         self.assertEqual(list(out), ["north", "north", "east", "west", "", "south"])
         with self.assertRaisesRegex(ValueError, "Nrth.*middle"):
             map_categories(["north", "Nrth", "middle"], REGIONS)
-        self.assertEqual(list(map_categories(["Nrth"], REGIONS, default="other")),
-                         ["other"])
+        self.assertEqual(
+            list(map_categories(["Nrth"], REGIONS, default="other")), ["other"])
 
     def test_lump_rare(self):
         out = lump_rare(["a", "a", "b", "", "c", "a"], 2)
@@ -128,8 +132,9 @@ class TestStringsAndCategories(unittest.TestCase):
 
 class TestReshape(unittest.TestCase):
     def setUp(self):
-        self.long = Table(month=["m1", "m1", "m1", "m2"], tag=["x", "x", "y", "y"],
-                          n=[1.0, 2.0, 5.0, 4.0])
+        self.long = Table(
+            month=["m1", "m1", "m1", "m2"], tag=["x", "x", "y", "y"],
+            n=[1.0, 2.0, 5.0, 4.0])
 
     def test_pivot_aggregates_and_fills(self):
         wide = pivot(self.long, "month", "tag", "n", fill=0.0)
@@ -186,12 +191,12 @@ class TestMatching(unittest.TestCase):
         self.assertEqual(len(candidate_pairs(self.t)), 10)
         pairs = candidate_pairs(self.t, "day")
         self.assertEqual(sorted(map(tuple, pairs.tolist())), [(0, 1), (0, 2), (1, 2)])
-        self.assertEqual(candidate_pairs(self.t.where(self.t["day"] == "2"),
-                                         "day").shape, (0, 2))
+        self.assertEqual(candidate_pairs(
+            self.t.where(self.t["day"] == "2"), "day").shape, (0, 2))
 
     def test_find_duplicates(self):
-        found = find_duplicates(self.t, {"name": 1}, block="day", threshold=0.8,
-                                id_column="id")
+        found = find_duplicates(
+            self.t, {"name": 1}, block="day", threshold=0.8, id_column="id")
         self.assertEqual(list(found["left"]), ["A"])
         self.assertEqual(list(found["right"]), ["B"])
         self.assertAlmostEqual(found["score"][0], 1 - 1 / 8)
@@ -252,16 +257,19 @@ class TestValidation(unittest.TestCase):
 
 class TestTextAndLog(unittest.TestCase):
     def test_tokenize(self):
-        self.assertEqual(tokenize("Why did my BILL go up?? pls_help"),
-                         ["why", "did", "my", "bill", "go", "up", "pls", "help"])
-        self.assertEqual(tokenize("Can't log in on my ＴＶ!!"),
-                         ["can't", "log", "in", "on", "my", "tv"])
+        self.assertEqual(
+            tokenize("Why did my BILL go up?? pls_help"),
+            ["why", "did", "my", "bill", "go", "up", "pls", "help"])
+        self.assertEqual(
+            tokenize("Can't log in on my ＴＶ!!"),
+            ["can't", "log", "in", "on", "my", "tv"])
         self.assertEqual(tokenize(""), [])
 
     def test_keyword_category(self):
         kw = {"cancellation": {"cancel"}, "account": {"account"}}
-        out = keyword_category(["please cancel my account", "my account",
-                                "hello", "canecl my account"], kw, default="?")
+        out = keyword_category([
+            "please cancel my account", "my account",
+            "hello", "canecl my account"], kw, default="?")
         self.assertEqual(list(out), ["cancellation", "account", "?", "account"])
 
     def test_cleaning_log(self):
@@ -285,13 +293,13 @@ class TestRawExports(unittest.TestCase):
         signup = parse_date(self.t["signup_date"])
         self.assertFalse(np.isnat(signup["date"]).any())
         self.assertEqual(set(signup["format"]), set(RAW["date_formats"]))
-        slash = parse_date(self.t["signup_date"], formats=("%m/%d/%Y", "%d/%m/%Y"),
-                           errors="missing")
+        slash = parse_date(
+            self.t["signup_date"], formats=("%m/%d/%Y", "%d/%m/%Y"), errors="missing")
         self.assertEqual(int((slash["format"] == "%d/%m/%Y").sum()), 0)
         self.assertGreater(int(slash["ambiguous"].sum()), 0)
         birth = parse_date(self.t["birth_date"])
-        self.assertEqual(int(np.isnat(birth["date"]).sum()),
-                         int((self.t["birth_date"] == "").sum()))
+        self.assertEqual(
+            int(np.isnat(birth["date"]).sum()), int((self.t["birth_date"] == "").sum()))
 
     def test_money_and_categories(self):
         charge = parse_number(self.t["monthly_charge"])
@@ -300,30 +308,32 @@ class TestRawExports(unittest.TestCase):
         self.assertEqual(int(np.isnan(paid).sum()), int((self.t["total_paid"] == "").sum()))
         region = map_categories(self.t["region"], REGIONS)
         self.assertEqual(set(region) - {""}, {"north", "south", "east", "west"})
-        self.assertEqual(set(normalize_text(self.t["plan"])),
-                         {"basic", "standard", "premium"})
+        self.assertEqual(
+            set(normalize_text(self.t["plan"])), {"basic", "standard", "premium"})
 
     def test_duplicates_against_truth(self):
         repeat = duplicated(self.t)
-        self.assertEqual(sorted(self.t["customer_id"][repeat].tolist()),
-                         RAW["exact_duplicates"])
+        self.assertEqual(
+            sorted(self.t["customer_id"][repeat].tolist()), RAW["exact_duplicates"])
         work = self.t.where(~repeat)
         keys = normalize_text(work["name"], accents=False, punctuation=False)
         work = work.with_columns(
             key=np.array([" ".join(sorted(k.split())) for k in keys]),
             email=normalize_text(work["email"]),
             signup=parse_date(work["signup_date"])["date"])
-        found = find_duplicates(work, {"key": 1, "email": 1}, block="signup",
-                                threshold=0.8, id_column="customer_id")
+        found = find_duplicates(
+            work, {"key": 1, "email": 1}, block="signup",
+            threshold=0.8, id_column="customer_id")
         q = pair_quality(zip(found["left"], found["right"]), RAW["true_duplicates"])
         self.assertEqual((q["precision"], q["recall"]), (1.0, 1.0))
-        names = find_duplicates(work, {"key": 1}, block="signup", threshold=0.8,
-                                id_column="customer_id")
+        names = find_duplicates(
+            work, {"key": 1}, block="signup", threshold=0.8, id_column="customer_id")
         q = pair_quality(zip(names["left"], names["right"]), RAW["true_duplicates"])
         self.assertEqual(q["fn"], 1)  # Patricia entered as Pat
         # The originals have the lower ids, so they are on the left.
-        self.assertEqual(sorted(found["left"].tolist()),
-                         sorted(a for a, _ in RAW["true_duplicates"]))
+        self.assertEqual(
+            sorted(found["left"].tolist()),
+            sorted(a for a, _ in RAW["true_duplicates"]))
 
     def test_cleaned_values_match_the_company(self):
         t = self.t.where(~duplicated(self.t))

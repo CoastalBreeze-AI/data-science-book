@@ -59,8 +59,8 @@ def churn_population(company, cutoff="2024-12-31", horizon_months=6):
     pop = subs.where(active)
     churned = ~np.isnat(pop["end_date"]) & (pop["end_date"] < stop)
     tenure = (month - pop["start_date"].astype("datetime64[M]")).astype(int)
-    return pop.with_columns(tenure_months=tenure.astype(float),
-                            churned=churned.astype(float))
+    return pop.with_columns(
+        tenure_months=tenure.astype(float), churned=churned.astype(float))
 
 
 pop = churn_population(company)
@@ -97,8 +97,8 @@ release = release.select("customer_id", "zip", "birth_date", "plan", "churned")
 # Public information about a random tenth of all customers, with
 # names.
 rng = np.random.default_rng(16)
-public = customers.take(rng.choice(customers.num_rows, customers.num_rows // 10,
-                                   replace=False))
+public = customers.take(rng.choice(
+    customers.num_rows, customers.num_rows // 10, replace=False))
 public = public.select("customer_id", "name", "zip", "birth_date")
 links = public.join(release.rename({"customer_id": "matched_id"}),
                     on=["zip", "birth_date"])
@@ -174,8 +174,8 @@ for cutoff, horizon, adjust, population in itertools.product(*choices.values()):
     pop = churn_population(company, cutoff, horizon)
     if population == "tenure >= 3":
         pop = pop.where(pop["tenure_months"] >= 3)
-    pop = pop.with_column("electronic",
-                          (pop["payment_method"] == "electronic").astype(float))
+    pop = pop.with_column(
+        "electronic", (pop["payment_method"] == "electronic").astype(float))
     X, names = design_matrix(pop, ["electronic"] + terms[adjust])
     fit = Logit().fit(X, pop["churned"], names)
     results.append({"cutoff": cutoff, "horizon": horizon, "adjust": adjust,
@@ -189,8 +189,8 @@ z = multiverse["coef"] / multiverse["se"]
 print("significant at 5%:", int(np.sum(np.abs(z) > 1.96)))
 print(f"median standard error of a log odds ratio: {np.median(multiverse['se']):.3f}")
 for choice in choices:
-    summary = multiverse.group(choice, mean_coef=("coef", "mean"),
-                               lo=("coef", "min"), hi=("coef", "max"))
+    summary = multiverse.group(
+        choice, mean_coef=("coef", "mean"), lo=("coef", "min"), hi=("coef", "max"))
     for row in summary.rows():
         print(f"  {choice:<10} {str(row[choice]):<24} odds ratio "
               f"{np.exp(row['mean_coef']):.2f} (range {np.exp(row['lo']):.2f} "

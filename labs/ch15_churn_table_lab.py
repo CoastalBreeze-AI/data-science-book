@@ -35,8 +35,8 @@ table.head(4).show()
 # ---- Listing 15.3 ----
 from tinyds.explore import describe
 
-summary = describe(table, ["tenure_months", "monthly_charges", "total_charges",
-                           "support_calls", "age"])
+summary = describe(table, [
+    "tenure_months", "monthly_charges", "total_charges", "support_calls", "age"])
 summary = summary.select("column", "missing", "min", "median", "mean", "max")
 summary.with_columns(**{c: np.round(summary[c], 3) for c in summary.columns[1:]}).show()
 tenure, total = table["tenure_months"], table["total_charges"]
@@ -156,8 +156,8 @@ fig = Figure(width=640, height=320, nrows=1, ncols=2, xscale="log",
 for j, metric in enumerate(["Accuracy", "AUC"]):
     fig.panels[j].set(title=metric)
     for kind, dash in [("standardized", None), ("raw", "4 3")]:
-        fig.panels[j].line(ks, [r[j] for r in results[kind]], dash=dash,
-                           label=f"{kind} features")
+        fig.panels[j].line(
+            ks, [r[j] for r in results[kind]], dash=dash, label=f"{kind} features")
 fig.panels[0].hline(np.mean(y_val == 0), label="majority baseline")
 fig.legend()
 fig.save("Figures/ch15/fig15_03.svg")
@@ -221,8 +221,8 @@ fig = Figure(width=420, height=400, xlabel="Mean predicted probability",
              ylabel="Observed churn rate", title="Calibration of the logistic model",
              xlim=(0, 1), ylim=(0, 1))
 fig.line([0, 1], [0, 1], color="#999999", width=1.0, dash="4 3")
-fig.line(cal["predicted"], cal["observed"]).scatter(cal["predicted"], cal["observed"],
-                                                    size=4)
+fig.line(cal["predicted"], cal["observed"]).scatter(
+    cal["predicted"], cal["observed"], size=4)
 fig.save("Figures/ch15/fig15_05.svg")
 print(fig)
 
